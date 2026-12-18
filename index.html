@@ -737,6 +737,14 @@ input,select,textarea{border-radius:3px!important}
 .addsong,.btn,.editTop,.chip,.pill,.tbadge,.bdg{border-radius:3px!important}
 .bdg{border-radius:2px!important}
 select.pick{min-width:128px;max-width:100%}
+
+/* modo visitante: só leitura */
+#pend{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:20px;background:var(--bg)}
+#pend[hidden]{display:none}
+body.visit .tabs button:not([data-tab=esc]):not([data-tab=cal]),body.visit .acts,body.visit [data-a=newOn],body.visit #novaEscala,body.visit #btnContas,body.visit .st,body.visit select.pick,body.visit .addsong,body.visit .ibtn,body.visit .editTop,body.visit .addvoz,body.visit #saveBar{display:none!important}
+body.visit #quemSou{border-bottom:0!important;cursor:default!important}
+body.visit .escala .eh{cursor:pointer}
+#lg_vis{background:transparent}
 </style>
 </head>
 <body>
@@ -796,6 +804,12 @@ select.pick{min-width:128px;max-width:100%}
 <div id="prog" aria-hidden="true"><i></i></div>
 <div id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
+<div id="pend" hidden><div class="lbox" style="text-align:center">
+  <div class="logo-b" aria-hidden="true" style="font-size:2rem">⏳</div>
+  <h2 style="margin:.4rem 0;font-size:1.5rem">Aguardando aprovação</h2>
+  <p class="muted">Sua conta foi criada. Um organizador do louvor precisa aprovar o seu acesso. Avise a liderança e volte depois.</p>
+  <button class="btn" id="pend_sair" type="button" style="width:100%;margin-top:12px">Sair</button>
+</div></div>
 <div id="login" hidden><div class="lbox">
   <div class="eqbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <h2 style="margin:6px 0 4px">Escala de Louvor</h2>
@@ -806,6 +820,7 @@ select.pick{min-width:128px;max-width:100%}
   <label class="f" id="lg_cw" hidden>Código especial (opcional)<input id="lg_c" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="só para Organizador D"></label>
   <div id="lg_err" class="lerr" role="alert"></div>
   <button class="btn primary" id="lg_ok" type="button" style="width:100%;padding:12px">Entrar</button>
+  <button class="btn" id="lg_vis" type="button" style="width:100%;padding:12px;margin-top:10px">Entrar como visitante</button>
   <div style="text-align:center;margin-top:10px"><button class="link" id="lg_forgot" type="button">Esqueci a senha</button></div>
   <div id="lg_help" class="muted" hidden style="margin-top:10px;background:rgba(233,185,91,.08);border:1px solid rgba(233,185,91,.35);border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.45"><b style="color:var(--gold2)">Como recuperar o acesso</b><br>Como o site não usa e-mail, a senha não pode ser reenviada. Faça assim:<br>1. Toque em <b>Criar conta</b> e use <b>outro login</b> (ex.: seunome2) e uma senha nova.<br>2. Se na roleta o seu nome não aparecer (por estar na conta antiga), peça ao organizador para tocar em <b>Excluir</b> na conta antiga, em ⚙ Organizadores.</div>
   <p class="muted" id="lg_hint" style="margin-bottom:0"></p>
@@ -865,6 +880,9 @@ document.addEventListener('click',ev=>{
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),m.length>40?4200:2200)}
 
 let escalas={}, lib={}, config={igreja:'',pinHash:'',roster:DEFAULT_ROSTER.map(r=>({...r}))};
+let visitante=false;
+let acessoAtivo=false,acessoExiste=false,meAprov=false,aprovs={},okAcc=false,okApr=false,okAdm=false,dadosOn=false;
+const isPend=()=>!!(me&&acessoAtivo&&!admins.includes(me.uid)&&!meAprov);
 let myName='', me=null, admins=[], supers=[], users={}, open=lsGet('escala.v6.abertas',{});
 let tab=(()=>{try{const t=sessionStorage.getItem('escala.tab');return t==='cal'||t==='eq'||t==='ins'||t==='som'||t==='proj'||t==='min'?t:'esc'}catch(e){return 'esc'}})();
 const now0=new Date();
@@ -995,7 +1013,7 @@ function cardHTML(e,past,forceOpen){
     hl+=`</div>${s.key?`<span class="key">${esc(s.key)}</span>`:''}`;
     hl+='<button class="ibtn" data-a="up" title="Subir" aria-label="Subir">↑</button><button class="ibtn" data-a="down" title="Descer" aria-label="Descer">↓</button><button class="ibtn" data-a="editsong" title="Editar" aria-label="Editar louvor">✎</button><button class="ibtn" data-a="delsong" title="Remover" aria-label="Remover louvor">🗑</button></div>';
   });
-  if(!(e.songs||[]).length)hl+='<div class="muted">Nenhum louvor ainda. Toque em “Adicionar louvor”.</div>';
+  if(!(e.songs||[]).length)hl+='<div class="muted">Nenhum louvor definido ainda.</div>';
   hl+='</div>';
   const memRows=list=>{let r='';list.forEach(m=>{
     r+=`<div class="mem${isMe(m.name)?' me':''}" data-m="${esc(m.id)}">`;
@@ -1033,6 +1051,7 @@ function cardHTML(e,past,forceOpen){
 /* ---------- aba Escalas ---------- */
 const naSemana=e=>{const a=parse(e.date),b=parse(hoje());if(!a||!b)return false;const d=Math.round((a-b)/864e5);return d>=0&&d<=8};
 function promptHTML(up){
+  if(visitante)return '';
   if(!myName){
     return '<div class="prompt"><h2>👋 Bem-vindo! Quem é você?</h2><div class="muted">Escolha o seu nome para ver e confirmar a sua escala.</div><button class="btn primary" data-a="othername" style="margin-top:10px">Escolher meu nome</button></div>';
   }
@@ -1318,11 +1337,14 @@ function renderRep(){
 }
 
 function render(){
-  $('quemSou').textContent=myName||'definir meu nome';
+  {const pd=isPend();$('pend').hidden=!pd;document.body.classList.toggle('pendente',pd)}
+  document.body.classList.toggle('visit',visitante);
+  if(visitante&&tab!=='esc'&&tab!=='cal')tab='esc';
+  $('quemSou').textContent=visitante?'Visitante':(myName||'definir meu nome');
   $('quemSou').style.borderBottom=(myName&&!isSuper())?'0':'';$('quemSou').style.cursor=(myName&&!isSuper())?'default':'';
   $('igreja').textContent=config.igreja||'';
   const adm=isAdmin();
-  $('novaEscala').hidden=!adm;$('btnContas').hidden=!adm;$('btnSair').hidden=!me;
+  $('novaEscala').hidden=!adm;$('btnContas').hidden=!adm;{const n=adm?pendentes().length:0;$('btnContas').textContent='⚙ Organizadores'+(n?' ('+n+')':'')}$('btnSair').hidden=!me&&!visitante;$('btnSair').textContent=visitante?'Entrar':'Sair';
   document.querySelectorAll('#pEq [data-a=eqadd],#pIns [data-a=insadd],#pSom [data-a=somadd],#pProj [data-a=projadd]').forEach(b=>b.hidden=!isSuper());
   document.querySelectorAll('#pCal [data-a=gen],#pCal [data-a=gen27]').forEach(b=>b.hidden=!adm);
   $('quemSou').title=me?('Conta: '+me.login):'';
@@ -1385,7 +1407,7 @@ function askName(cb,forcado){
 }
 let usersOk=false,cfgOk=false;
 function exigeNome(){
-  if(!me||myName||nomeForcado||!usersOk||!cfgOk)return;
+  if(!me||myName||nomeForcado||!usersOk||!cfgOk||isPend())return;
   if($('ov').classList.contains('on'))return;
   askName(null,true);
 }
@@ -1642,6 +1664,29 @@ function substModal(eid,mid){
   };
 }
 
+const pendentes=()=>acessoAtivo?Object.entries(users).filter(([id])=>!admins.includes(id)&&!aprovs[id]).map(([id,u])=>({id,login:u.login||'?',nome:u.nome||''})):[];
+function aprovar(id){
+  if(!isAdmin())return;
+  const novos=[...new Set([...admins,id])];
+  if(fb){
+    fb.fs.setDoc(fb.fs.doc(fb.db,'aprovados',id),{ok:true,por:me.uid})
+      .then(()=>fb.fs.setDoc(fb.fs.doc(fb.db,'config','admins'),{uids:novos,supers:supersEf()}))
+      .then(()=>{admins=novos;toast('Acesso liberado');render();contasModal(true)}).catch(failMsg);
+  }else{
+    const ap=lsGet('escala.v6.aprov',[]);if(!ap.includes(id))ap.push(id);lsSet('escala.v6.aprov',ap);aprovs=Object.fromEntries(ap.map(x=>[x,{ok:true}]));
+    lsSet('escala.v6.admins',novos);admins=novos;toast('Acesso liberado');render();contasModal(true);
+  }
+}
+let migAcesso=false;
+async function migrarAcesso(){
+  /* uma vez só, feito pelo Organizador D: libera quem já tem conta e liga a aprovação para as próximas contas */
+  if(!fb||migAcesso||!isSuper()||!okAcc||acessoExiste||!usersOk)return;
+  migAcesso=true;
+  try{
+    for(const id of Object.keys(users)){if(!admins.includes(id)&&!aprovs[id])await fb.fs.setDoc(fb.fs.doc(fb.db,'aprovados',id),{ok:true,migrado:true})}
+    await fb.fs.setDoc(fb.fs.doc(fb.db,'config','acesso'),{ativo:true});
+  }catch(e){migAcesso=false;/* regras ainda não liberadas: tenta de novo na próxima carga */}
+}
 function saveAdmins(list,sup){
   if(!isSuper()){toast('Só o Organizador D pode fazer isso');return}
   const antes=supersEf();
@@ -1655,8 +1700,14 @@ function saveAdmins(list,sup){
 function contasModal(keep){
   if(!isAdmin())return;
   const sup=isSuper(),sl=supersEf();
-  const lista=Object.entries(users).map(([id,u])=>({id,login:u.login||'?',nome:u.nome||''})).sort((a,b)=>a.login.localeCompare(b.login));
+  const pend=pendentes(),pids=new Set(pend.map(x=>x.id));
+  const lista=Object.entries(users).filter(([id])=>!pids.has(id)).map(([id,u])=>({id,login:u.login||'?',nome:u.nome||''})).sort((a,b)=>a.login.localeCompare(b.login));
   let h='<h2>Organizadores</h2><p class="muted">Organizadores criam e editam escalas, equipe e louvores. Os outros só confirmam a própria presença e sugerem louvores.'+(sup?' Os <b>Organizadores D</b> (Felipe e Matheus) são os únicos que podem tornar ou tirar alguém de organizador e mexer nas abas Vozes, Instrumentos, Som e Projeção.':' Os <b>Organizadores D</b> (Felipe e Matheus) são os únicos que podem tornar ou tirar alguém de organizador e mexer nas abas Vozes, Instrumentos, Som e Projeção.')+'</p><div class="replist">';
+  if(pend.length){
+    h+='<div class="sec"><h3>Aguardando aprovação</h3><p class="muted" style="margin-top:0">Só libere quem é do louvor.</p>';
+    pend.forEach(u=>{h+=`<div class="song" data-id="${esc(u.id)}"><div class="n"><b>${esc(u.login)}</b><small>${u.nome?esc(u.nome):'ainda sem nome'}</small></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn small primary" data-act="ok">Aprovar</button>${sup?'<button class="btn small" data-act="del">Excluir</button>':''}</span></div>`});
+    h+='</div><h3 style="margin:14px 0 4px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase">Contas</h3>';
+  }
   lista.forEach(u=>{
     const adm=admins.includes(u.id),su=sl.includes(u.id),eu=me&&u.id===me.uid;
     let tag=su?' · Organizador D':adm?' · organizador':'';
@@ -1674,7 +1725,8 @@ function contasModal(keep){
   showModal(h);$('x').onclick=closeModal;
   $('modal').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
     const id=b.closest('.song').dataset.id,a=b.dataset.act,u=users[id]||{};
-    if(a==='add')saveAdmins([...new Set([...admins,id])]);
+    if(a==='ok')aprovar(id);
+    else if(a==='add')saveAdmins([...new Set([...admins,id])]);
     else if(a==='sup')saveAdmins(admins,[...new Set([...sl,id])]);
     else if(a==='unsup')saveAdmins(admins,sl.filter(x=>x!==id));
     else if(a==='rm')saveAdmins(admins.filter(x=>x!==id),sl);
@@ -1760,7 +1812,7 @@ function migrar(){
   saveConfig();
 }
 function trySeed(k){
-  if(k)ready[k]=1;migrar();
+  if(k)ready[k]=1;migrar();migrarAcesso();
   if(seeded||!(ready.cfg&&ready.adm&&ready.esc)||!isAdmin()||config.seed27q1)return;
   seeded=true;const n=gen27(2);config.seed27q1=true;saveConfig();
   if(n)toast(n+' escalas de jan a mar/2027 criadas');
@@ -1816,6 +1868,7 @@ function copyText(txt){
 document.querySelector('main').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a;
+  if(visitante&&!['toggle','drawer','calnav','caltoday','calsel'].includes(a))return;
   if(a==='new'){requirePin(()=>editEscala());return}
   if(a==='newOn'){const d=b.dataset.d;requirePin(()=>editEscala(null,d));return}
   if(a==='iam'){setMyName(b.dataset.n);return}
@@ -1921,14 +1974,15 @@ function onPick(ev){
   if(sel.value)pend[k]=sel.value;else delete pend[k];
   refreshSaveBar();
 }
-document.addEventListener('change',onPick);document.addEventListener('input',onPick);
+document.addEventListener('change',ev=>{if(!visitante)onPick(ev)});document.addEventListener('input',ev=>{if(!visitante)onPick(ev)});
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 
 $('novaEscala').onclick=()=>requirePin(()=>editEscala(null,tab==='cal'&&cal.sel?cal.sel:undefined));
-$('quemSou').onclick=()=>askName();
-$('quemSou').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();askName()}};
+$('quemSou').onclick=()=>{if(!visitante)askName()};
+$('quemSou').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(!visitante)askName()}};
 $('btnContas').onclick=()=>contasModal();
-$('btnSair').onclick=()=>{if(authApi)authApi.logout()};
+$('pend_sair').onclick=()=>{if(authApi)authApi.logout()};
+$('btnSair').onclick=()=>{if(visitante){sairVisitante();return}if(authApi)authApi.logout()};
 $('titulo').onclick=()=>requirePin(()=>{
   showModal(`<h2>Nome da igreja / ministério</h2><label class="f">Nome<input id="ig" value="${esc(config.igreja)}"></label><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
   $('ig').focus();$('x').onclick=closeModal;$('ok').onclick=()=>{config.igreja=val('ig');closeModal();saveConfig()};
@@ -1949,9 +2003,22 @@ const localAuth={
   start(){const sid=lsGet('escala.v6.session','');const a=this.accounts();const l=Object.keys(a).find(k=>a[k].uid===sid);onUser(l?{uid:sid,login:l}:null)}
 };
 
-function stopData(){usersOk=cfgOk=false;seeded=false;for(const k in ready)delete ready[k];unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
-function showLogin(on){$('login').hidden=!on;if(on){$('lg_err').textContent='';setTimeout(()=>{try{$('lg_u').focus()}catch(e){}},50)}}
+function stopData(){dadosOn=false;okAcc=okApr=okAdm=false;acessoAtivo=false;acessoExiste=false;meAprov=false;aprovs={};usersOk=cfgOk=false;seeded=false;for(const k in ready)delete ready[k];unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
+function showLogin(on){$('login').hidden=!on;if(on){try{setModo(false)}catch(e){}$('lg_err').textContent='';setTimeout(()=>{try{$('lg_u').focus()}catch(e){}},50)}}
+function entrarVisitante(){
+  stopData();visitante=true;me=null;myName='';admins=[];supers=[];users={};lib={};escalas={};
+  showLogin(false);tab='esc';
+  if(fb){
+    const {db,fs}=fb;
+    unsubs.push(fs.onSnapshot(fs.collection(db,'escalas'),snap=>{const o={};snap.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});escalas=o;ready.esc=1;banner('');render()},()=>{ready.esc=1;banner('O acesso de visitante ainda não foi liberado no banco de dados. Peça ao Organizador D.');render()}));
+  }else{
+    escalas=lsGet('escala.v6.local',{});config=Object.assign(defCfg(),lsGet('escala.v6.config',{}));ready.esc=1;
+  }
+  render();window.scrollTo(0,0);
+}
+function sairVisitante(){visitante=false;stopData();escalas={};banner('');showLogin(true);render()}
 function onUser(u){
+  if(u)visitante=false;
   stopData();
   if(!u){me=null;myName='';admins=[];supers=[];users={};escalas={};lib={};showLogin(true);render();return}
   me={uid:u.uid,login:u.login,nome:''};
@@ -1961,39 +2028,58 @@ function onUser(u){
 function startLocalData(){
   escalas=lsGet('escala.v6.local',{});lib=lsGet('escala.v6.louvores',{});config=Object.assign(defCfg(),lsGet('escala.v6.config',{}));
   users=lsGet('escala.v6.users',{});admins=lsGet('escala.v6.admins',[]);supers=lsGet('escala.v6.supers',[]);
+  acessoAtivo=true;acessoExiste=true;{const ap=lsGet('escala.v6.aprov',[]);aprovs=Object.fromEntries(ap.map(x=>[x,{ok:true}]));meAprov=ap.includes(me.uid)}
   me.nome=(users[me.uid]||{}).nome||'';myName=me.nome;usersOk=cfgOk=true;render();ready.cfg=ready.adm=ready.esc=1;trySeed();exigeNome();
 }
 function startRemote(){
+  const {db,fs}=fb;
+  const silencio=()=>{};
+  dadosOn=false;okAcc=okApr=okAdm=false;acessoAtivo=false;acessoExiste=false;meAprov=false;aprovs={};
+  const portao=()=>{
+    if(!(okAcc&&okApr&&okAdm))return;
+    if(!isPend()&&!dadosOn){dadosOn=true;iniciaDados()}
+    render();
+  };
+  unsubs.push(fs.onSnapshot(fs.doc(db,'config','acesso'),s=>{acessoExiste=s.exists();acessoAtivo=s.exists()&&s.data().ativo===true;okAcc=true;portao()},()=>{okAcc=true;portao()}));
+  unsubs.push(fs.onSnapshot(fs.doc(db,'aprovados',me.uid),s=>{meAprov=s.exists();okApr=true;portao()},()=>{okApr=true;portao()}));
+  unsubs.push(fs.onSnapshot(fs.doc(db,'config','admins'),s=>{admins=s.exists()?(s.data().uids||[]):[];supers=s.exists()?(s.data().supers||[]):[];okAdm=true;portao();trySeed('adm')},()=>{okAdm=true;portao()}));
+  unsubs.push(fs.onSnapshot(fs.collection(db,'aprovados'),snap=>{const m={};snap.forEach(d=>{m[d.id]=d.data()});aprovs=m;render()},silencio));
+}
+function iniciaDados(){
   const {db,fs}=fb,erro=()=>banner('Não foi possível ler os dados agora. Verifique a internet e as regras do Firestore.');
   const col=(name,fn)=>unsubs.push(fs.onSnapshot(fs.collection(db,name),snap=>{const m={};snap.forEach(d=>{m[d.id]=d.data()});fn(m)},erro));
   col('escalas',m=>{const o={};Object.values(m).forEach(x=>{if(x&&x.id)o[x.id]=x});escalas=o;banner('');render();trySeed('esc')});
   col('louvores',m=>{const o={};Object.values(m).forEach(x=>{if(x&&x.id)o[x.id]=x});lib=o;if(tab==='esc')renderRep()});
   col('users',m=>{users=m;usersOk=true;if(me){me.nome=(m[me.uid]||{}).nome||'';myName=me.nome}render();exigeNome()});
   unsubs.push(fs.onSnapshot(fs.doc(db,'config','main'),s=>{config=Object.assign(defCfg(),s.exists()?s.data():{});cfgOk=true;render();trySeed('cfg');exigeNome()},()=>{}));
-  unsubs.push(fs.onSnapshot(fs.doc(db,'config','admins'),s=>{admins=s.exists()?(s.data().uids||[]):[];supers=s.exists()?(s.data().supers||[]):[];render();trySeed('adm')},()=>{}));
 }
 const COD_D='777';
 async function claimAdmin(id,login,codigo){
-  /* toda conta nova é organizador; com o código especial vira Organizador D. A primeira conta é sempre D. */
+  /* a primeira conta é Organizador D. Com o código especial vira D. As demais ficam aguardando aprovação. */
   const querD=!!codigo&&codigo===COD_D;
-  let aviso=(codigo&&!querD)?'Código especial incorreto. Sua conta foi criada como organizador.':'';
+  let aviso=(codigo&&!querD)?'Código especial incorreto. Sua conta aguarda aprovação.':'';
   try{
     if(fb){
       const ref=fb.fs.doc(fb.db,'config','admins'),s=await fb.fs.getDoc(ref);
-      if(!s.exists())await fb.fs.setDoc(ref,{uids:[id],supers:[id]});
-      else{
-        const d=s.data(),cur=d.uids||[],sup=(d.supers&&d.supers.length)?d.supers:[cur[0]].filter(Boolean);
-        await fb.fs.setDoc(ref,{uids:[...new Set([...cur,id])],supers:querD?[...new Set([...sup,id])]:sup});
-      }
       await fb.fs.setDoc(fb.fs.doc(fb.db,'users',id),{login,nome:''});
+      if(!s.exists())await fb.fs.setDoc(ref,{uids:[id],supers:[id]});
+      else if(querD){
+        try{
+          await fb.fs.setDoc(fb.fs.doc(fb.db,'promo',id),{codigo});
+          const d=s.data(),cur=d.uids||[],sup=(d.supers&&d.supers.length)?d.supers:[cur[0]].filter(Boolean);
+          await fb.fs.setDoc(ref,{uids:[...new Set([...cur,id])],supers:[...new Set([...sup,id])]});
+        }catch(e){aviso='Código especial não aceito. Sua conta aguarda aprovação.'}
+      }
     }else{
       const l=lsGet('escala.v6.admins',[]),sp=lsGet('escala.v6.supers',[]);
-      const n=[...new Set([...l,id])];lsSet('escala.v6.admins',n);admins=n;
-      const ns=(!l.length||querD)?[...new Set([...sp,id])]:sp;lsSet('escala.v6.supers',ns);supers=ns;
+      if(!l.length||querD){
+        const n=[...new Set([...l,id])];lsSet('escala.v6.admins',n);admins=n;
+        const ns=[...new Set([...sp,id])];lsSet('escala.v6.supers',ns);supers=ns;
+      }
       const u=lsGet('escala.v6.users',{});u[id]={login,nome:''};lsSet('escala.v6.users',u);users=u;
     }
-  }catch(e){aviso='Conta criada, mas não consegui liberar o acesso de organizador. Avise o Organizador D.'}
-  render();trySeed();
+  }catch(e){aviso='Conta criada, mas houve uma falha ao registrar. Tente entrar de novo.'}
+  render();trySeed();exigeNome();
   if(aviso)setTimeout(()=>toast(aviso),900);
 }
 function msgErr(e){
@@ -2012,7 +2098,7 @@ function setModo(criar){
   $('lg_ok').textContent=criar?'Criar conta':'Entrar';
   $('lg_p').autocomplete=criar?'new-password':'current-password';
   $('lg_hint').textContent=criar?'Escolha um login e uma senha de pelo menos 6 caracteres. Não precisa de e-mail nem de confirmação.':'Ainda não tem conta? Toque em “Criar conta”.';
-  $('lg_cw').hidden=!criar;$('lg_forgot').hidden=criar;if(criar)$('lg_help').hidden=true;
+  $('lg_cw').hidden=!criar;$('lg_vis').hidden=criar;$('lg_forgot').hidden=criar;if(criar)$('lg_help').hidden=true;
   $('lg_err').textContent='';
 }
 async function enviarLogin(){
@@ -2033,6 +2119,7 @@ $('lgEntrar').onclick=()=>setModo(false);
 $('lgCriar').onclick=()=>setModo(true);
 $('lg_forgot').onclick=()=>{$('lg_help').hidden=!$('lg_help').hidden};
 $('lg_ok').onclick=enviarLogin;
+$('lg_vis').onclick=()=>entrarVisitante();
 $('lg_p').onkeydown=ev=>{if(ev.key==='Enter')enviarLogin()};
 $('lg_u').onkeydown=ev=>{if(ev.key==='Enter')$('lg_p').focus()};
 setModo(false);
