@@ -294,6 +294,53 @@ select.dup{border-color:#ff6b81!important;box-shadow:0 0 0 3px rgba(255,107,129,
 .drawer.open .dtog .t-fe{display:inline}
 .drawer.open .dtog .t-ab{display:none}
 .drawer.fixa .dh{cursor:default}
+
+/* ---------- minhas escalas ---------- */
+.mnsum{background:linear-gradient(160deg,rgba(233,185,91,.16),rgba(157,140,255,.10) 70%),var(--card);border:1px solid rgba(233,185,91,.35);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+.mnsum h2{margin:0 0 2px;font-size:1.05rem}
+.mnsum .muted{font-size:.88rem}
+.mn{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.mn .top{display:flex;gap:12px;align-items:center}
+.mn .t{font-weight:700}
+.mn .s{font-size:.82rem;color:var(--mute)}
+.mn .role{display:flex;align-items:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.mn .role .rn{font-weight:600}
+.mn .st{display:flex;gap:8px;margin-top:8px}
+.mn .st button{flex:1}
+.mn .soon{font-size:.8rem;color:var(--mute);margin-top:6px}
+.mn .sg{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.mn .sg h4{margin:0 0 4px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.mn .sl{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:.92rem}
+.mn .sl .k{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--gold2)}
+.mn .sl .eu{color:var(--gold2);font-size:.76rem;font-weight:700}
+.mn .more{margin-top:10px;width:100%}
+
+/* ---------- ausências e cores ---------- */
+.aus{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.aus .warn{font-size:.78rem;color:var(--wait);margin-top:2px}
+.abs{color:var(--no);font-weight:600;font-size:.78rem}
+.ausbox{background:var(--nobg);border:1px solid rgba(255,145,138,.35);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.85rem;color:var(--no)}
+.cdots{display:inline-flex;gap:5px;vertical-align:middle;margin-left:8px}
+.cdot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.cdots.big{margin:4px 0 0;gap:10px}.cdots.big .cdot{width:30px;height:30px}
+.cpal{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.cor{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;padding:0;position:relative;box-shadow:0 0 0 1.5px rgba(255,255,255,.35);min-width:0;min-height:0}
+.cor.on{box-shadow:0 0 0 3px var(--gold)}
+.cor.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.cor.custom{background:conic-gradient(#f43f5e,#facc15,#4ade80,#22d3ee,#6366f1,#d946ef,#f43f5e);overflow:hidden}
+.cor.custom::after{content:'+';position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#fff;text-shadow:0 0 3px #000}
+.cor.custom input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+
+/* ---------- roleta de nomes ---------- */
+.wheelw{position:relative;margin:10px 0 14px}
+.wheel{height:220px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:88px 0;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wheel::-webkit-scrollbar{display:none}
+.wi{height:44px;line-height:44px;text-align:center;scroll-snap-align:center;font-size:1.25rem;font-weight:700;color:var(--mute);cursor:pointer;transition:transform .12s,opacity .12s,color .12s;user-select:none;-webkit-user-select:none}
+.wi.sel{color:var(--gold2)}
+.wband{position:absolute;left:0;right:0;top:88px;height:44px;border-top:1.5px solid rgba(233,185,91,.55);border-bottom:1.5px solid rgba(233,185,91,.55);background:rgba(233,185,91,.07);border-radius:12px;pointer-events:none}
+.tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto!important;padding-left:11px!important;padding-right:11px!important}
 </style>
 </head>
 <body>
@@ -306,9 +353,11 @@ select.dup{border-color:#ff6b81!important;box-shadow:0 0 0 3px rgba(255,107,129,
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="esc" aria-selected="true">Escalas</button>
     <button role="tab" data-tab="cal" aria-selected="false">Calendário</button>
+    <button role="tab" data-tab="min" aria-selected="false">Minhas</button>
     <button role="tab" data-tab="eq" aria-selected="false">Vozes</button>
     <button role="tab" data-tab="ins" aria-selected="false">Instrumentos</button>
     <button role="tab" data-tab="som" aria-selected="false">Som</button>
+    <button role="tab" data-tab="proj" aria-selected="false">Projeção</button>
   </nav>
 </div></header>
 
@@ -329,10 +378,16 @@ select.dup{border-color:#ff6b81!important;box-shadow:0 0 0 3px rgba(255,107,129,
   </section>
   <section id="pSom" hidden>
     <div class="repbar" style="align-items:center"><h2 style="margin:0;font-size:1.1rem;flex:1">Mesa de som <span id="somCount" class="muted"></span></h2><button class="btn primary" data-a="somadd">+ Adicionar pessoa</button></div>
-    <p class="muted" style="margin-top:0">Quem opera a mesa de som. Cada culto novo já vem com uma pessoa daqui, em rodízio.</p>
+    <p class="muted" style="margin-top:0">Quem opera a mesa de som. Em cada culto novo a vaga da mesa começa aberta.</p>
     <div id="somList"></div>
     <div id="somNext"></div>
   </section>
+  <section id="pProj" hidden>
+    <div class="repbar" style="align-items:center"><h2 style="margin:0;font-size:1.1rem;flex:1">Projeção <span id="projCount" class="muted"></span></h2><button class="btn primary" data-a="projadd">+ Adicionar pessoa</button></div>
+    <p class="muted" style="margin-top:0">Quem opera a projeção (letras e slides). Em cada culto novo a vaga da projeção começa aberta.</p>
+    <div id="projList"></div>
+  </section>
+  <section id="pMin" hidden><div id="minList"></div></section>
   <section id="pCal" hidden>
     <div class="calbar"><button class="btn" data-a="calnav" data-n="-1" aria-label="Mês anterior">‹</button><h2 id="calTitle"></h2><button class="btn" data-a="calnav" data-n="1" aria-label="Próximo mês">›</button></div>
     <div style="text-align:center;margin-bottom:10px"><button class="btn small" data-a="caltoday">Ir para hoje</button> <button class="btn small" data-a="gen">Gerar escalas do mês</button> <button class="btn small" data-a="gen27">Gerar domingos de 2027</button></div>
@@ -351,8 +406,11 @@ select.dup{border-color:#ff6b81!important;box-shadow:0 0 0 3px rgba(255,107,129,
   <div class="seg"><button id="lgEntrar" class="on" type="button">Entrar</button><button id="lgCriar" type="button">Criar conta</button></div>
   <label class="f">Login<input id="lg_u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="login"></label>
   <label class="f">Senha<input id="lg_p" type="password" autocomplete="current-password" placeholder="senha"></label>
+  <label class="f" id="lg_cw" hidden>Código de organizador (opcional)<input id="lg_c" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="só se você for organizador"></label>
   <div id="lg_err" class="lerr" role="alert"></div>
   <button class="btn primary" id="lg_ok" type="button" style="width:100%;padding:12px">Entrar</button>
+  <div style="text-align:center;margin-top:10px"><button class="link" id="lg_forgot" type="button">Esqueci a senha</button></div>
+  <div id="lg_help" class="muted" hidden style="margin-top:10px;background:rgba(233,185,91,.08);border:1px solid rgba(233,185,91,.35);border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.45"><b style="color:var(--gold2)">Como recuperar o acesso</b><br>Como o site não usa e-mail, a senha não pode ser reenviada. Faça assim:<br>1. Toque em <b>Criar conta</b> e use <b>outro login</b> (ex.: seunome2) e uma senha nova.<br>2. Se na roleta o seu nome não aparecer (por estar na conta antiga), peça ao organizador para tocar em <b>Excluir</b> na conta antiga, em ⚙ Organizadores.</div>
   <p class="muted" id="lg_hint" style="margin-bottom:0"></p>
 </div></div>
 
@@ -371,7 +429,9 @@ const firebaseConfig = {
   appId: "1:481929536528:web:5f7492da8a7ed6fd5c9695"
 };
 
-const ORDEM=['Ministro','Violão','Teclado','Baixo','Guitarra','Bateria','Mesa de som'];
+const D_NOMES=['Felipe','Matheus'];
+const ehNomeD=id=>{const n=norm((users[id]||{}).nome||'');return D_NOMES.some(x=>norm(x)===n)};
+const ORDEM=['Ministro','Violão','Teclado','Baixo','Guitarra','Bateria','Mesa de som','Projeção'];
 const DEFAULT_ROSTER=[
   ...[['Gabi','Day','Renan'],['Ana','Luã','Shadia'],['Fran','Isabely','Luiz Eduardo'],['Neriel','Sara']].flatMap((nomes,i)=>nomes.map(name=>({name,role:'Ministro',equipe:i+1}))),
   {name:'Neriel',role:'Violão'},
@@ -379,7 +439,8 @@ const DEFAULT_ROSTER=[
   {name:'Guilherme',role:'Baixo'},{name:'João',role:'Baixo'},
   {name:'Matheus',role:'Guitarra'},{name:'Luiz Eduardo',role:'Guitarra'},
   {name:'Bryan',role:'Bateria'},{name:'L Felipe',role:'Bateria'},
-  {name:'Tiago',role:'Mesa de som'},{name:'Matheus',role:'Mesa de som'},{name:'Leo',role:'Mesa de som'}
+  {name:'Tiago',role:'Mesa de som'},{name:'Matheus',role:'Mesa de som'},{name:'Leo',role:'Mesa de som'},
+  {name:'Talita',role:'Projeção'},{name:'Afonso',role:'Projeção'}
 ];
 const ROLES=ORDEM;
 const SUGESTOES=['Bateria','Baixo','Guitarra','Violão','Teclado','Vocal','Backing vocal','Ministro','Som / Mídia'];
@@ -392,8 +453,8 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),m.length>40?4200:2200)}
 
 let escalas={}, lib={}, config={igreja:'',pinHash:'',roster:DEFAULT_ROSTER.map(r=>({...r}))};
-let myName='', me=null, admins=[], users={}, open=lsGet('escala.v6.abertas',{});
-let tab=(()=>{try{const t=sessionStorage.getItem('escala.tab');return t==='cal'||t==='eq'||t==='ins'||t==='som'?t:'esc'}catch(e){return 'esc'}})();
+let myName='', me=null, admins=[], supers=[], users={}, open=lsGet('escala.v6.abertas',{});
+let tab=(()=>{try{const t=sessionStorage.getItem('escala.tab');return t==='cal'||t==='eq'||t==='ins'||t==='som'||t==='proj'||t==='min'?t:'esc'}catch(e){return 'esc'}})();
 const now0=new Date();
 let cal={y:now0.getFullYear(),m:now0.getMonth(),sel:null};
 let fb=null;
@@ -433,7 +494,10 @@ async function update(id,fn){
 
 /* ---------- permissões ---------- */
 const isAdmin=()=>!!(me&&admins.includes(me.uid));
+const supersEf=()=>supers.filter(x=>admins.includes(x)).length?supers.filter(x=>admins.includes(x)):(admins.length?[admins[0]]:[]);
+const isSuper=()=>!!(me&&supersEf().includes(me.uid));
 function requirePin(cb){if(isAdmin())cb();else toast('Só o organizador pode fazer isso')}
+function requireD(cb){if(isSuper())cb();else toast('Só o Organizador D pode alterar a equipe')}
 const canRow=m=>isAdmin()||isMe(m.name);
 
 /* ---------- datas ---------- */
@@ -455,6 +519,23 @@ function substHTML(m){
   return h+'</div>';
 }
 const sortedEscalas=()=>Object.values(escalas).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.hora||'').localeCompare(b.hora||''));
+
+/* ---------- ausências ---------- */
+const myAus=()=>(me&&users[me.uid]&&users[me.uid].aus)||[];
+const ausCovers=(a,d)=>!!(a&&a.from&&d&&d>=a.from&&d<=(a.to||a.from));
+function absOf(name,date){
+  if(!name||!date)return null;const n=norm(name);
+  for(const u of Object.values(users)){if(u&&u.nome&&norm(u.nome)===n){const a=(u.aus||[]).find(x=>ausCovers(x,date));if(a)return a}}
+  return null;
+}
+const absTag=(name,date)=>absOf(name,date)?' · ausente':'';
+const ausFmt=d=>{const x=parse(d);return x?x.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.',''):''};
+const ausLabel=a=>a.to&&a.to!==a.from?ausFmt(a.from)+' a '+ausFmt(a.to):ausFmt(a.from);
+let ausDate='';
+/* ---------- cores do culto ---------- */
+const PALETA=['#ffffff','#111827','#1e3a8a','#3b82f6','#14b8a6','#16a34a','#facc15','#f97316','#dc2626','#7f1d1d','#ec4899','#7c3aed','#d4a017','#e7d9c0','#6b7280','#92400e'];
+const coresOk=e=>((e&&e.cores)||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c)).slice(0,6);
+const coresHTML=(e,big)=>{const l=coresOk(e);return l.length?`<span class="cdots${big?' big':''}" aria-label="Paleta">${l.map(c=>`<span class="cdot" style="background:${c}"></span>`).join('')}</span>`:''};
 const norm=s=>String(s||'').trim().toLowerCase();
 
 /* ---------- card de escala ---------- */
@@ -466,10 +547,11 @@ const SVGS={
  teclado:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M8.3 12.5V18M12 12.5V18M15.7 12.5V18"/><rect x="6.6" y="6.6" width="3.4" height="5.9" rx=".6" fill="currentColor" stroke="none"/><rect x="14" y="6.6" width="3.4" height="5.9" rx=".6" fill="currentColor" stroke="none"/>',
  bateria:'<ellipse cx="12" cy="12" rx="7.5" ry="2.8"/><path d="M4.5 12v5.2c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V12M8.5 14.4l.6 4.9M15.5 14.4l-.6 4.9"/><path d="M7 3.2l4.2 6.4M17 3.2l-4.2 6.4"/>',
  notas:'<path d="M9 18V6.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+ proj:'<rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M12 16v4M8 20h8"/>',
  mixer:'<path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.3" fill="var(--card)"/><circle cx="15" cy="16" r="2.3" fill="var(--card)"/>',
  nota:'<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'
 };
-const ICONES=[['ministro','🎤','#e11d48','mic'],['vocal','🎤','#e11d48','mic'],['backing','🎶','#db2777','notas'],['viol','🎸','#d97706','violao'],['guitarra','⚡','#dc2626','guitarra'],['baixo','🎻','#0891b2','baixo'],['teclado','🎹','#7c3aed','teclado'],['bateria','🥁','#16a34a','bateria'],['som','🎛️','#64748b','mixer'],['mídia','🎛️','#64748b','mixer'],['midia','🎛️','#64748b','mixer']];
+const ICONES=[['ministro','🎤','#e11d48','mic'],['vocal','🎤','#e11d48','mic'],['backing','🎶','#db2777','notas'],['viol','🎸','#d97706','violao'],['guitarra','⚡','#dc2626','guitarra'],['baixo','🎻','#0891b2','baixo'],['teclado','🎹','#7c3aed','teclado'],['bateria','🥁','#16a34a','bateria'],['som','🎛️','#64748b','mixer'],['mídia','🎛️','#64748b','mixer'],['midia','🎛️','#64748b','mixer'],['proje','📽️','#0ea5e9','proj']];
 function roleIcon(r){const n=norm(r);const f=ICONES.find(x=>n.includes(x[0]));return f?{e:f[1],c:f[2],k:f[3]}:{e:'🎵',c:'#64748b',k:'nota'}}
 const svg=(k,size)=>k==='mic'?`<span class="si" aria-hidden="true" style="font-size:${Math.round(size*0.95)}px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">🎤</span>`:`<svg class="si" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVGS[k]||SVGS.nota}</svg>`;
 const ico=r=>{const i=roleIcon(r);return `<span class="ic" aria-hidden="true" style="color:${i.c};background:color-mix(in srgb,${i.c} 16%,var(--card))">${svg(i.k,22)}</span>`};
@@ -486,11 +568,12 @@ function cardHTML(e,past,forceOpen){
   const d=parse(e.date),c=counts(e),isOpen=forceOpen||!!open[e.id];
   let h=`<article class="escala${isOpen?' open':''}${past?' past':''}" data-id="${esc(e.id)}">`;
   h+=`<button class="eh" data-a="toggle"><div class="date"><b>${d?d.getDate():'?'}</b><span>${d?d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''):''}</span></div>`;
-  h+=`<div class="einfo"><div class="t">${esc(e.culto||'Culto')}</div><div class="s">${esc(longDate(e.date))}${e.hora?' · '+esc(e.hora):''}${vozEq(e)?' · <span style="color:#e11d48">'+svg('mic',13)+'</span> Equipe '+vozEq(e):''}</div>`;
+  h+=`<div class="einfo"><div class="t">${esc(e.culto||'Culto')}${coresHTML(e)}</div><div class="s">${esc(longDate(e.date))}${e.hora?' · '+esc(e.hora):''}${vozEq(e)?' · <span style="color:#e11d48">'+svg('mic',13)+'</span> Equipe '+vozEq(e):''}</div>`;
   h+=`<div class="s">${c.ok} confirmados · ${c.wait} pendentes${c.no?' · '+c.no+' não podem':''} · ${(e.songs||[]).length} louvores</div>${(e.songs||[]).length?`<div class="s songs">♪ ${(e.songs||[]).map(x=>esc(x.title)+(x.key?' ('+esc(x.key)+')':'')).join(' · ')}</div>`:''}</div><span class="chev">▸</span></button>`;
   h+='<div class="body">';
   if(isAdmin())h+=`<div class="sec" style="margin-top:12px"><button class="btn editTop" data-a="edit">✎ Editar escala</button></div>`;
   if(e.lider)h+=`<div class="sec muted">Dirigente: <b>${esc(e.lider)}</b></div>`;
+  if(coresOk(e).length)h+=`<div class="sec"><h3>Paleta</h3>${coresHTML(e,true)}</div>`;
   let hl='<div class="sec"><h3>Louvores <button class="btn small addsong" data-a="addsong">♪ + Adicionar louvor</button></h3>';
   (e.songs||[]).forEach((s,i)=>{
     hl+=`<div class="song" data-s="${esc(s.id)}"><span class="num">${i+1}</span><div class="n"><b>${esc(s.title)}</b>`;
@@ -505,16 +588,16 @@ function cardHTML(e,past,forceOpen){
   const memRows=list=>{let r='';list.forEach(m=>{
     r+=`<div class="mem${isMe(m.name)?' me':''}" data-m="${esc(m.id)}">`;
     if(m.name){
-      r+=`${ico(m.role)}<div class="n"><b>${esc(m.name)}${isMe(m.name)?' (você)':''}</b><small>${esc(m.role)}</small></div>`;
-      r+=(canRow(m)&&(isAdmin()||naSemana(e)))?`<div class="st"><button class="ok${m.status==='confirmado'?' on':''}" data-a="st" data-v="confirmado">✓ Confirmo</button><button class="no${m.status==='recusou'?' on':''}" data-a="st" data-v="recusou">✕ Não posso</button></div>`:`<div class="st">${m.status==='confirmado'?'<span class="pill ok">✓ Confirmado</span>':m.status==='recusou'?'<span class="pill no">✕ Não pode</span>':'<span class="pill wait">⏳ Pendente</span>'}</div>`;
+      {const ab=absOf(m.name,e.date);r+=`${ico(m.role)}<div class="n"><b>${esc(m.name)}${isMe(m.name)?' (você)':''}</b><small>${esc(m.role)}${ab?` · <span class="abs">🚫 ausente${isAdmin()&&ab.note?' ('+esc(ab.note)+')':''}</span>`:''}</small></div>`;}
+      r+=canRow(m)?`<div class="st"><button class="ok${m.status==='confirmado'?' on':''}" data-a="st" data-v="confirmado">✓ Confirmo</button><button class="no${m.status==='recusou'?' on':''}" data-a="st" data-v="recusou">✕ Não posso</button></div>`:`<div class="st">${m.status==='confirmado'?'<span class="pill ok">✓ Confirmado</span>':m.status==='recusou'?'<span class="pill no">✕ Não pode</span>':'<span class="pill wait">⏳ Pendente</span>'}</div>`;
       if(m.status==='recusou')r+=substHTML(m);
     }else{
-      r+=`${ico(m.role)}<div class="n"><b class="muted">Vaga aberta</b><small>${esc(m.role)}</small></div><div class="st"><select class="pick" data-a="pick" aria-label="Quem vai tocar"><option value="">${norm(m.role)==='ministro'?'Quem vai cantar?':'Quem vai tocar?'}</option>${pickOps(m.role,e).map(n=>`<option value="${esc(n)}">${esc(nomeEq(n))}${isMe(n)?' (eu)':''}</option>`).join('')}</select>${isAdmin()?'<button class="ibtn delvaga" data-a="delvaga" type="button" title="Tirar esta vaga" aria-label="Tirar esta vaga">✕</button>':''}</div>`;
+      r+=`${ico(m.role)}<div class="n"><b class="muted">Vaga aberta</b><small>${esc(m.role)}</small></div><div class="st"><select class="pick" data-a="pick" aria-label="Quem vai tocar"><option value="">${norm(m.role)==='ministro'?'Quem vai cantar?':'Quem vai tocar?'}</option>${pickOps(m.role,e).map(n=>`<option value="${esc(n)}">${esc(nomeEq(n)+absTag(n,e.date))}${isMe(n)?' (eu)':''}</option>`).join('')}</select>${isAdmin()?'<button class="ibtn delvaga" data-a="delvaga" type="button" title="Tirar esta vaga" aria-label="Tirar esta vaga">✕</button>':''}</div>`;
     }
     r+='</div>';
   });return r};
-  const isVoz=m=>roleIcon(m.role).k==='mic',isSom=m=>roleIcon(m.role).k==='mixer';
-  const vozes=(e.members||[]).filter(isVoz),som=(e.members||[]).filter(isSom),instr=(e.members||[]).filter(m=>!isVoz(m)&&!isSom(m));
+  const isVoz=m=>roleIcon(m.role).k==='mic',isSom=m=>roleIcon(m.role).k==='mixer',isProj=m=>roleIcon(m.role).k==='proj';
+  const vozes=(e.members||[]).filter(isVoz),som=(e.members||[]).filter(isSom),proj=(e.members||[]).filter(isProj),instr=(e.members||[]).filter(m=>!isVoz(m)&&!isSom(m)&&!isProj(m));
   let he='';
   const pendN=l=>l.filter(m=>m.name&&m.status!=='confirmado'&&m.status!=='recusou').length+l.filter(m=>!m.name).length;
   const gaveta=(g,titulo,ico2,cor,list,rodape)=>{
@@ -527,6 +610,7 @@ function cardHTML(e,past,forceOpen){
   he+=gaveta('vz','Vozes'+(vozEq(e)?' · Equipe '+vozEq(e):''),svg('mic',18),'#e11d48',vozes,isAdmin()?'<button class="btn addvoz" data-a="addvoz" type="button">+ Adicionar voz</button>':'');
   he+=gaveta('ins','Instrumentos',svg('violao',18),'var(--gold2)',instr,'');
   he+=gaveta('som','Mesa de som',svg('mixer',18),'var(--mute)',som,'');
+  he+=gaveta('proj','Projeção',svg('proj',18),'#0ea5e9',proj,'');
   if(!(e.members||[]).length)he+='<div class="sec muted">Ninguém escalado ainda. Use “Editar escala”.</div>';
   h+=hl+he;
   if(e.notas)h+=`<div class="sec"><h3>Avisos</h3><div class="notes">${esc(e.notas)}</div></div>`;
@@ -535,16 +619,10 @@ function cardHTML(e,past,forceOpen){
 }
 
 /* ---------- aba Escalas ---------- */
-const naSemana=e=>{const a=parse(e.date),b=parse(hoje());if(!a||!b)return false;const d=Math.round((a-b)/864e5);return d>=0&&d<=6};
+const naSemana=e=>{const a=parse(e.date),b=parse(hoje());if(!a||!b)return false;const d=Math.round((a-b)/864e5);return d>=0&&d<=8};
 function promptHTML(up){
   if(!myName){
-    const taken=takenNames();
-    const names=[...new Set([...(config.roster||[]).map(r=>(r.name||'').trim()),...up.flatMap(e=>(e.members||[]).map(m=>(m.name||'').trim()))].filter(n=>n&&!taken.has(norm(n))))].sort((a,b)=>a.localeCompare(b));
-    if(!names.length)return '';
-    let h='<div class="prompt"><h2>👋 Bem-vindo! Quem é você?</h2><div class="muted">Toque no seu nome para ver e confirmar a sua escala.</div><div class="chips">';
-    names.forEach(n=>h+=`<button class="chip" data-a="iam" data-n="${esc(n)}">${esc(n)}</button>`);
-    h+='</div><button class="link" data-a="othername">Meu nome não está na lista</button></div>';
-    return h;
+    return '<div class="prompt"><h2>👋 Bem-vindo! Quem é você?</h2><div class="muted">Escolha o seu nome para ver e confirmar a sua escala.</div><button class="btn primary" data-a="othername" style="margin-top:10px">Escolher meu nome</button></div>';
   }
   const upAll=up;up=up.filter(naSemana);
   if(!up.length)return '';
@@ -578,8 +656,79 @@ function renderEsc(){
   window.scrollTo(0,sc);
 }
 
+/* ---------- aba Minhas ---------- */
+const ausHTML=()=>{
+  const t=hoje(),l=myAus().filter(a=>(a.to||a.from)>=t);
+  let h='<article class="mn"><div class="top" style="justify-content:space-between"><div class="t">🚫 Datas em que não posso</div><button class="btn small" data-a="ausadd">+ Marcar</button></div>';
+  if(!l.length)h+='<div class="soon">Nenhuma ausência marcada. Se for viajar ou não puder em algum dia, marque aqui para o organizador saber.</div>';
+  l.forEach(a=>{
+    const conf=sortedEscalas().filter(e=>ausCovers(a,e.date)&&(e.members||[]).some(m=>isMe(m.name)));
+    h+=`<div class="aus"><div><b>${esc(ausLabel(a))}</b>${a.note?` <span class="muted">· ${esc(a.note)}</span>`:''}${conf.length?`<div class="warn">⚠ Você está escalado(a) em ${conf.map(e=>esc(shortDate(e.date))).join(', ')}. Toque em “Não posso” nessa escala.</div>`:''}</div><button class="ibtn" data-a="ausdel" data-id="${esc(a.id)}" aria-label="Remover ausência">✕</button></div>`;
+  });
+  return h+'</article>';
+};
+function ausModal(){
+  ensureName(()=>{
+    showModal(`<h2>Marcar ausência</h2><p class="muted">Dias em que você não pode servir. O organizador vê isso ao montar a escala.</p><div class="grid2"><label class="f">De<input id="a_de" type="date" value="${hoje()}"></label><label class="f">Até (opcional)<input id="a_ate" type="date"></label></div><label class="f">Motivo (opcional)<input id="a_nt" maxlength="60" placeholder="viagem, trabalho…" autocomplete="off"></label><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
+    $('x').onclick=closeModal;
+    $('ok').onclick=()=>{
+      const de=$('a_de').value,ate=$('a_ate').value;
+      if(!de){toast('Escolha a data');return}
+      if(ate&&ate<de){toast('A data final vem antes da inicial');return}
+      const a={id:uid(),from:de,to:ate&&ate!==de?ate:'',note:val('a_nt')};
+      closeModal();saveAus([...myAus(),a].sort((x,y)=>x.from.localeCompare(y.from)));
+      const conf=sortedEscalas().filter(e=>ausCovers(a,e.date)&&(e.members||[]).some(m=>isMe(m.name)));
+      toast(conf.length?'Ausência salva. Você está escalado(a) em '+conf.map(e=>shortDate(e.date)).join(', ')+': responda “Não posso” nela.':'Ausência salva');
+    };
+  });
+}
+function saveAus(list){
+  if(!me)return;
+  users[me.uid]=Object.assign({},users[me.uid]||{login:me.login,nome:myName},{aus:list});
+  if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'users',me.uid),{aus:list},{merge:true}).catch(failMsg);else lsSet('escala.v6.users',users);
+  render();
+}
+function renderMin(){
+  const box=$('minList');if(!box)return;
+  const t=hoje(),up=sortedEscalas().filter(e=>(e.date||'')>=t);
+  if(!myName){box.innerHTML=promptHTML(up)||'<div class="empty"><p><b>Quem é você?</b></p><p>Toque em <b>definir meu nome</b> lá em cima para ver as suas escalas.</p></div>';return}
+  const items=[];
+  up.forEach(e=>{
+    const own=(e.members||[]).filter(m=>isMe(m.name)),subs=(e.members||[]).filter(m=>m.status==='recusou'&&isMe(m.substituto));
+    if(own.length||subs.length)items.push({e,own,subs});
+  });
+  if(!items.length){box.innerHTML=`<div class="mnsum"><h2>Olá, ${esc(myName)}!</h2><div class="muted">Você não está escalado(a) nos próximos cultos. Se o seu nome está diferente na escala, <button class="link" data-a="othername" style="text-decoration:underline">troque seu nome</button>.</div></div>`+ausHTML();return}
+  const dias=e=>{const a=parse(e.date),b=parse(t);const n=Math.round((a-b)/864e5);return n<=0?'hoje':n===1?'amanhã':'em '+n+' dias'};
+  const first=items[0].e;
+  let h=`<div class="mnsum"><h2>Olá, ${esc(myName)}!</h2><div class="muted">Você está escalado(a) em <b>${items.length}</b> ${items.length===1?'culto':'cultos'}. Próximo: <b>${esc(longDate(first.date))}</b> (${dias(first)}).</div></div>`+ausHTML();
+  items.forEach(({e,own,subs})=>{
+    const d=parse(e.date),sem=naSemana(e);
+    h+=`<article class="mn" data-id="${esc(e.id)}"><div class="top"><div class="date"><b>${d?d.getDate():'?'}</b><span>${d?d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''):''}</span></div><div><div class="t">${esc(e.culto||'Culto')}</div><div class="s">${esc(longDate(e.date))}${e.hora?' · '+esc(e.hora):''}</div></div></div>${coresOk(e).length?`<div class="role"><span class="muted">Cores</span>${coresHTML(e,true)}</div>`:''}`;
+    own.forEach(m=>{
+      const ic=roleIcon(m.role);
+      const pill=m.status==='confirmado'?'<span class="pill ok">✓ Confirmado</span>':m.status==='recusou'?'<span class="pill no">✕ Não pode</span>':'<span class="pill wait">⏳ Pendente</span>';
+      h+=`<div class="role"><span style="color:${ic.c}">${svg(ic.k,16)}</span><span class="rn">${esc(m.role||'Escalado')}</span>${pill}</div>`;
+      if(m.status==='recusou'){h+=m.substituto?`<div class="soon">Substituto: <b>${esc(m.substituto)}</b> ${m.substStatus==='confirmado'?'(confirmado)':m.substStatus==='recusou'?'(não pode)':'(aguardando resposta)'}</div>`:'<div class="soon">Sem substituto ainda. Avise o organizador.</div>'}
+      else if(sem)h+=`<div class="st"><button class="btn ok${m.status==='confirmado'?' on':''}" data-a="pst" data-id="${esc(e.id)}" data-v="confirmado">✓ Eu vou</button><button class="btn no" data-a="pst" data-id="${esc(e.id)}" data-v="recusou">✕ Não posso</button></div>`;
+      else h+='<div class="soon">O aviso para confirmar aparece 8 dias antes. Para confirmar já, abra a escala completa.</div>';
+    });
+    subs.forEach(m=>{
+      const ic=roleIcon(m.role);
+      h+=`<div class="role"><span style="color:${ic.c}">${svg(ic.k,16)}</span><span class="rn">${esc(m.role||'Escalado')}</span><span class="pill wait">no lugar de ${esc(m.name)}</span></div>`;
+      if(m.substStatus==='confirmado')h+='<div class="soon">✓ Você confirmou.</div>';
+      else if(m.substStatus==='recusou')h+='<div class="soon">Você respondeu que não pode.</div>';
+      else h+=`<div class="st"><button class="btn ok" data-a="sst" data-id="${esc(e.id)}" data-mid="${esc(m.id)}" data-v="confirmado">✓ Eu vou</button><button class="btn no" data-a="sst" data-id="${esc(e.id)}" data-mid="${esc(m.id)}" data-v="recusou">✕ Não posso</button></div>`;
+    });
+    const songs=(e.songs||[]).filter(x=>x.title);
+    if(songs.length){h+='<div class="sg"><h4>Louvores</h4>';songs.forEach((x,i)=>{h+=`<div class="sl"><span>${i+1}.</span><span>${esc(x.title)}${isMe(x.cantor)?' <span class="eu">· você canta</span>':x.cantor?' <small class="muted">· '+esc(x.cantor)+'</small>':''}</span>${x.key?`<span class="k">${esc(x.key)}</span>`:''}</div>`});h+='</div>'}
+    h+=`<button class="btn more" data-a="vermin" data-id="${esc(e.id)}">Ver escala completa ▸</button></article>`;
+  });
+  box.innerHTML=h;
+}
+
 /* ---------- aba Som ---------- */
 const isSomRole=r=>norm(r).includes('som');
+const isProjRole=r=>norm(r).includes('proje');
 function renderSom(){
   const r=config.roster||[];
   const pessoas=r.map((x,i)=>({x,i})).filter(o=>isSomRole(o.x.role)).sort((a,b)=>(a.x.name||'').localeCompare(b.x.name||'','pt-BR'));
@@ -588,22 +737,25 @@ function renderSom(){
   if(!pessoas.length)h='<div class="empty"><p><b>Ninguém na mesa de som.</b></p><p>Toque em “+ Adicionar pessoa”.</p></div>';
   else{
     h='<div class="replist">';
-    pessoas.forEach(({x,i})=>{h+=`<div class="song" data-i="${i}">${ico(x.role)}<div class="n"><b>${esc(x.name||'(sem nome)')}</b></div>${isAdmin()?'<button class="ibtn" data-a="eqedit" title="Editar" aria-label="Editar">✎</button><button class="ibtn" data-a="eqdel" title="Remover" aria-label="Remover">🗑</button>':''}</div>`});
+    pessoas.forEach(({x,i})=>{h+=`<div class="song" data-i="${i}">${ico(x.role)}<div class="n"><b>${esc(x.name||'(sem nome)')}</b></div>${isSuper()?'<button class="ibtn" data-a="eqedit" title="Editar" aria-label="Editar">✎</button><button class="ibtn" data-a="eqdel" title="Remover" aria-label="Remover">🗑</button>':''}</div>`});
     h+='</div>';
   }
   $('somList').innerHTML=h;
-  const t=hoje(),prox=sortedEscalas().filter(e=>(e.date||'')>=t).slice(0,12);
-  let n='';
-  if(prox.length){
-    n='<div class="sec"><h3>Quem opera nos próximos cultos</h3><div class="replist">';
-    prox.forEach(e=>{
-      const m=(e.members||[]).find(x=>isSomRole(x.role));
-      const st=!m||!m.name?'<span class="muted">vaga aberta</span>':m.status==='confirmado'?'<span style="color:var(--ok);font-weight:700">✓ confirmado</span>':m.status==='recusou'?'<span style="color:var(--no);font-weight:700">✕ não pode</span>':'<span style="color:var(--wait);font-weight:700">⏳ pendente</span>';
-      n+=`<div class="song"><div class="n"><b>${esc(shortDate(e.date))} · ${esc(e.culto||'Culto')}${e.hora?' · '+esc(e.hora):''}</b><small>${m&&m.name?esc(m.name):'sem ninguém'}</small></div>${st}</div>`;
-    });
-    n+='</div></div>';
+  $('somNext').innerHTML='';
+}
+
+function renderProj(){
+  const r=config.roster||[];
+  const pessoas=r.map((x,i)=>({x,i})).filter(o=>isProjRole(o.x.role)).sort((a,b)=>(a.x.name||'').localeCompare(b.x.name||'','pt-BR'));
+  $('projCount').textContent=pessoas.length?'('+pessoas.length+')':'';
+  let h='';
+  if(!pessoas.length)h='<div class="empty"><p><b>Ninguém na projeção.</b></p><p>Toque em “+ Adicionar pessoa”.</p></div>';
+  else{
+    h='<div class="replist">';
+    pessoas.forEach(({x,i})=>{h+=`<div class="song" data-i="${i}">${ico(x.role)}<div class="n"><b>${esc(x.name||'(sem nome)')}</b></div>${isSuper()?'<button class="ibtn" data-a="eqedit" title="Editar" aria-label="Editar">✎</button><button class="ibtn" data-a="eqdel" title="Remover" aria-label="Remover">🗑</button>':''}</div>`});
+    h+='</div>';
   }
-  $('somNext').innerHTML=n;
+  $('projList').innerHTML=h;
 }
 
 /* ---------- aba Equipe ---------- */
@@ -617,7 +769,7 @@ function renderEq(){
     [...new Set(mins.map(o=>o.x.equipe||0))].sort((a,b)=>a-b).forEach(n=>{
       const items=mins.filter(o=>(o.x.equipe||0)===n);
       h+=`<div class="sec"><h3><span style="display:inline-flex;align-items:center;gap:6px;color:${roleIcon('Ministro').c}">${svg('mic',16)}<span style="color:var(--mute)">${n?'Equipe '+n:'Sem equipe'}</span></span></h3><div class="replist">`;
-      items.forEach(({x,i})=>{h+=`<div class="song" data-i="${i}">${ico(x.role)}<div class="n"><b>${esc(x.name||'(sem nome)')}</b></div>${isAdmin()?'<button class="ibtn" data-a="eqedit" title="Editar" aria-label="Editar">✎</button><button class="ibtn" data-a="eqdel" title="Remover" aria-label="Remover">🗑</button>':''}</div>`});
+      items.forEach(({x,i})=>{h+=`<div class="song" data-i="${i}">${ico(x.role)}<div class="n"><b>${esc(x.name||'(sem nome)')}</b></div>${isSuper()?'<button class="ibtn" data-a="eqedit" title="Editar" aria-label="Editar">✎</button><button class="ibtn" data-a="eqdel" title="Remover" aria-label="Remover">🗑</button>':''}</div>`});
       h+='</div></div>';
     });
   }
@@ -625,7 +777,7 @@ function renderEq(){
   const have=new Set(r.map(x=>norm(x.name))),outros=new Map();
   Object.values(escalas).forEach(e=>(e.members||[]).forEach(m=>{const n=(m.name||'').trim();if(n&&!have.has(norm(n))&&!outros.has(norm(n)))outros.set(norm(n),{name:n,role:m.role||''})}));
   let sg='';
-  if(outros.size){
+  if(outros.size&&isSuper()){
     sg='<div class="sec"><h3>Aparecem nas escalas, mas não estão na equipe</h3><div class="chips">';
     outros.forEach(o=>sg+=`<button class="chip" data-a="eqfrom" data-n="${esc(o.name)}" data-r="${esc(o.role)}">+ ${esc(o.name)}</button>`);
     sg+='</div></div>';
@@ -635,32 +787,39 @@ function renderEq(){
 /* ---------- aba Instrumentos ---------- */
 function renderIns(){
   const r=config.roster||[];
-  const lista=r.map((x,i)=>({x,i})).filter(o=>norm(o.x.role)!=='ministro'&&!isSomRole(o.x.role));
+  const lista=r.map((x,i)=>({x,i})).filter(o=>norm(o.x.role)!=='ministro'&&!isSomRole(o.x.role)&&!isProjRole(o.x.role));
   $('insCount').textContent=lista.length?'('+lista.length+')':'';
   let h='';
   if(!lista.length)h='<div class="empty"><p><b>Nenhum instrumentista cadastrado.</b></p><p>Toque em “+ Adicionar pessoa”.</p></div>';
   else{
-    const roles=[...ORDEM.filter(o=>norm(o)!=='ministro'&&!isSomRole(o)),...new Set(lista.map(o=>o.x.role||'').filter(x=>x&&!ORDEM.some(o=>norm(o)===norm(x))))];
+    const roles=[...ORDEM.filter(o=>norm(o)!=='ministro'&&!isSomRole(o)&&!isProjRole(o)),...new Set(lista.map(o=>o.x.role||'').filter(x=>x&&!ORDEM.some(o=>norm(o)===norm(x))))];
     if(lista.some(o=>!o.x.role))roles.push('');
     roles.forEach(role=>{
       const items=lista.filter(o=>norm(o.x.role)===norm(role));if(!items.length)return;
       h+=`<div class="sec"><h3><span style="display:inline-flex;align-items:center;gap:6px;color:${roleIcon(role).c}">${svg(roleIcon(role).k,16)}<span style="color:var(--mute)">${esc(role||'Sem instrumento')} · ${items.length}</span></span></h3><div class="replist">`;
-      items.forEach(({x,i})=>{h+=`<div class="song" data-i="${i}">${ico(x.role)}<div class="n"><b>${esc(x.name||'(sem nome)')}</b></div>${isAdmin()?'<button class="ibtn" data-a="eqedit" title="Editar" aria-label="Editar">✎</button><button class="ibtn" data-a="eqdel" title="Remover" aria-label="Remover">🗑</button>':''}</div>`});
+      items.forEach(({x,i})=>{h+=`<div class="song" data-i="${i}">${ico(x.role)}<div class="n"><b>${esc(x.name||'(sem nome)')}</b></div>${isSuper()?'<button class="ibtn" data-a="eqedit" title="Editar" aria-label="Editar">✎</button><button class="ibtn" data-a="eqdel" title="Remover" aria-label="Remover">🗑</button>':''}</div>`});
       h+='</div></div>';
     });
   }
   $('insList').innerHTML=h;
 }
-function eqModal(idx,presetRole){
-  requirePin(()=>{
-    const r=config.roster||[],x=idx>=0?r[idx]:{name:'',role:presetRole||'',equipe:''};
-    showModal(`<h2>${idx>=0?'Editar pessoa':'Adicionar pessoa'}</h2>${rolesList()}<label class="f">Nome<input id="q_n" autocomplete="off" value="${esc(x.name)}"></label><label class="f">Instrumento / função<input id="q_r" list="roles" autocomplete="off" placeholder="ex.: Violão ou Ministro" value="${esc(x.role)}"></label><label class="f">Equipe de vozes (só para ministros)<select id="q_e"><option value="">Nenhuma</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}"${+x.equipe===n?' selected':''}>Equipe ${n}</option>`).join('')}</select></label><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
+const DESTINOS=[['Ministro','🎤 Vozes (ministro)'],['Violão','Violão'],['Teclado','Teclado'],['Baixo','Baixo'],['Guitarra','Guitarra'],['Bateria','Bateria'],['Mesa de som','🎛️ Mesa de som'],['Projeção','📽️ Projeção']];
+function eqModal(idx,presetRole,presetName){
+  requireD(()=>{
+    const r=config.roster||[],x=idx>=0?r[idx]:{name:presetName||'',role:presetRole||'',equipe:''};
+    const opts=DESTINOS.slice();
+    if(x.role&&!opts.some(o=>norm(o[0])===norm(x.role)))opts.push([x.role,x.role]);
+    const cur=opts.find(o=>norm(o[0])===norm(x.role));
+    showModal(`<h2>${idx>=0?'Editar pessoa':'Adicionar à equipe'}</h2><label class="f">Nome<input id="q_n" autocomplete="off" value="${esc(x.name)}"></label><label class="f">Destino (onde essa pessoa entra)<select id="q_r"><option value=""${cur?'':' selected'}>Escolha o destino…</option>${opts.map(o=>`<option value="${esc(o[0])}"${cur&&cur[0]===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label><div id="q_ew"><label class="f">Equipe de vozes<select id="q_e"><option value="">Nenhuma</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}"${+x.equipe===n?' selected':''}>Equipe ${n}</option>`).join('')}</select></label></div><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
+    const ew=()=>{$('q_ew').hidden=norm($('q_r').value)!=='ministro'};ew();$('q_r').onchange=ew;
     $('q_n').focus();$('x').onclick=closeModal;
     $('ok').onclick=()=>{
-      const n=val('q_n'),ro=val('q_r'),eq=+$('q_e').value;if(!n){$('q_n').focus();return}
+      const n=val('q_n'),ro=$('q_r').value,eq=+$('q_e').value;
+      if(!n){toast('Escreva o nome');$('q_n').focus();return}
+      if(!ro){toast('Escolha o destino da pessoa');$('q_r').focus();return}
       const list=(config.roster||[]).slice(),item={name:n,role:ro};
       if(eq&&norm(ro)==='ministro')item.equipe=eq;
-      if(list.some((y,j)=>j!==idx&&norm(y.name)===norm(n)&&norm(y.role)===norm(ro))){toast('Essa pessoa já está na equipe');return}
+      if(list.some((y,j)=>j!==idx&&norm(y.name)===norm(n)&&norm(y.role)===norm(ro))){toast('Essa pessoa já está nesse destino');return}
       if(idx>=0)list[idx]=item;else list.push(item);
       config.roster=list;closeModal();saveConfig();toast('Equipe salva');
     };
@@ -722,11 +881,12 @@ function render(){
   $('igreja').textContent=config.igreja||'';
   const adm=isAdmin();
   $('novaEscala').hidden=!adm;$('btnContas').hidden=!adm;$('btnSair').hidden=!me;
-  document.querySelectorAll('#pEq [data-a=eqadd],#pIns [data-a=insadd],#pSom [data-a=somadd],#pCal [data-a=gen],#pCal [data-a=gen27]').forEach(b=>b.hidden=!adm);
+  document.querySelectorAll('#pEq [data-a=eqadd],#pIns [data-a=insadd],#pSom [data-a=somadd],#pProj [data-a=projadd]').forEach(b=>b.hidden=!isSuper());
+  document.querySelectorAll('#pCal [data-a=gen],#pCal [data-a=gen27]').forEach(b=>b.hidden=!adm);
   $('quemSou').title=me?('Conta: '+me.login):'';
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
-  $('pEsc').hidden=tab!=='esc';$('pCal').hidden=tab!=='cal';$('pEq').hidden=tab!=='eq';$('pIns').hidden=tab!=='ins';$('pSom').hidden=tab!=='som';
-  if(tab==='esc'){renderEsc();renderRep()}else if(tab==='cal')renderCal();else if(tab==='som')renderSom();else if(tab==='ins')renderIns();else renderEq();
+  document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);if(on){const bar=b.parentElement,x=b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2;if(Math.abs(bar.scrollLeft-x)>4)bar.scrollLeft=Math.max(0,x)}});
+  $('pEsc').hidden=tab!=='esc';$('pCal').hidden=tab!=='cal';$('pEq').hidden=tab!=='eq';$('pIns').hidden=tab!=='ins';$('pSom').hidden=tab!=='som';$('pProj').hidden=tab!=='proj';$('pMin').hidden=tab!=='min';
+  if(tab==='esc'){renderEsc();renderRep()}else if(tab==='cal')renderCal();else if(tab==='som')renderSom();else if(tab==='proj')renderProj();else if(tab==='ins')renderIns();else if(tab==='min')renderMin();else renderEq();
   if(typeof refreshSaveBar==='function')refreshSaveBar();
 }
 function setTab(t){tab=t;try{sessionStorage.setItem('escala.tab',t)}catch(e){}render();window.scrollTo(0,0)}
@@ -736,9 +896,9 @@ function fitOv(){const o=$('ov');if(!o.classList.contains('on'))return;const vv=
 if(window.visualViewport){visualViewport.addEventListener('resize',fitOv);visualViewport.addEventListener('scroll',fitOv)}
 var sujo=false;
 function showModal(html){sujo=false;$('modal').innerHTML=html;$('ov').classList.add('on');fitOv()}
-function closeModal(){sujo=false;$('ov').classList.remove('on');$('modal').innerHTML=''}
+function closeModal(){nomeForcado=false;sujo=false;$('ov').classList.remove('on');$('modal').innerHTML=''}
 $('ov').addEventListener('input',()=>{sujo=true});$('ov').addEventListener('change',()=>{sujo=true});
-const tentaFechar=()=>{if(sujo&&$('ov').classList.contains('on')&&$('ov').querySelector('.mfoot #ok')){toast('Você mexeu na tela. Toque em Salvar ou Cancelar.');return}closeModal()};
+const tentaFechar=()=>{if(nomeForcado)return;if(sujo&&$('ov').classList.contains('on')&&$('ov').querySelector('.mfoot #ok')){toast('Você mexeu na tela. Toque em Salvar ou Cancelar.');return}closeModal()};
 $('ov').addEventListener('mousedown',ev=>{if(ev.target===$('ov'))tentaFechar()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')tentaFechar()});
 const val=id=>($(id).value||'').trim();
@@ -748,16 +908,39 @@ function setMyName(n,cb){
   if(!me)return;
   n=String(n||'').trim();if(!n)return;
   if(takenNames().has(norm(n))){toast('Esse nome já está em uso por outra conta');return}
-  me.nome=n;myName=n;users[me.uid]={login:me.login,nome:n};
-  if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'users',me.uid),{login:me.login,nome:n}).catch(failMsg);else lsSet('escala.v6.users',users);
-  closeModal();render();toast('Olá, '+n+'!');if(cb)cb();
+  me.nome=n;myName=n;users[me.uid]=Object.assign({},users[me.uid],{login:me.login,nome:n});
+  if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'users',me.uid),{login:me.login,nome:n},{merge:true}).catch(failMsg);else lsSet('escala.v6.users',users);
+  nomeForcado=false;closeModal();render();toast('Olá, '+n+'!');if(cb)cb();
 }
-function askName(cb){
+let nomeForcado=false;
+function askName(cb,forcado){
   const taken=takenNames();
   const names=[...new Set((config.roster||[]).map(r=>(r.name||'').trim()).filter(n=>n&&!taken.has(norm(n))))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-  showModal(`<h2>Quem é você?</h2><p class="muted">Toque no seu nome. É assim que o site sabe qual é a sua vaga na escala.</p><div class="chips">${names.map(n=>`<button class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><label class="f">Meu nome não está na lista<input id="nm" autocomplete="off" placeholder="digite seu nome"></label><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
-  $('modal').querySelectorAll('.chip').forEach(c=>c.onclick=()=>setMyName(c.dataset.n,cb));
-  $('ok').onclick=()=>{const v=val('nm');if(v)setMyName(v,cb)};$('x').onclick=closeModal;$('nm').onkeydown=ev=>{if(ev.key==='Enter'){const v=val('nm');if(v)setMyName(v,cb)}};
+  if(!names.length){
+    nomeForcado=false;
+    showModal(`<h2>Quem é você?</h2><p class="muted">Nenhum nome livre na lista. Peça ao organizador para cadastrar você na aba da sua função.</p><div class="mfoot"><button class="btn" id="x">Fechar</button></div>`);
+    $('x').onclick=closeModal;return;
+  }
+  nomeForcado=!!forcado;
+  showModal(`<h2>Quem é você?</h2><p class="muted">Gire e pare no seu nome. É assim que o site sabe qual é a sua vaga na escala.</p><div class="wheelw"><div class="wheel" id="wheel">${names.map(n=>`<div class="wi" data-n="${esc(n)}">${esc(n)}</div>`).join('')}</div><div class="wband"></div></div><div class="mfoot">${forcado?'<span></span>':'<button class="btn" id="x">Cancelar</button>'}<button class="btn primary" id="ok"></button></div>`);
+  const w=$('wheel'),its=[...w.querySelectorAll('.wi')],H=44;
+  let cur=0;
+  const upd=()=>{
+    cur=Math.max(0,Math.min(its.length-1,Math.round(w.scrollTop/H)));
+    its.forEach((el,i)=>{const d=Math.abs(i-w.scrollTop/H);el.classList.toggle('sel',i===cur);el.style.opacity=Math.max(.25,1-.3*d);el.style.transform='scale('+Math.max(.7,1-.1*d)+')'});
+    $('ok').textContent='Confirmar: '+its[cur].dataset.n;
+  };
+  w.addEventListener('scroll',upd,{passive:true});
+  its.forEach((el,i)=>el.onclick=()=>w.scrollTo({top:i*H,behavior:'smooth'}));
+  upd();
+  $('ok').onclick=()=>setMyName(its[cur].dataset.n,cb);
+  if($('x'))$('x').onclick=closeModal;
+}
+let usersOk=false,cfgOk=false;
+function exigeNome(){
+  if(!me||myName||nomeForcado||!usersOk||!cfgOk)return;
+  if($('ov').classList.contains('on'))return;
+  askName(null,true);
 }
 const ensureName=cb=>myName?cb():askName(cb);
 
@@ -783,7 +966,7 @@ function buildMembers(offset,nMin,opt){
   if(opt.mesa){slots['Mesa de som']=opt.mesa;used.add(norm(opt.mesa))}
   [...instr].sort((a,b)=>poolFor(a).length-poolFor(b).length).forEach(role=>{
     if(role==='Mesa de som'&&opt.mesa)return;
-    if(opt.vazio&&role!=='Mesa de som')return;
+    if(opt.vazio)return;
     const pool=poolFor(role);let name='';
     for(let t=0;t<pool.length;t++){const c=pool[(offset+t)%pool.length];if(!used.has(norm(c))){name=c;break}}
     if(name)used.add(norm(name));slots[role]=name;
@@ -808,7 +991,7 @@ function nameSelect(m,i,k){
   const todos=prim.length?prim:allNames().filter(n=>instr.has(norm(n)));
   const outros=todos.filter(n=>!prim.some(x=>norm(x)===norm(n)));
   let extra=[];if(m[k]&&!todos.some(n=>norm(n)===norm(m[k])))extra=[m[k]];
-  const op=n=>`<option value="${esc(n)}"${norm(n)===norm(m[k])?' selected':''}>${esc(nomeEq(n))}</option>`;
+  const op=n=>`<option value="${esc(n)}"${norm(n)===norm(m[k])?' selected':''}>${esc(nomeEq(n)+absTag(n,ausDate))}</option>`;
   const grp=(t,l)=>l.length?`<optgroup label="${esc(t)}">${l.map(op).join('')}</optgroup>`:'';
   const body=prim.length?grp('Toca '+m.role,[...prim].sort(porEq))+grp('Outros da equipe',[...outros].sort(porEq)):[...todos].sort(porEq).map(op).join('');
   return `<select data-i="${i}" data-k="${k}" aria-label="Nome"><option value="">— vaga aberta —</option>${extra.map(op).join('')}${body}</select>`;
@@ -831,15 +1014,19 @@ function songRows(songs,e){
 }
 function editEscala(id,presetDate){
   const isNew=!id,e=isNew?{id:uid(),culto:'Culto de domingo',date:presetDate||hoje(),hora:'19:00',lider:'',notas:'',members:rosterMembers(),songs:[]}:JSON.parse(JSON.stringify(escalas[id]));
+  e.cores=coresOk(e);ausDate=e.date;
+  if(poolFor('Projeção').length&&!(e.members||[]).some(m=>isProjRole(m.role)))e.members.push({id:uid(),name:'',role:'Projeção',status:'pendente'});
   e.songs=e.songs||[];while(e.songs.length<4)e.songs.push({id:uid(),title:'',key:'',cantor:'',by:myName||'',link:''});
   const eqAtual=(()=>{const v=(e.members||[]).filter(m=>norm(m.role)==='ministro');if(!v.length)return 0;const n=+v[0].equipe||0;if(!n)return -1;const T=teamsMap().get(n)||[];return v.length===T.length&&v.every(m=>m.equipe===n&&T.some(t=>norm(t)===norm(m.name)))?n:-1})();
   showModal(`<h2 class="mh"><span>${isNew?'Nova escala':'Editar escala'}</span><button class="btn primary small" id="okTop" type="button">Salvar</button></h2>${rolesList()}${nameLists()}
    <label class="f">Culto / evento<input id="f_culto" value="${esc(e.culto)}"></label>
    <div class="grid2"><label class="f">Data<input id="f_date" type="date" value="${esc(e.date)}"></label><label class="f">Horário<input id="f_hora" type="time" value="${esc(e.hora)}"></label></div>
+   <div id="ausBox"></div>
    <div class="muted" style="margin:2px 0 6px;font-weight:600">🎤 Vozes desta escala</div>
    <div id="vzPanel" style="margin:0 0 6px"></div>
    <label class="f">Preencher as vozes com uma equipe<select id="f_eq"><option value="keep">${eqAtual===-1?'Do jeito que está (personalizada)':'Do jeito que está'}</option><option value="0">Limpar todas as vozes</option>${[...teamsMap().keys()].map(n=>`<option value="${n}"${eqAtual===n?' selected':''}>Equipe ${n}: ${esc(teamsMap().get(n).join(', '))}</option>`).join('')}</select></label>
    <label class="f">Avisos para a equipe<textarea id="f_notas" rows="3">${esc(e.notas)}</textarea></label>
+   <div class="muted" style="margin:4px 0 8px;font-weight:600">🎨 Paleta <span style="font-weight:400">(até 6)</span></div><div id="corBox"></div>
    <datalist id="lt">${Object.values(lib).sort((a,b)=>a.title.localeCompare(b.title,'pt-BR')).map(x=>`<option value="${esc(x.title)}">${esc(x.key||'')}</option>`).join('')}</datalist><datalist id="tons">${TONS.map(t=>`<option value="${t}">`).join('')}</datalist>
    <div class="muted" style="margin-bottom:6px;font-weight:600">Louvores</div><div id="srows">${songRows(e.songs||[],e)}</div>
    <button class="btn small addsong" id="adds" style="margin-bottom:14px">♪ + Adicionar louvor</button>
@@ -847,9 +1034,30 @@ function editEscala(id,presetDate){
    <button class="btn small" id="addm">+ Adicionar pessoa</button>
    <div class="mfoot"><div>${isNew?'':'<button class="btn danger" id="del">Excluir escala</button>'}</div><div style="display:flex;gap:8px"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div></div>`);
   const box=$('mrows'),redraw=()=>box.innerHTML=rowsEditor(e.members,'name','role','Nome','Instrumento',true);
-  const vzRows=()=>{const todas=todasVozes();return e.members.map((m,i)=>norm(m.role)!=='ministro'?'':`<div class="vrow"><select data-vi="${i}" aria-label="Voz"><option value="">— escolha a pessoa —</option>${(m.name&&!todas.some(n=>norm(n)===norm(m.name))?[m.name]:[]).concat(todas).map(n=>`<option value="${esc(n)}"${norm(n)===norm(m.name)?' selected':''}>${esc(nomeEq(n))}</option>`).join('')}</select><button class="ibtn" data-vrm="${i}" type="button" aria-label="Tirar esta voz">✕</button></div>`).join('')};
+  const vzRows=()=>{const todas=todasVozes();return e.members.map((m,i)=>norm(m.role)!=='ministro'?'':`<div class="vrow"><select data-vi="${i}" aria-label="Voz"><option value="">— escolha a pessoa —</option>${(m.name&&!todas.some(n=>norm(n)===norm(m.name))?[m.name]:[]).concat(todas).map(n=>`<option value="${esc(n)}"${norm(n)===norm(m.name)?' selected':''}>${esc(nomeEq(n)+absTag(n,ausDate))}</option>`).join('')}</select><button class="ibtn" data-vrm="${i}" type="button" aria-label="Tirar esta voz">✕</button></div>`).join('')};
   const vzDraw=()=>{$('vzPanel').innerHTML=vzRows()+'<button class="btn small" id="addv" type="button">+ Adicionar voz</button>'};
   const vzTxt=vzDraw;vzDraw();
+  const ausDraw=()=>{
+    const d=$('f_date').value,l=Object.values(users).filter(u=>u&&u.nome&&(u.aus||[]).some(a=>ausCovers(a,d))).map(u=>{const a=u.aus.find(x=>ausCovers(x,d));return esc(u.nome)+(a.note?' ('+esc(a.note)+')':'')});
+    $('ausBox').innerHTML=l.length?'<div class="ausbox">🚫 Marcaram ausência neste dia: <b>'+l.join(', ')+'</b></div>':'';
+  };
+  const corDraw=()=>{
+    const sel=e.cores;
+    $('corBox').innerHTML='<div class="cpal">'+PALETA.map(c=>`<button class="cor${sel.includes(c)?' on':''}" type="button" data-cp="${c}" style="background:${c}" aria-label="Cor"></button>`).join('')+'<label class="cor custom" aria-label="Outra cor"><input type="color" id="corPick" value="#3b82f6"></label></div>'+(sel.length?'<button class="link" type="button" id="corClr">Limpar cores</button>':'');
+  };
+  corDraw();ausDraw();
+  $('corBox').addEventListener('click',ev=>{
+    const b=ev.target.closest('[data-cp]');
+    if(b){const c=b.dataset.cp,i=e.cores.indexOf(c);if(i>=0)e.cores.splice(i,1);else if(e.cores.length>=6){toast('No máximo 6 cores');return}else e.cores.push(c);sujo=true;corDraw();return}
+    if(ev.target.id==='corClr'){e.cores=[];sujo=true;corDraw()}
+  });
+  $('corBox').addEventListener('change',ev=>{
+    if(ev.target.id!=='corPick')return;
+    const c=ev.target.value.toLowerCase();
+    if(!e.cores.includes(c)){if(e.cores.length>=6){toast('No máximo 6 cores');return}e.cores.push(c)}
+    sujo=true;corDraw();
+  });
+  $('f_date').addEventListener('change',()=>{ausDate=$('f_date').value;e.date=ausDate;ausDraw();if(typeof vzTxt==='function')vzTxt();redraw()});
   e.songs=e.songs||[];
   const sbox=$('srows'),sredraw=()=>sbox.innerHTML=songRows(e.songs,e);
   sbox.addEventListener('input',ev=>{const i=ev.target.dataset.si;if(i==null)return;const x=e.songs[+i],k=ev.target.dataset.sk;x[k]=ev.target.value;
@@ -893,7 +1101,7 @@ function editEscala(id,presetDate){
 }
 
 function rosterModal(){
-  requirePin(()=>{
+  requireD(()=>{
     const list=(config.roster&&config.roster.length?config.roster:ROLES.map(r=>({name:'',role:r}))).map(r=>({name:r.name||'',role:r.role||''}));
     showModal(`<h2>Equipe fixa</h2>${rolesList()}<p class="muted">Cadastre quem toca normalmente. Toda escala nova já nasce com essa equipe (pré-escala), e cada pessoa só precisa confirmar.</p><div id="mrows">${rowsEditor(list,'name','role','Nome','Instrumento')}</div><button class="btn small" id="addm">+ Adicionar pessoa</button><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
     const box=$('mrows'),redraw=()=>box.innerHTML=rowsEditor(list,'name','role','Nome','Instrumento');
@@ -987,23 +1195,59 @@ function substModal(eid,mid){
   };
 }
 
-function saveAdmins(list){
-  admins=list;
-  if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'config','admins'),{uids:list}).catch(failMsg);else lsSet('escala.v6.admins',list);
+function saveAdmins(list,sup){
+  if(!isSuper()){toast('Só o Organizador D pode fazer isso');return}
+  const antes=supersEf();
+  const sl=(sup||antes).filter(x=>list.includes(x));
+  if(sl.some(x=>!antes.includes(x)&&!ehNomeD(x))){toast('Organizador D só pode ser Felipe ou Matheus');return}
+  if(!sl.length){toast('Precisa ter ao menos um Organizador D');return}
+  admins=list;supers=sl;
+  if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'config','admins'),{uids:list,supers:sl}).catch(failMsg);else{lsSet('escala.v6.admins',list);lsSet('escala.v6.supers',sl)}
   render();contasModal(true);
 }
 function contasModal(keep){
   if(!isAdmin())return;
+  const sup=isSuper(),sl=supersEf();
   const lista=Object.entries(users).map(([id,u])=>({id,login:u.login||'?',nome:u.nome||''})).sort((a,b)=>a.login.localeCompare(b.login));
-  let h='<h2>Organizadores</h2><p class="muted">Organizadores criam e editam escalas, equipe e louvores. Os outros só confirmam a própria presença e sugerem louvores.</p><div class="replist">';
-  lista.forEach(u=>{const adm=admins.includes(u.id);h+=`<div class="song" data-id="${esc(u.id)}"><div class="n"><b>${esc(u.login)}</b><small>${u.nome?esc(u.nome):'ainda sem nome'}${adm?' · organizador':''}</small></div><button class="btn small" data-adm="${adm?'0':'1'}">${adm?'Remover':'Tornar organizador'}</button></div>`});
+  let h='<h2>Organizadores</h2><p class="muted">Organizadores criam e editam escalas, equipe e louvores. Os outros só confirmam a própria presença e sugerem louvores.'+(sup?' Os <b>Organizadores D</b> (Felipe e Matheus) são os únicos que podem tornar ou tirar alguém de organizador e mexer nas abas Vozes, Instrumentos, Som e Projeção.':' Os <b>Organizadores D</b> (Felipe e Matheus) são os únicos que podem tornar ou tirar alguém de organizador e mexer nas abas Vozes, Instrumentos, Som e Projeção.')+'</p><div class="replist">';
+  lista.forEach(u=>{
+    const adm=admins.includes(u.id),su=sl.includes(u.id),eu=me&&u.id===me.uid;
+    let tag=su?' · Organizador D':adm?' · organizador':'';
+    let bt='';
+    if(sup){
+      if(!adm)bt='<button class="btn small" data-act="add">Tornar organizador</button>'+(!eu?'<button class="btn small" data-act="del">Excluir</button>':'');
+      else if(!su)bt=(ehNomeD(u.id)?'<button class="btn small" data-act="sup">Tornar Organizador D</button>':'')+'<button class="btn small" data-act="rm">Remover</button>';
+      else if(!eu)bt='<button class="btn small" data-act="unsup">Tirar Organizador D</button>';
+    }
+    h+=`<div class="song" data-id="${esc(u.id)}"><div class="n"><b>${esc(u.login)}</b><small>${u.nome?esc(u.nome):'ainda sem nome'}${tag}</small></div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${bt}</span></div>`;
+  });
   if(!lista.length)h+='<div class="muted" style="padding:10px 0">Ninguém criou conta ainda.</div>';
-  h+='</div><div class="mfoot"><span></span><button class="btn primary" id="x">Fechar</button></div>';
+  h+='</div>';
+  if(sup)h+='<div class="sec"><h3>Código de organizador</h3><p class="muted" style="margin-top:0">Quem criar conta digitando este código já entra como organizador (não D). Passe só para quem for organizar. Deixe em branco e toque em Salvar para desligar.</p><div style="display:flex;gap:8px"><input id="oc" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="novo código (mín. 4 letras/números)" style="flex:1"><button class="btn primary small" id="ocs" type="button">Salvar</button></div></div>';
+  h+='<div class="mfoot"><span></span><button class="btn primary" id="x">Fechar</button></div>';
   showModal(h);$('x').onclick=closeModal;
-  $('modal').querySelectorAll('[data-adm]').forEach(b=>b.onclick=()=>{
-    const id=b.closest('.song').dataset.id;
-    if(b.dataset.adm==='1')saveAdmins([...new Set([...admins,id])]);
-    else{const nova=admins.filter(x=>x!==id);if(!nova.length){toast('Precisa ter ao menos um organizador');return}saveAdmins(nova)}
+  if($('ocs'))$('ocs').onclick=()=>{
+    const v=$('oc').value.trim();
+    if(v&&v.length<4){toast('Use pelo menos 4 letras ou números');return}
+    if(fb){const r=fb.fs.doc(fb.db,'segredo','org');(v?fb.fs.setDoc(r,{codigo:v}):fb.fs.deleteDoc(r)).then(()=>toast(v?'Código salvo':'Código desligado')).catch(failMsg)}
+    else{lsSet('escala.v6.orgcode',v);toast(v?'Código salvo':'Código desligado')}
+    $('oc').value='';
+  };
+  $('modal').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const id=b.closest('.song').dataset.id,a=b.dataset.act,u=users[id]||{};
+    if(a==='add')saveAdmins([...new Set([...admins,id])]);
+    else if(a==='sup')saveAdmins(admins,[...new Set([...sl,id])]);
+    else if(a==='unsup')saveAdmins(admins,sl.filter(x=>x!==id));
+    else if(a==='rm')saveAdmins(admins.filter(x=>x!==id),sl);
+    else if(a==='del'){
+      showModal(`<h2>Excluir esta conta?</h2><p>A conta “${esc(u.login||'?')}”${u.nome?' ('+esc(u.nome)+')':''} sai da lista e o nome ${u.nome?esc(u.nome):'dela'} fica livre para outra conta. Use isso quando alguém esquecer a senha.</p><div class="mfoot"><button class="btn" id="x2">Cancelar</button><button class="btn danger" id="y2">Excluir</button></div>`);
+      $('x2').onclick=()=>contasModal(true);
+      $('y2').onclick=()=>{
+        if(fb)fb.fs.deleteDoc(fb.fs.doc(fb.db,'users',id)).catch(failMsg);
+        else{const l=lsGet('escala.v6.users',{});delete l[id];lsSet('escala.v6.users',l);users=l}
+        toast('Conta excluída');render();contasModal(true);
+      };
+    }
   });
 }
 
@@ -1052,10 +1296,17 @@ function gen27Modal(){
 }
 let seeded=false;const ready={};
 function migrar(){
-  if(!(ready.cfg&&ready.adm)||!isAdmin()||config.v2mesa)return;
+  if(!(ready.cfg&&ready.adm)||!isSuper()||(config.v2mesa&&config.v3proj))return;
   config.roster=config.roster||[];
-  if(!config.roster.some(r=>norm(r.name)==='matheus'&&norm(r.role)==='mesa de som'))config.roster.push({name:'Matheus',role:'Mesa de som'});
-  config.v2mesa=true;saveConfig();
+  if(!config.v2mesa){
+    if(!config.roster.some(r=>norm(r.name)==='matheus'&&norm(r.role)==='mesa de som'))config.roster.push({name:'Matheus',role:'Mesa de som'});
+    config.v2mesa=true;
+  }
+  if(!config.v3proj){
+    ['Talita','Afonso'].forEach(n=>{if(!config.roster.some(r=>norm(r.name)===norm(n)&&isProjRole(r.role)))config.roster.push({name:n,role:'Projeção'})});
+    config.v3proj=true;
+  }
+  saveConfig();
 }
 function trySeed(k){
   if(k)ready[k]=1;migrar();
@@ -1064,6 +1315,8 @@ function trySeed(k){
   if(n)toast(n+' escalas de jan a mar/2027 criadas');
 }
 
+const EMO_COR=[['⚪',[255,255,255]],['⚫',[17,24,39]],['🔴',[220,38,38]],['🟠',[249,115,22]],['🟡',[250,204,21]],['🟢',[22,163,74]],['🔵',[29,78,216]],['🟣',[124,58,237]],['🟤',[146,64,14]]];
+const emojiCor=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let b=EMO_COR[0],d=1e9;EMO_COR.forEach(x=>{const k=(c[0]-x[1][0])**2+(c[1]-x[1][1])**2+(c[2]-x[1][2])**2;if(k<d){d=k;b=x}});return b[0]};
 function whats(e){
   let t=`🎶 *${e.culto||'Culto'}*\n📅 ${longDate(e.date)}${e.hora?' às '+e.hora:''}\n`;
   if(e.lider)t+=`🎤 Dirigente: ${e.lider}\n`;
@@ -1071,10 +1324,12 @@ function whats(e){
     if(m.status==='recusou'&&m.substituto)return (m.substStatus==='confirmado'?'✅':'⏳')+' '+m.substituto+' — '+roleIcon(m.role).e+' '+m.role+' (no lugar de '+m.name+')\n';
     return (m.status==='confirmado'?'✅':m.status==='recusou'?'❌':'⏳')+' '+(m.name||'(vaga aberta)')+' — '+roleIcon(m.role).e+' '+m.role+(m.status==='recusou'?' (sem substituto)':'')+'\n'};
   const ms=e.members||[];
-  const vz=ms.filter(m=>norm(m.role)==='ministro'),mesa=ms.filter(m=>norm(m.role)==='mesa de som'),ins=ms.filter(m=>!vz.includes(m)&&!mesa.includes(m));
+  const vz=ms.filter(m=>norm(m.role)==='ministro'),mesa=ms.filter(m=>norm(m.role)==='mesa de som'),proj=ms.filter(m=>isProjRole(m.role)),ins=ms.filter(m=>!vz.includes(m)&&!mesa.includes(m)&&!proj.includes(m));
   if(vz.length)t+=`\n🎤 *Vozes${vozEq(e)?' · Equipe '+vozEq(e):''}*\n`+vz.map(linha).join('');
   if(ins.length)t+='\n🎸 *Instrumentos*\n'+ins.map(linha).join('');
   if(mesa.length)t+='\n🎛️ *Mesa de som*\n'+mesa.map(linha).join('');
+  if(proj.length)t+='\n📽️ *Projeção*\n'+proj.map(linha).join('');
+  if(coresOk(e).length)t+='\n🎨 *Paleta*\n'+coresOk(e).map(emojiCor).join(' ')+'\n';
   if((e.songs||[]).length){t+='\n🎶 *Louvores*\n';e.songs.forEach((s,i)=>{t+=(i+1)+'. '+s.title+(s.key?' ('+s.key+')':'')+(s.cantor?' — 🎤 '+s.cantor:'')+'\n'+(s.link?'   🔗 '+s.link+'\n':'')})}
   if(e.notas)t+='\n📌 '+e.notas+'\n';
   return t;
@@ -1091,6 +1346,9 @@ document.querySelector('main').addEventListener('click',ev=>{
   if(a==='new'){requirePin(()=>editEscala());return}
   if(a==='newOn'){const d=b.dataset.d;requirePin(()=>editEscala(null,d));return}
   if(a==='iam'){setMyName(b.dataset.n);return}
+  if(a==='ausadd'){ausModal();return}
+  if(a==='ausdel'){saveAus(myAus().filter(x=>x.id!==b.dataset.id));toast('Ausência removida');return}
+  if(a==='vermin'){const id=b.dataset.id;open[id]=true;lsSet('escala.v6.abertas',open);setTab('esc');setTimeout(()=>{const c=document.querySelector('#lista article[data-id="'+id+'"]');if(c)c.scrollIntoView({block:'start'})},60);return}
   if(a==='othername'){askName();return}
   if(a==='pst'){
     const eid=b.dataset.id,v=b.dataset.v,em=escalas[eid],mine=em&&(em.members||[]).find(m=>isMe(m.name));if(!mine)return;
@@ -1111,15 +1369,16 @@ document.querySelector('main').addEventListener('click',ev=>{
   if(a==='eqadd'){eqModal(-1,'Ministro');return}
   if(a==='insadd'){eqModal(-1,'');return}
   if(a==='somadd'){eqModal(-1,'Mesa de som');return}
+  if(a==='projadd'){eqModal(-1,'Projeção');return}
   if(a==='eqedit'){eqModal(+b.closest('.song').dataset.i);return}
   if(a==='eqdel'){
     const i=+b.closest('.song').dataset.i,x=(config.roster||[])[i];if(!x)return;
-    requirePin(()=>{
+    requireD(()=>{
       showModal(`<h2>Remover da equipe?</h2><p>“${esc(x.name)}” não entra mais automaticamente nas escalas novas. As escalas que já existem não mudam.</p><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn danger" id="y">Remover</button></div>`);
       $('x').onclick=closeModal;$('y').onclick=()=>{const l=(config.roster||[]).slice();l.splice(i,1);config.roster=l;closeModal();saveConfig();toast('Removido')};
     });return;
   }
-  if(a==='eqfrom'){requirePin(()=>{const l=(config.roster||[]).slice();l.push({name:b.dataset.n,role:b.dataset.r});config.roster=l;saveConfig();toast(b.dataset.n+' entrou na equipe')});return}
+  if(a==='eqfrom'){eqModal(-1,b.dataset.r,b.dataset.n);return}
   if(a==='rnew'){libModal();return}
   if(a==='redit'){libModal(b.closest('.song').dataset.id);return}
   if(a==='rdel'){
@@ -1217,42 +1476,57 @@ const localAuth={
   start(){const sid=lsGet('escala.v6.session','');const a=this.accounts();const l=Object.keys(a).find(k=>a[k].uid===sid);onUser(l?{uid:sid,login:l}:null)}
 };
 
-function stopData(){seeded=false;for(const k in ready)delete ready[k];unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
+function stopData(){usersOk=cfgOk=false;seeded=false;for(const k in ready)delete ready[k];unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
 function showLogin(on){$('login').hidden=!on;if(on){$('lg_err').textContent='';setTimeout(()=>{try{$('lg_u').focus()}catch(e){}},50)}}
 function onUser(u){
   stopData();
-  if(!u){me=null;myName='';admins=[];users={};escalas={};lib={};showLogin(true);render();return}
+  if(!u){me=null;myName='';admins=[];supers=[];users={};escalas={};lib={};showLogin(true);render();return}
   me={uid:u.uid,login:u.login,nome:''};
   showLogin(false);
   if(fb)startRemote();else startLocalData();
 }
 function startLocalData(){
   escalas=lsGet('escala.v6.local',{});lib=lsGet('escala.v6.louvores',{});config=Object.assign(defCfg(),lsGet('escala.v6.config',{}));
-  users=lsGet('escala.v6.users',{});admins=lsGet('escala.v6.admins',[]);
-  me.nome=(users[me.uid]||{}).nome||'';myName=me.nome;render();ready.cfg=ready.adm=ready.esc=1;trySeed();
+  users=lsGet('escala.v6.users',{});admins=lsGet('escala.v6.admins',[]);supers=lsGet('escala.v6.supers',[]);
+  me.nome=(users[me.uid]||{}).nome||'';myName=me.nome;usersOk=cfgOk=true;render();ready.cfg=ready.adm=ready.esc=1;trySeed();exigeNome();
 }
 function startRemote(){
   const {db,fs}=fb,erro=()=>banner('Não foi possível ler os dados agora. Verifique a internet e as regras do Firestore.');
   const col=(name,fn)=>unsubs.push(fs.onSnapshot(fs.collection(db,name),snap=>{const m={};snap.forEach(d=>{m[d.id]=d.data()});fn(m)},erro));
   col('escalas',m=>{const o={};Object.values(m).forEach(x=>{if(x&&x.id)o[x.id]=x});escalas=o;banner('');render();trySeed('esc')});
   col('louvores',m=>{const o={};Object.values(m).forEach(x=>{if(x&&x.id)o[x.id]=x});lib=o;if(tab==='esc')renderRep()});
-  col('users',m=>{users=m;if(me){me.nome=(m[me.uid]||{}).nome||'';myName=me.nome}render()});
-  unsubs.push(fs.onSnapshot(fs.doc(db,'config','main'),s=>{config=Object.assign(defCfg(),s.exists()?s.data():{});render();trySeed('cfg')},()=>{}));
-  unsubs.push(fs.onSnapshot(fs.doc(db,'config','admins'),s=>{admins=s.exists()?(s.data().uids||[]):[];render();trySeed('adm')},()=>{}));
+  col('users',m=>{users=m;usersOk=true;if(me){me.nome=(m[me.uid]||{}).nome||'';myName=me.nome}render();exigeNome()});
+  unsubs.push(fs.onSnapshot(fs.doc(db,'config','main'),s=>{config=Object.assign(defCfg(),s.exists()?s.data():{});cfgOk=true;render();trySeed('cfg');exigeNome()},()=>{}));
+  unsubs.push(fs.onSnapshot(fs.doc(db,'config','admins'),s=>{admins=s.exists()?(s.data().uids||[]):[];supers=s.exists()?(s.data().supers||[]):[];render();trySeed('adm')},()=>{}));
 }
-async function claimAdmin(id,login){
-  /* o primeiro a criar conta vira organizador */
+async function claimAdmin(id,login,codigo){
+  /* o primeiro a criar conta vira organizador; os demais, só com o código de organizador */
+  let aviso='';
   try{
     if(fb){
       const ref=fb.fs.doc(fb.db,'config','admins'),s=await fb.fs.getDoc(ref);
-      if(!s.exists())await fb.fs.setDoc(ref,{uids:[id]});
+      if(!s.exists())await fb.fs.setDoc(ref,{uids:[id],supers:[id]});
+      else if(codigo){
+        try{
+          await fb.fs.setDoc(fb.fs.doc(fb.db,'promo',id),{codigo});
+          const cur=(s.data().uids||[]);
+          await fb.fs.setDoc(ref,{uids:[...new Set([...cur,id])],supers:(s.data().supers&&s.data().supers.length)?s.data().supers:[cur[0]]});
+        }catch(e){aviso='Código de organizador incorreto. Sua conta foi criada como membro.'}
+      }
       await fb.fs.setDoc(fb.fs.doc(fb.db,'users',id),{login,nome:''});
     }else{
-      const l=lsGet('escala.v6.admins',[]);if(!l.length){lsSet('escala.v6.admins',[id]);admins=[id]}
+      const l=lsGet('escala.v6.admins',[]);
+      if(!l.length){lsSet('escala.v6.admins',[id]);lsSet('escala.v6.supers',[id]);admins=[id];supers=[id]}
+      else if(codigo){
+        const c=lsGet('escala.v6.orgcode','');
+        if(c&&codigo===c){const n=[...l,id];lsSet('escala.v6.admins',n);admins=n}
+        else aviso='Código de organizador incorreto. Sua conta foi criada como membro.';
+      }
       const u=lsGet('escala.v6.users',{});u[id]={login,nome:''};lsSet('escala.v6.users',u);users=u;
     }
   }catch(e){}
   render();trySeed();
+  if(aviso)setTimeout(()=>toast(aviso),900);
 }
 function msgErr(e){
   const c=(e&&e.code)||'';
@@ -1270,6 +1544,7 @@ function setModo(criar){
   $('lg_ok').textContent=criar?'Criar conta':'Entrar';
   $('lg_p').autocomplete=criar?'new-password':'current-password';
   $('lg_hint').textContent=criar?'Escolha um login e uma senha de pelo menos 6 caracteres. Não precisa de e-mail nem de confirmação.':'Ainda não tem conta? Toque em “Criar conta”.';
+  $('lg_cw').hidden=!criar;$('lg_forgot').hidden=criar;if(criar)$('lg_help').hidden=true;
   $('lg_err').textContent='';
 }
 async function enviarLogin(){
@@ -1280,14 +1555,15 @@ async function enviarLogin(){
   if(!authApi){err.textContent='Aguarde um instante e tente de novo.';return}
   $('lg_ok').disabled=true;
   try{
-    if(modoCriar){const id=await authApi.register(u,p);await claimAdmin(id,u)}
+    if(modoCriar){const cod=$('lg_c').value.trim(),id=await authApi.register(u,p);await claimAdmin(id,u,cod)}
     else await authApi.login(u,p);
-    $('lg_p').value='';
+    $('lg_p').value='';$('lg_c').value='';
   }catch(e){err.textContent=msgErr(e)}
   $('lg_ok').disabled=false;
 }
 $('lgEntrar').onclick=()=>setModo(false);
 $('lgCriar').onclick=()=>setModo(true);
+$('lg_forgot').onclick=()=>{$('lg_help').hidden=!$('lg_help').hidden};
 $('lg_ok').onclick=enviarLogin;
 $('lg_p').onkeydown=ev=>{if(ev.key==='Enter')enviarLogin()};
 $('lg_u').onkeydown=ev=>{if(ev.key==='Enter')$('lg_p').focus()};
