@@ -736,6 +736,7 @@ input,select,textarea{border-radius:3px!important}
 .lkp:hover{border-color:var(--red)!important}
 .addsong,.btn,.editTop,.chip,.pill,.tbadge,.bdg{border-radius:3px!important}
 .bdg{border-radius:2px!important}
+select.pick{min-width:128px;max-width:100%}
 </style>
 </head>
 <body>
@@ -1003,7 +1004,7 @@ function cardHTML(e,past,forceOpen){
       r+=canRow(m)?`<div class="st"><button class="ok${m.status==='confirmado'?' on':''}" data-a="st" data-v="confirmado">✓ Confirmo</button><button class="no${m.status==='recusou'?' on':''}" data-a="st" data-v="recusou">✕ Não posso</button></div>`:`<div class="st">${m.status==='confirmado'?'<span class="pill ok">✓ Confirmado</span>':m.status==='recusou'?'<span class="pill no">✕ Não pode</span>':'<span class="pill wait">⏳ Pendente</span>'}</div>`;
       if(m.status==='recusou')r+=substHTML(m);
     }else{
-      r+=`${ico(m.role)}<div class="n"><b class="muted">Vaga aberta</b><small>${esc(m.role)}</small></div><div class="st"><select class="pick" data-a="pick" aria-label="Quem vai tocar"><option value="">${norm(m.role)==='ministro'?'Quem vai cantar?':'Quem vai tocar?'}</option>${pickOps(m.role,e).map(n=>`<option value="${esc(n)}">${esc(nomeEq(n)+absTag(n,e.date))}${isMe(n)?' (eu)':''}</option>`).join('')}</select>${isAdmin()?'<button class="ibtn delvaga" data-a="delvaga" type="button" title="Tirar esta vaga" aria-label="Tirar esta vaga">✕</button>':''}</div>`;
+      r+=`${ico(m.role)}<div class="n"><b class="muted">Vaga aberta</b><small>${esc(m.role)}</small></div><div class="st"><select class="pick" data-a="pick" aria-label="Escolher quem vai"><option value="">${norm(m.role)==='ministro'?'Quem vai cantar?':isProjRole(m.role)?'Quem projeta?':isSomRole(m.role)?'Quem opera?':'Quem vai tocar?'}</option>${pickOps(m.role,e).map(n=>`<option value="${esc(n)}">${esc(nomeEq(n)+absTag(n,e.date))}${isMe(n)?' (eu)':''}</option>`).join('')}</select>${isAdmin()?'<button class="ibtn delvaga" data-a="delvaga" type="button" title="Tirar esta vaga" aria-label="Tirar esta vaga">✕</button>':''}</div>`;
     }
     r+='</div>';
   });return r};
