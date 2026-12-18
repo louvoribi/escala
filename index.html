@@ -1044,8 +1044,8 @@ function promptHTML(up){
     else if(m.status==='recusou'&&isMe(m.substituto)){involved++;if(m.substStatus!=='confirmado'&&m.substStatus!=='recusou')subs.push({e,m})}
   }));
   if(!involved&&upAll.some(e=>(e.members||[]).some(m=>isMe(m.name)||(m.status==='recusou'&&isMe(m.substituto)))))return '';
-  if(!involved)return `<div class="prompt"><h2>Olá, ${esc(myName)}!</h2><div class="muted">Você não está escalado(a) nos próximos cultos. Se o seu nome está diferente na escala, <button class="link" data-a="othername" style="text-decoration:underline">troque seu nome</button>.</div></div>`;
-  if(!own.length&&!subs.length)return `<div class="prompt done">✅ ${esc(myName)}, você respondeu todas as suas escalas${declined?' ('+declined+' como “não posso”)':''}.</div>`;
+  if(!involved)return '';
+  if(!own.length&&!subs.length)return '';
   const nPend=own.length+subs.length;
   let h=`<div class="prompt alerta" role="alert"><h2><span class="bell">🔔</span> ${esc(myName)}, confirme sua presença!</h2><p class="sub">${nPend===1?'Falta 1 resposta sua.':'Faltam '+nPend+' respostas suas.'} Toque em <b>Eu vou</b> ou <b>Não posso</b>.</p>`;
   own.forEach(({e,m})=>{
@@ -1775,21 +1775,37 @@ const linkPill=u=>{
 const EMO_COR=[['⚪',[255,255,255]],['⚫',[17,24,39]],['🔴',[220,38,38]],['🟠',[249,115,22]],['🟡',[250,204,21]],['🟢',[22,163,74]],['🔵',[29,78,216]],['🟣',[124,58,237]],['🟤',[146,64,14]]];
 const emojiCor=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let b=EMO_COR[0],d=1e9;EMO_COR.forEach(x=>{const k=(c[0]-x[1][0])**2+(c[1]-x[1][1])**2+(c[2]-x[1][2])**2;if(k<d){d=k;b=x}});return b[0]};
 function whats(e){
-  let t=`🎶 *${e.culto||'Culto'}*\n📅 ${longDate(e.date)}${e.hora?' às '+e.hora:''}\n`;
-  if(e.lider)t+=`🎤 Dirigente: ${e.lider}\n`;
-  const linha=m=>{
-    if(m.status==='recusou'&&m.substituto)return (m.substStatus==='confirmado'?'✅':'⏳')+' '+m.substituto+' — '+roleIcon(m.role).e+' '+m.role+' (no lugar de '+m.name+')\n';
-    return (m.status==='confirmado'?'✅':m.status==='recusou'?'❌':'⏳')+' '+(m.name||'(vaga aberta)')+' — '+roleIcon(m.role).e+' '+m.role+(m.status==='recusou'?' (sem substituto)':'')+'\n'};
+  const SEP='━━━━━━━━━━━━━━';
+  const RELOGIO=['🕛','🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚'];
+  const hora=h=>{const m=String(h||'').match(/^(\d{1,2}):?(\d{2})?/);if(!m)return h?{e:'🕖',t:h}:null;const hh=+m[1],mm=m[2]&&m[2]!=='00'?m[2]:'';return {e:RELOGIO[hh%12],t:hh+'h'+mm}};
+  const d=parse(e.date);
+  const dia=d?d.getDate()+' de '+d.toLocaleDateString('pt-BR',{month:'long'})+' ('+d.toLocaleDateString('pt-BR',{weekday:'long'}).replace(/-feira$/,'')+')':'';
+  const hr=hora(e.hora);
+  let t='🎶 '+(e.culto||'Culto').toUpperCase()+'\n'+(dia?'📅 '+dia+'\n':'')+(hr?hr.e+' '+hr.t+'\n':'');
+  if(e.lider)t+='🎙️ Dirigente: '+e.lider+'\n';
+  const ic=m=>m.status==='confirmado'?'✅':m.status==='recusou'?'❌':'⏳';
+  const rot=m=>{const r=norm(m.role);return r==='mesa de som'?'Som':m.role};
+  /* vozes: só o nome; demais: "Nome — Função"; sem nome: "Função — Vaga aberta" */
+  const linha=(m,comFuncao)=>{
+    if(m.status==='recusou'&&m.substituto)return (m.substStatus==='confirmado'?'✅':'⏳')+' '+m.substituto+(comFuncao?' — '+rot(m):'')+' (no lugar de '+m.name+')\n';
+    if(!m.name)return '⏳ '+rot(m)+' — Vaga aberta\n';
+    return ic(m)+' '+m.name+(comFuncao?' — '+rot(m):'')+(m.status==='recusou'?' (sem substituto)':'')+'\n';
+  };
   const ms=e.members||[];
   const vz=ms.filter(m=>norm(m.role)==='ministro'),mesa=ms.filter(m=>norm(m.role)==='mesa de som'),proj=ms.filter(m=>isProjRole(m.role)),ins=ms.filter(m=>!vz.includes(m)&&!mesa.includes(m)&&!proj.includes(m));
-  if(vz.length)t+=`\n🎤 *Vozes${vozEq(e)?' · Equipe '+vozEq(e):''}*\n`+vz.map(linha).join('');
-  if(ins.length)t+='\n🎸 *Instrumentos*\n'+ins.map(linha).join('');
-  if(mesa.length)t+='\n🎛️ *Mesa de som*\n'+mesa.map(linha).join('');
-  if(proj.length)t+='\n📽️ *Projeção*\n'+proj.map(linha).join('');
-  if(coresOk(e).length)t+='\n🎨 *Paleta*\n'+coresOk(e).map(emojiCor).join(' ')+'\n';
-  if((e.songs||[]).length){t+='\n🎶 *Louvores*\n';e.songs.forEach((s,i)=>{t+=(i+1)+'. '+s.title+(s.key?' ('+s.key+')':'')+(s.cantor?' — 🎤 '+s.cantor:'')+'\n'+(s.link?'   🔗 '+s.link+'\n':'')})}
-  if(e.notas)t+='\n📌 '+e.notas+'\n';
-  return t;
+  const tec=[...mesa,...proj];
+  const blocos=[];
+  if(vz.length)blocos.push('🎤 VOZES'+(vozEq(e)?' · EQUIPE '+vozEq(e):'')+'\n'+vz.map(m=>linha(m,false)).join(''));
+  if(ins.length)blocos.push('🎸 INSTRUMENTOS\n'+ins.map(m=>linha(m,true)).join(''));
+  if(tec.length)blocos.push('🎛️ EQUIPE TÉCNICA\n'+tec.map(m=>linha(m,true)).join(''));
+  if(coresOk(e).length)blocos.push('🎨 PALETA\n'+coresOk(e).map(emojiCor).join(' ')+'\n');
+  if(blocos.length)t+='\n'+SEP+'\n\n'+blocos.join('\n');
+  if((e.songs||[]).length){
+    t+='\n'+SEP+'\n\n🎶 REPERTÓRIO\n';
+    t+=e.songs.map((s,i)=>'\n'+String(i+1).padStart(2,'0')+'. '+s.title+'\n'+(s.key?'Tom: '+s.key+'\n':'')+(s.cantor?'Ministro: '+s.cantor+'\n':'')+(s.link?'🔗 '+s.link+'\n':'')).join('');
+  }
+  if(e.notas)t+='\n'+SEP+'\n\n📌 '+e.notas+'\n';
+  return t.replace(/\n{3,}/g,'\n\n').trimEnd();
 }
 function copyText(txt){
   const fallback=()=>{showModal(`<h2>Copie a mensagem</h2><label class="f">Texto<textarea id="ct" rows="12" readonly>${esc(txt)}</textarea></label><div class="mfoot"><span></span><button class="btn primary" id="x">Fechar</button></div>`);$('ct').select();$('x').onclick=closeModal};
