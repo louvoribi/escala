@@ -746,6 +746,39 @@ body.visit #quemSou{border-bottom:0!important;cursor:default!important}
 body.visit .escala .eh{cursor:pointer}
 #lg_vis{background:transparent}
 .pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:14px 0 4px}.pager .btn{min-width:40px}.pager .pgn.on{background:var(--red,#D5001C);border-color:var(--red,#D5001C);color:#fff}.pager .btn[disabled]{opacity:.4;pointer-events:none}.pginfo{text-align:center;color:var(--muted,#9a9aa2);font-size:.85rem;margin-bottom:10px}
+
+/* ===== Mídia (mesmo layout do louvor) ===== */
+body:not(.midiaOn) #mTabs,body:not(.midiaOn) #btnEquipe{display:none!important}
+body.midiaOn .tabs:not(#mTabs),body.midiaOn #saveBar{display:none!important}
+#mTabs button{flex:1}
+.eqpick{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.eqpick .eql{font-size:.8rem;color:var(--mute);font-weight:600}
+.eqo{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line,#3a3a42);border-radius:12px;cursor:pointer;font-weight:600;background:var(--card)}
+.eqo input{accent-color:#D5001C;width:18px;height:18px;margin:0;flex:none}
+.eqo:has(input:checked){border-color:#D5001C;background:rgba(213,0,28,.14)}
+.mavd{border:2px solid #D5001C!important;background:linear-gradient(160deg,rgba(213,0,28,.30),rgba(239,68,68,.14) 75%),var(--card)!important;box-shadow:0 8px 26px rgba(213,0,28,.28)}
+.mavd .t{color:#fde68a;font-size:1.08rem}
+.mavd .aus{border-color:rgba(213,0,28,.55)}
+.mavd .btn.small{background:#D5001C;border-color:#D5001C;color:#fff;font-weight:800}
+.mflag{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:8px 2px 0;font-size:.68rem;color:var(--mute);opacity:.5;font-weight:500;cursor:pointer}
+.mflag input{width:12px;height:12px;accent-color:var(--accent);flex:none;margin:0}
+#mTabs button[hidden]{display:none}
+.mpick,.mxl .mchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.modal .mchip{border:1px solid var(--line2)!important;background:transparent!important;color:var(--ink)!important;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.modal .mchip.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--accent-ink)!important}
+.modal .mxl{border-left:4px solid var(--tc);padding:6px 0 4px 12px;margin-top:10px}
+.modal .mxl .mtp{display:flex;gap:8px;align-items:center;font-weight:800;color:var(--tc);text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+.mic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(128,128,128,.18);font-size:.95rem}
+.mvaga{color:var(--mute);font-style:italic;font-size:.9rem}
+
+/* resposta fixada: a escolha fica bem marcada e a outra apagada */
+.st button.ok.on,.st button.on.ok{background:#22C55E!important;border-color:#22C55E!important;color:#03210E!important;box-shadow:0 0 0 3px rgba(34,197,94,.25)!important}
+.st button.no.on,.st button.on.no{background:#EF4444!important;border-color:#EF4444!important;color:#fff!important;box-shadow:0 0 0 3px rgba(239,68,68,.25)!important}
+.st button.on~button,.st button:has(~button.on){opacity:.32;filter:grayscale(.5)}
+
+/* botões Cancelar/Salvar ficam no fim do conteúdo, sem cobrir nada */
+.modal .mfoot{position:static!important;bottom:auto!important;margin:18px 0 0!important;padding:14px 0 0!important;background:transparent!important;border-top:1px solid var(--line);justify-content:flex-end}
+#ov{z-index:60!important}
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -764,7 +797,7 @@ body.visit .escala .eh{cursor:pointer}
     <div><h1 id="titulo">Escala de Louvor</h1><div class="sub" id="igreja"></div></div>
     <button class="btn primary" id="novaEscala">+ Nova escala</button>
   </div>
-  <div class="who"><span>Você é: <b id="quemSou" tabindex="0" role="button">definir meu nome</b></span><span><button class="link" id="btnContas" hidden>⚙ Organizadores</button> <button class="link" id="btnSair" hidden>Sair</button></span></div>
+  <div class="who"><span>Você é: <b id="quemSou" tabindex="0" role="button">definir meu nome</b></span><span><button class="link" id="btnEquipe" hidden>👥 Equipe</button> <button class="link" id="btnContas" hidden>⚙ Organizadores</button> <button class="link" id="btnSair" hidden>Sair</button></span></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="esc" aria-selected="true">Escalas</button>
     <button role="tab" data-tab="cal" aria-selected="false">Calendário</button>
@@ -774,6 +807,7 @@ body.visit .escala .eh{cursor:pointer}
     <button role="tab" data-tab="som" aria-selected="false">Som</button>
     <button role="tab" data-tab="proj" aria-selected="false">Projeção</button>
   </nav>
+  <nav class="tabs" id="mTabs" role="tablist" hidden><button role="tab" data-md="tab" data-tab="min" aria-selected="true">Minhas</button><button role="tab" data-md="tab" data-tab="cal" aria-selected="false">Calendário</button><button role="tab" data-md="tab" data-tab="eq" aria-selected="false" hidden>Equipe</button></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -810,6 +844,7 @@ body.visit .escala .eh{cursor:pointer}
     <div class="legend">Dia colorido = tem escala · ♪ = tem louvores definidos · toque no dia para ver</div>
     <div id="calDay"></div>
   </section>
+  <section id="pM" hidden></section>
 </div></main>
 
 <div id="prog" aria-hidden="true"><i></i></div>
@@ -818,7 +853,7 @@ body.visit .escala .eh{cursor:pointer}
 <div id="pend" hidden><div class="lbox" style="text-align:center">
   <div class="logo-b" aria-hidden="true" style="font-size:2rem">⏳</div>
   <h2 style="margin:.4rem 0;font-size:1.5rem">Aguardando aprovação</h2>
-  <p class="muted">Sua conta foi criada. Um organizador do louvor precisa aprovar o seu acesso. Avise a liderança e volte depois.</p>
+  <p class="muted" id="pend_t">Sua conta foi criada. Um organizador do louvor precisa aprovar o seu acesso. Avise a liderança e volte depois.</p>
   <button class="btn" id="pend_sair" type="button" style="width:100%;margin-top:12px">Sair</button>
 </div></div>
 <div id="login" hidden><div class="lbox">
@@ -828,7 +863,8 @@ body.visit .escala .eh{cursor:pointer}
   <div class="seg"><button id="lgEntrar" class="on" type="button">Entrar</button><button id="lgCriar" type="button">Criar conta</button></div>
   <label class="f">Login<input id="lg_u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="login"></label>
   <label class="f">Senha<input id="lg_p" type="password" autocomplete="current-password" placeholder="senha"></label>
-  <label class="f" id="lg_cw" hidden>Código especial (opcional)<input id="lg_c" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="só para Organizador D"></label>
+  <label class="f" id="lg_cw" hidden>Código especial (opcional)<input id="lg_c" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="só para Organizador D / Desenvolvedor D"></label>
+  <div id="lg_eqw" class="eqpick" hidden><div class="eql">Sua equipe</div><label class="eqo"><input type="radio" name="lg_eq" value="louvor"><span>🎶 Equipe de louvor</span></label><label class="eqo"><input type="radio" name="lg_eq" value="midia"><span>🎬 Equipe da mídia</span></label></div>
   <div id="lg_err" class="lerr" role="alert"></div>
   <button class="btn primary" id="lg_ok" type="button" style="width:100%;padding:12px">Entrar</button>
   <button class="btn" id="lg_vis" type="button" style="width:100%;padding:12px;margin-top:10px">Entrar como visitante</button>
@@ -899,6 +935,332 @@ let tab=(()=>{try{const t=sessionStorage.getItem('escala.tab');return t==='cal'|
 const now0=new Date();
 let cal={y:now0.getFullYear(),m:now0.getMonth(),sel:null};
 let fb=null;
+/* ================= MÍDIA (outra escala, outro layout) ================= */
+const M_APROVAR=true; /* false = qualquer conta da Mídia entra direto. Mude para true para voltar a exigir aprovação do D. */
+const M_TIPOS=[{k:'foto',n:'Fotos',i:'📸',c:'#38BDF8'},{k:'story',n:'Story',i:'📱',c:'#C084FC'},{k:'video',n:'Vídeo',i:'🎬',c:'#FB7185'}];
+const M_ROSTER={foto:['Andreza','Gustavo','Lucas','Adelso','Lara','Giovanna'],story:['Kaleb','Yasmin','Fernanda','Maria','Camile'],video:['Gabriel','Yasmin','Kaleb']};
+let dtap={d:'',t:0};let modoMidia=false,mAcc=null,mAcessos={},mEsc={},mCfg={roster:JSON.parse(JSON.stringify(M_ROSTER))},mTab='min',mPag=1,mCal={y:2000,m:0,sel:''},mModal=false,midiaIntent=null,mSub=false,rotaTok=0;
+const mIsD=()=>!!(mAcc&&mAcc.ok&&mAcc.d);
+const mIsAdm=()=>!!(mAcc&&mAcc.ok&&mAcc.d);
+const mNome=()=>(mAcc&&mAcc.nome)||'';
+const mAus=()=>(mAcc&&mAcc.aus)||[];
+const mAusCov=(a,d)=>!!(a&&a.from&&d&&d>=a.from&&d<=(a.to||a.from));
+function mAbs(name,date){if(!name||!date)return null;const n=norm(name);for(const a of Object.values(mAcessos)){if(a&&a.nome&&norm(a.nome)===n){const x=(a.aus||[]).find(z=>mAusCov(z,date));if(x)return x}}return null}
+function mWho(){if(mIsD())mAskNome(true);else if(!mNome())mAskNome();else toast('Seu nome está fixo. Para trocar, peça ao Desenvolvedor D.')}
+const mRoster=k=>((mCfg.roster||{})[k]||[]);
+const mSorted=()=>Object.values(mEsc).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.hora||'').localeCompare(b.hora||''));
+const mMine=e=>M_TIPOS.some(t=>(e[t.k]||[]).some(p=>norm(p.name)===norm(mNome())));
+const mPend=()=>Object.entries(mAcessos).filter(([,a])=>a&&!a.ok).map(([id,a])=>Object.assign({id},a));
+
+function mResetState(){modoMidia=false;mAcc=null;mAcessos={};mEsc={};mCfg={roster:JSON.parse(JSON.stringify(M_ROSTER))};mSub=false;mTab='min';mModal=false;document.body.classList.remove('midiaOn');const pm=$('pM');if(pm)pm.innerHTML='';$('titulo').textContent='Escala de Louvor';$('mTabs').hidden=true;$('btnEquipe').hidden=true}
+
+/* acesso da mídia: a primeira conta vira Desenvolvedor D; as outras aguardam aprovação */
+async function temAcessoMidia(uid){
+  if(!fb){const a=lsGet('escala.v6.m.acesso',{});return !!a[uid]}
+  try{const s=await fb.fs.getDoc(fb.fs.doc(fb.db,'midiaAcesso',uid));return s.exists()}catch(e){return false}
+}
+let midiaCodigo='';
+async function criarAcessoMidia(uid,login,codigo){
+  const base={login,nome:'',ok:!M_APROVAR,adm:false,d:false};
+  const querD=!!codigo&&codigo===COD_D;
+  if(!fb){
+    const a=lsGet('escala.v6.m.acesso',{});
+    if(querD)Object.assign(base,{ok:true,adm:true,d:true});
+    a[uid]=base;lsSet('escala.v6.m.acesso',a);return querD||!codigo?'':'Código especial incorreto. Sua conta aguarda aprovação.';
+  }
+  const {db,fs}=fb;let aviso=(codigo&&!querD)?'Código especial incorreto. Sua conta aguarda aprovação.':'';
+  if(querD){
+    try{await fs.setDoc(fs.doc(db,'midiaPromo',uid),{codigo});Object.assign(base,{ok:true,adm:true,d:true})}
+    catch(e){aviso='Código especial não aceito. Sua conta aguarda aprovação.'}
+  }
+  await fs.setDoc(fs.doc(db,'midiaAcesso',uid),base);return aviso;
+}
+function startMidia(){
+  modoMidia=true;document.body.classList.add('midiaOn');showLogin(false);$('pend').hidden=true;mCal={y:new Date().getFullYear(),m:new Date().getMonth(),sel:hoje()};
+  if(!fb){
+    mAcessos=lsGet('escala.v6.m.acesso',{});mAcc=mAcessos[me.uid]||null;
+    mEsc=lsGet('escala.v6.m.esc',{});mCfg=Object.assign({roster:JSON.parse(JSON.stringify(M_ROSTER))},lsGet('escala.v6.m.cfg',{}));
+    mRender();mAskNome();return;
+  }
+  const {db,fs}=fb;
+  unsubs.push(fs.onSnapshot(fs.doc(db,'midiaAcesso',me.uid),s=>{
+    mAcc=s.exists()?s.data():null;
+    if(mAcc&&mAcc.ok&&!mSub){
+      mSub=true;
+      unsubs.push(fs.onSnapshot(fs.collection(db,'midiaEscalas'),sn=>{const o={};sn.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});mEsc=o;mRender()},()=>{}));
+      unsubs.push(fs.onSnapshot(fs.collection(db,'midiaAcesso'),sn=>{const o={};sn.forEach(d=>{o[d.id]=d.data()});mAcessos=o;mRender();mAskNome()},()=>{}));
+      unsubs.push(fs.onSnapshot(fs.doc(db,'midiaCfg','main'),sn=>{
+        if(sn.exists())mCfg=Object.assign({roster:JSON.parse(JSON.stringify(M_ROSTER))},sn.data());
+        else if(mIsD())fs.setDoc(fs.doc(db,'midiaCfg','main'),{roster:M_ROSTER}).catch(()=>{});
+        mRender()},()=>{}));
+    }
+    mRender();mAskNome();
+  },()=>{mRender()}));
+}
+/* gravação */
+function mSaveEsc(e){mEsc[e.id]=e;mRender();if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'midiaEscalas',e.id),e).catch(failMsg);else lsSet('escala.v6.m.esc',mEsc)}
+function mDelEsc(id){delete mEsc[id];mRender();if(fb)fb.fs.deleteDoc(fb.fs.doc(fb.db,'midiaEscalas',id)).catch(failMsg);else lsSet('escala.v6.m.esc',mEsc)}
+function mSaveCfg(){mRender();if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'midiaCfg','main'),mCfg).catch(failMsg);else lsSet('escala.v6.m.cfg',mCfg)}
+function mSaveAcc(id,patch){
+  mAcessos[id]=Object.assign({},mAcessos[id],patch);if(me&&id===me.uid)mAcc=mAcessos[id];mRender();
+  if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'midiaAcesso',id),patch,{merge:true}).catch(failMsg);else lsSet('escala.v6.m.acesso',mAcessos);
+}
+function mDelAcc(id){delete mAcessos[id];mRender();if(fb)fb.fs.deleteDoc(fb.fs.doc(fb.db,'midiaAcesso',id)).catch(failMsg);else lsSet('escala.v6.m.acesso',mAcessos)}
+async function mUpdate(id,fn){
+  if(fb){
+    const ref=fb.fs.doc(fb.db,'midiaEscalas',id);
+    try{await fb.fs.runTransaction(fb.db,async tx=>{const s=await tx.get(ref);if(!s.exists())return;const c=s.data();fn(c);tx.set(ref,c)})}catch(e){failMsg()}
+  }else{const c=JSON.parse(JSON.stringify(mEsc[id]));fn(c);mSaveEsc(c)}
+}
+/* nome fixo, escolhido na lista da mídia */
+function mAskNome(troca){
+  if(!modoMidia||!mAcc||!mAcc.ok)return;
+  if(mAcc.nome&&!troca)return;
+  if($('ov').classList.contains('on')&&!troca)return;
+  const obrig=!mAcc.nome;
+  const tomados=new Set(Object.entries(mAcessos).filter(([id,a])=>id!==me.uid&&a&&a.nome).map(([,a])=>norm(a.nome)));
+  const nomes=[...new Set([].concat(...M_TIPOS.map(t=>mRoster(t.k))))].filter(n=>!tomados.has(norm(n))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  if(!nomes.length){showModal(`<h2>Quem é você?</h2><p class="muted">Nenhum nome livre na lista. Peça ao Desenvolvedor D para cadastrar você na equipe.</p><div class="mfoot"><button class="btn" id="x">Fechar</button></div>`);$('x').onclick=closeModal;return}
+  showModal(`<h2>Quem é você?</h2><p class="muted">Gire e pare no seu nome. É assim que o site sabe qual é a sua vaga na escala.</p><div class="wheelw"><div class="wheel" id="wheel">${nomes.map(n=>`<div class="wi" data-n="${esc(n)}">${esc(n)}</div>`).join('')}</div><div class="wband"></div></div><div class="mfoot">${obrig?'<span></span>':'<button class="btn" id="x">Cancelar</button>'}<button class="btn primary" id="ok"></button></div>`);
+  if(obrig)nomeForcado=true;
+  const w=$('wheel'),its=[...w.querySelectorAll('.wi')],H=44;let cur=0;
+  const upd=()=>{cur=Math.max(0,Math.min(its.length-1,Math.round(w.scrollTop/H)));its.forEach((el,i)=>{const d=Math.abs(i-w.scrollTop/H);el.classList.toggle('sel',i===cur);el.style.opacity=Math.max(.25,1-.3*d);el.style.transform='scale('+Math.max(.7,1-.1*d)+')'});$('ok').textContent='Confirmar: '+its[cur].dataset.n};
+  w.addEventListener('scroll',upd,{passive:true});
+  its.forEach((el,i)=>el.onclick=()=>w.scrollTo({top:i*H,behavior:'smooth'}));
+  const pre=its.findIndex(el=>norm(el.dataset.n)===norm((me&&me.login)||''));
+  if(pre>0){cur=pre;w.scrollTop=pre*H}
+  upd();
+  $('ok').onclick=()=>{const n=its[cur].dataset.n;closeModal();mSaveAcc(me.uid,{nome:n});toast('Olá, '+n+'!')};
+  if($('x'))$('x').onclick=closeModal;
+}
+/* ---------- telas (mesmo layout do louvor) ---------- */
+const mIco=t=>`<span class="ic" aria-hidden="true" style="color:${t.c};background:color-mix(in srgb,${t.c} 16%,var(--card))">${t.i}</span>`;
+const mPill=p=>p.status==='confirmado'?'<span class="pill ok">✓ Confirmado</span>':p.status==='recusou'?'<span class="pill no">✕ Não pode</span>':'<span class="pill wait">⏳ Pendente</span>';
+const mCnt=e=>{let ok=0,no=0,w=0;M_TIPOS.forEach(t=>(e[t.k]||[]).forEach(p=>{if(p.status==='confirmado')ok++;else if(p.status==='recusou')no++;else w++}));return {ok,no,w}};
+const mDt=e=>{const d=parse(e.date);return `<div class="date"><b>${d?d.getDate():'?'}</b><span>${d?d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''):''}</span></div>`};
+function mBtns(id,t,p){return `<div class="st"><button class="ok${p.status==='confirmado'?' on':''}" data-md="st" data-id="${esc(id)}" data-t="${t}" data-v="confirmado">${p.status==='confirmado'?'✓ Confirmado':'✓ Confirmo'}</button><button class="no${p.status==='recusou'?' on':''}" data-md="st" data-id="${esc(id)}" data-t="${t}" data-v="recusou">${p.status==='recusou'?'✕ Não vou':'✕ Não posso'}</button></div>`}
+/* gavetas (uma por função) */
+let mOpen=lsGet('escala.v6.m.abertas',{}),mDrw=lsGet('escala.v6.m.gav',{});
+function mLinha(e,t,p){
+  const eu=norm(p.name)===norm(mNome()),ab=mAbs(p.name,e.date);
+  let h=`<div class="mem${eu?' me':''}">${mIco(t)}<div class="n"><b>${esc(p.name)}${eu?' (você)':''}</b><small>${t.n}${p.de?` · no lugar de ${esc(p.de)}`:''}${ab?` · <span class="abs">🚫 ausente${mIsD()&&ab.note?' ('+esc(ab.note)+')':''}</span>`:''}</small></div>`;
+  if(eu)h+=mBtns(e.id,t.k,p);
+  else h+=mPill(p);
+  h+='</div>';
+  if(p.status==='recusou'){
+    if(mIsD()){
+      const ja=new Set((e[t.k]||[]).map(x=>norm(x.name)));
+      const ops=mRoster(t.k).filter(n=>!ja.has(norm(n)));
+      h+=`<div class="subst"><div class="sbtop"><span class="sblab">↳ Trocar por</span><select class="pick" data-md="trocar" data-id="${esc(e.id)}" data-t="${t.k}" data-n="${esc(p.name)}" aria-label="Escolher quem vai no lugar"><option value="">Escolher quem pode…</option>${ops.map(n=>`<option value="${esc(n)}">${mAbs(n,e.date)?'🚫 ':''}${esc(n)}</option>`).join('')}</select></div></div>`;
+    }
+  }
+  return h;
+}
+function mGaveta(e,t){
+  const L=e[t.k]||[],meN=norm(mNome()),mine=L.some(p=>norm(p.name)===meN);
+  const k=e.id+'|'+t.k,on=mDrw[k]!==undefined?mDrw[k]:(mine||mIsD());
+  const pend=L.filter(p=>p.status!=='confirmado'&&p.status!=='recusou').length+L.filter(p=>p.status==='recusou').length,conf=L.filter(p=>p.status==='confirmado').length;
+  const aberta=L.length?'':' · vaga aberta';
+  return `<div class="drawer${on?' open':''}" data-g="${t.k}"><button class="dh" data-md="gav" data-id="${esc(e.id)}" data-t="${t.k}" aria-expanded="${on}"><span class="dic" style="color:${t.c}">${t.i}</span><span class="ttl" style="color:${t.c}">${t.n}<small>${conf}/${L.length} confirmados${aberta}</small></span>${pend?`<span class="bdg">${pend}</span>`:(L.length?'<span class="dok">✓</span>':'')}<span class="dtog" aria-hidden="true"><span class="t-ab">Abrir</span><span class="t-fe">Fechar</span><i></i></span></button><div class="db"><div class="bin">${L.length?L.map(p=>mLinha(e,t,p)).join(''):`<div class="mem">${mIco(t)}<div class="n"><b class="muted">Vaga aberta</b><small>${t.n}</small></div></div>`}</div></div></div>`;
+}
+/* escala completa (calendário) */
+function mCardFull(e){
+  const c=mCnt(e);
+  let h=`<article class="escala open" data-id="${esc(e.id)}"><div class="eh" style="cursor:default">${mDt(e)}<div class="einfo"><div class="t">${esc(e.title||'Culto')}</div><div class="s">${esc(longDate(e.date))}${e.hora?' · '+esc(e.hora):''}</div><div class="s">${c.ok} confirmados · ${c.w} pendentes${c.no?' · '+c.no+' não podem':''}</div>${e.obs?`<div class="s">📌 ${esc(e.obs)}</div>`:''}</div></div><div class="body"><div class="bin">`;
+  h+=M_TIPOS.map(t=>mGaveta(e,t)).join('');
+  h+=`<div class="sec" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn small" data-md="copy" data-id="${esc(e.id)}">📋 Copiar para WhatsApp</button>${mIsD()?`<button class="btn small" data-md="edit" data-id="${esc(e.id)}">✎ Editar</button><button class="btn small danger" data-md="del" data-id="${esc(e.id)}">Excluir</button>`:''}</div></div></div></article>`;
+  return h;
+}
+/* aviso para confirmar presença (até 8 dias antes) */
+const mNaSemana=e=>{const a=parse(e.date),b=parse(hoje());if(!a||!b)return false;const d=Math.round((a-b)/864e5);return d>=0&&d<=8};
+function mPrompt(){
+  if(!mNome())return '';
+  const meN=norm(mNome()),l=[];
+  mSorted().filter(mNaSemana).forEach(e=>M_TIPOS.forEach(t=>(e[t.k]||[]).forEach(p=>{if(norm(p.name)===meN&&p.status!=='confirmado'&&p.status!=='recusou')l.push({e,t})})));
+  if(!l.length)return '';
+  let h=`<div class="prompt alerta" role="alert"><h2><span class="bell">🔔</span> ${esc(mNome())}, confirme sua presença!</h2><p class="sub">${l.length===1?'Falta 1 resposta sua.':'Faltam '+l.length+' respostas suas.'} Toque em <b>Eu vou</b> ou <b>Não posso</b>.</p>`;
+  l.forEach(({e,t})=>{h+=`<div class="pr"><div class="n"><b>${esc(e.title||'Culto')}</b><small>${esc(longDate(e.date))}${e.hora?' · '+esc(e.hora):''} · ${t.i} ${t.n}</small></div><div class="st"><button class="ok" data-md="st" data-id="${esc(e.id)}" data-t="${t.k}" data-v="confirmado">✓ Eu vou</button><button class="no" data-md="st" data-id="${esc(e.id)}" data-t="${t.k}" data-v="recusou">✕ Não posso</button></div></div>`});
+  return h+'</div>';
+}
+/* aviso para o D: quem disse que não pode */
+function mAvisoD(){
+  if(!mIsD())return '';
+  const t0=hoje(),l=[];
+  mSorted().filter(e=>(e.date||'')>=t0).forEach(e=>M_TIPOS.forEach(t=>(e[t.k]||[]).forEach(p=>{if(p.status==='recusou')l.push({e,t,p})})));
+  if(!l.length)return '';
+  return `<article class="mn mavd"><div class="top"><div class="t">🔔 Atenção: ${l.length} ${l.length===1?'pessoa não pode':'pessoas não podem'} servir</div></div><div class="soon" style="margin:0 0 8px">Escolha quem vai no lugar:</div>${l.map(({e,t,p})=>`<div class="aus"><div><b>${esc(p.name)}</b> · ${t.i} ${t.n}<div class="muted">${esc(shortDate(e.date))} · ${esc(e.title||'Culto')}</div></div><button class="btn small" data-md="verdia" data-d="${esc(e.date)}">Escolher substituto</button></div>`).join('')}</article>`;
+}
+function mAusHTML(){
+  const t=hoje(),l=mAus().filter(a=>(a.to||a.from)>=t);
+  let h='<article class="mn"><div class="top" style="justify-content:space-between"><div class="t">🚫 Datas em que não posso</div><button class="btn small" data-md="ausadd">+ Marcar</button></div>';
+  if(!l.length)h+='<div class="soon">Nenhuma ausência marcada. Se for viajar ou não puder em algum dia, marque aqui para o organizador saber.</div>';
+  l.forEach(a=>{
+    const conf=mSorted().filter(e=>mAusCov(a,e.date)&&mMine(e));
+    h+=`<div class="aus"><div><b>${esc(ausLabel(a))}</b>${a.note?` <span class="muted">· ${esc(a.note)}</span>`:''}${conf.length?`<div class="warn">⚠ Você está escalado(a) em ${conf.map(e=>esc(shortDate(e.date))).join(', ')}. Toque em “Não posso” nessa escala.</div>`:''}</div><button class="ibtn" data-md="ausdel" data-id="${esc(a.id)}" aria-label="Remover ausência">✕</button></div>`;
+  });
+  return h+'</article>';
+}
+function mAusModal(){
+  showModal(`<h2>Marcar ausência</h2><p class="muted">Dias em que você não pode servir. O organizador vê isso ao montar a escala.</p><div class="grid2"><label class="f">De<input id="a_de" type="date" value="${hoje()}"></label><label class="f">Até (opcional)<input id="a_ate" type="date"></label></div><label class="f">Motivo (opcional)<input id="a_nt" maxlength="60" placeholder="viagem, trabalho…" autocomplete="off"></label><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
+  $('x').onclick=closeModal;
+  $('ok').onclick=()=>{
+    const de=$('a_de').value,ate=$('a_ate').value;
+    if(!de){toast('Escolha a data');return}
+    if(ate&&ate<de){toast('A data final vem antes da inicial');return}
+    const a={id:uid(),from:de,to:ate&&ate!==de?ate:'',note:val('a_nt')};
+    closeModal();mSaveAcc(me.uid,{aus:[...mAus(),a].sort((x,y)=>x.from.localeCompare(y.from))});
+    const conf=mSorted().filter(e=>mAusCov(a,e.date)&&mMine(e));
+    toast(conf.length?'Ausência salva. Você está escalado(a) em '+conf.map(e=>shortDate(e.date)).join(', ')+': responda “Não posso” nela.':'Ausência salva');
+  };
+}
+/* aba Minhas */
+function mViewMin(){
+  const t0=hoje(),meN=norm(mNome());
+  if(!mNome())return '<div class="empty"><p><b>Quem é você?</b></p><p>Toque em <b>escolher meu nome</b> lá em cima para ver as suas escalas.</p></div>';
+  const mine=mSorted().filter(e=>(e.date||'')>=t0&&mMine(e));
+  if(!mine.length)return `<div class="mnsum"><h2>Olá, ${esc(mNome())}!</h2><div class="muted">Você não está escalado(a) nos próximos cultos. Veja todas as escalas na aba Calendário.</div></div>`+mAvisoD()+mAusHTML();
+  const dias=e=>{const n=Math.round((parse(e.date)-parse(t0))/864e5);return n<=0?'hoje':n===1?'amanhã':'em '+n+' dias'};
+  let h=mPrompt()+`<div class="mnsum"><h2>Olá, ${esc(mNome())}!</h2><div class="muted">Você está escalado(a) em <b>${mine.length}</b> ${mine.length===1?'culto':'cultos'}. Próximo: <b>${esc(longDate(mine[0].date))}</b> (${dias(mine[0])}).</div></div>`+mAvisoD()+mAusHTML();
+  const por=5,pgs=Math.max(1,Math.ceil(mine.length/por));if(mPag>pgs)mPag=pgs;
+  mine.slice((mPag-1)*por,mPag*por).forEach((e,i)=>{
+    const on=mOpen[e.id]!==undefined?mOpen[e.id]:(i===0&&mPag===1);
+    const meus=[];M_TIPOS.forEach(t=>(e[t.k]||[]).filter(p=>norm(p.name)===meN).forEach(p=>meus.push(t.i+' '+t.n+' '+(p.status==='confirmado'?'✓':p.status==='recusou'?'✕':'⏳'))));
+    h+=`<article class="escala${on?' open':''}" data-id="${esc(e.id)}"><button class="eh" data-md="tog" data-id="${esc(e.id)}">${mDt(e)}<div class="einfo"><div class="t">${esc(e.title||'Culto')}</div><div class="s">${esc(longDate(e.date))}${e.hora?' · '+esc(e.hora):''}</div><div class="s">Você: ${meus.join(' · ')}</div></div></button><div class="body"><div class="bin">${M_TIPOS.map(t=>mGaveta(e,t)).join('')}<div class="sec" style="margin-top:12px"><button class="btn small" data-md="copy" data-id="${esc(e.id)}">📋 Copiar para WhatsApp</button></div></div></div></article>`;
+  });
+  if(pgs>1)h+=`<nav class="pager"><button class="btn" data-md="pag" data-p="${mPag-1}"${mPag<=1?' disabled':''}>‹ Anterior</button>${Array.from({length:pgs},(_,i)=>`<button class="btn pgn${i+1===mPag?' on':''}" data-md="pag" data-p="${i+1}">${i+1}</button>`).join('')}<button class="btn" data-md="pag" data-p="${mPag+1}"${mPag>=pgs?' disabled':''}>Próxima ›</button></nav><div class="pginfo">Página ${mPag} de ${pgs} · ${mine.length} escalas</div>`;
+  return h;
+}
+/* aba Calendário */
+function mViewCal(){
+  const t=hoje(),first=new Date(mCal.y,mCal.m,1),days=new Date(mCal.y,mCal.m+1,0).getDate(),lead=first.getDay();
+  const by={};Object.values(mEsc).forEach(e=>{(by[e.date]=by[e.date]||[]).push(e)});
+  let h=`<div class="calbar"><button class="btn" data-md="calnav" data-n="-1" aria-label="Mês anterior">‹</button><h2>${esc(first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</h2><button class="btn" data-md="calnav" data-n="1" aria-label="Próximo mês">›</button></div>`;
+  h=mPrompt()+mAvisoD()+h;
+  h+=`<div style="text-align:center;margin-bottom:10px"><button class="btn small" data-md="caltoday">Ir para hoje</button></div>`;
+  let g=['D','S','T','Q','Q','S','S'].map(x=>`<div class="wd">${x}</div>`).join('');
+  for(let i=0;i<lead;i++)g+='<div class="day out"></div>';
+  for(let d=1;d<=days;d++){
+    const k=iso(mCal.y,mCal.m,d),ev=by[k]||[];
+    const cls=['day',ev.length?'has':'',k<t?'past':'',k===t?'today':'',k===mCal.sel?'sel':''].filter(Boolean).join(' ');
+    g+=`<button class="${cls}" data-md="calsel" data-d="${k}" aria-label="${esc(longDate(k))}${ev.length?', tem escala':''}"><span class="dn">${d}</span><span class="mk">${ev.length?'●':''}</span></button>`;
+  }
+  h+=`<div class="cal">${g}</div><div class="legend">Dia colorido = tem escala · toque no dia para ver</div>`;
+  if(mCal.sel){
+    const ev=(by[mCal.sel]||[]).sort((a,b)=>(a.hora||'').localeCompare(b.hora||''));
+    h+=`<div class="dayhead">${esc(longDate(mCal.sel))}</div>`;
+    if(ev.length)ev.forEach(e=>h+=mCardFull(e));
+    else h+=`<div class="empty" style="padding:20px"><p>Sem escala neste dia.</p></div>`;
+  }
+  return h;
+}
+/* aba Equipe (só o Desenvolvedor D) */
+function mViewEq(){
+  const dup={},temAc=new Set(Object.values(mAcessos).filter(a=>a&&a.ok&&a.nome).map(a=>norm(a.nome)));
+  M_TIPOS.forEach(t=>mRoster(t.k).forEach(n=>{(dup[norm(n)]=dup[norm(n)]||[]).push(t.n)}));
+  let h=`<div class="mnsum"><h2>Equipe da Mídia</h2><div class="muted">Só você, Desenvolvedor D, vê esta aba. Aqui você cadastra quem faz cada função e libera quem pode entrar.</div></div>`;
+  h+=M_TIPOS.map(t=>`<div class="sec"><h3>${t.n} (${mRoster(t.k).length})<button class="btn small" data-md="addp" data-t="${t.k}">+ Adicionar</button></h3>${mRoster(t.k).map(n=>`<div class="mem">${mIco(t)}<div class="n"><b>${esc(n)}</b><small>${temAc.has(norm(n))?'✓ já entrou no site':'ainda não entrou'}${dup[norm(n)].length>1?' · também: '+dup[norm(n)].filter(x=>x!==t.n).join(', '):''}</small></div><button class="btn small danger" data-md="rmp" data-t="${t.k}" data-n="${esc(n)}" aria-label="Remover ${esc(n)}">✕</button></div>`).join('')||'<div class="muted">Ninguém ainda.</div>'}</div>`).join('');
+  const pe=mPend(),ap=Object.entries(mAcessos).filter(([,a])=>a&&a.ok).map(([id,a])=>Object.assign({id},a)),nD=ap.filter(a=>a.d).length;
+  h+=`<div class="sec"><h3>Aguardando aprovação (${pe.length})</h3>`+(pe.length?pe.map(a=>`<div class="mem"><div class="n"><b>${esc(a.login||'?')}</b><small>pediu acesso</small></div><button class="btn primary small" data-md="apr" data-id="${esc(a.id)}">Aprovar</button><button class="btn small" data-md="rej" data-id="${esc(a.id)}">Recusar</button></div>`).join(''):'<div class="muted">Ninguém esperando.</div>')+'</div>';
+  h+=`<div class="sec"><h3>Quem tem acesso (${ap.length})</h3>`+ap.map(a=>{const eu=me&&a.id===me.uid;return `<div class="mem"><div class="n"><b>${esc(a.nome||'(sem nome)')}${eu?' (você)':''}</b><small>${esc(a.login||'')} · ${a.d?'Desenvolvedor D':'Equipe'}</small></div>${a.d?(nD>1?`<button class="btn small" data-md="org" data-id="${esc(a.id)}">Tirar D</button>`:''):`<button class="btn small" data-md="org" data-id="${esc(a.id)}">Tornar D</button>`}${eu?'':`<button class="btn small danger" data-md="delacc" data-id="${esc(a.id)}" aria-label="Excluir acesso">✕</button>`}</div>`}).join('')+'</div>';
+  return h;
+}
+function mRender(){
+  if(!modoMidia||!mAcc||!mAcc.ok){render();return}
+  const y=window.scrollY,np=mPend().length,adm=mIsAdm();
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='pM');
+  $('titulo').textContent='Escala da Mídia';$('igreja').textContent='Fotos · Story · Vídeo';
+  $('novaEscala').hidden=!mIsD();$('quemSou').textContent=mAcc.visit?'Visitante':(mNome()||'escolher meu nome');$('quemSou').style.borderBottom=mNome()&&!mIsD()?'0':'';$('quemSou').style.cursor=mNome()&&!mIsD()?'default':'';
+  $('btnContas').hidden=true;$('btnEquipe').hidden=true;$('btnSair').hidden=false;$('btnSair').textContent='Sair';
+  $('mTabs').hidden=false;if(mAcc.visit)mTab='cal';if(mTab==='eq'&&!mIsD())mTab='min';$('mTabs').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===mTab);if(b.dataset.tab==='eq'){b.hidden=!mIsD();b.innerHTML='Equipe'+(np?'<span class="tbadge">'+np+'</span>':'')}});
+  $('pM').hidden=false;$('pM').innerHTML=mTab==='cal'?mViewCal():mTab==='eq'?mViewEq():mViewMin();
+  render();window.scrollTo(0,y);
+}
+/* ---------- editar / criar ---------- */
+function mEditar(id,dia){
+  if(!mIsD()){toast('Só o Desenvolvedor D pode criar ou editar escalas');return}
+  const e=id?JSON.parse(JSON.stringify(mEsc[id])):{id:uid(),title:'Culto de domingo',date:dia||hoje(),hora:'19:00',obs:'',foto:[],story:[],video:[]};
+  const sel={};M_TIPOS.forEach(t=>sel[t.k]=new Set((e[t.k]||[]).map(p=>norm(p.name))));
+  const dtAtual=()=>($('m_d')&&$('m_d').value)||e.date;
+  const blocos=()=>M_TIPOS.map(t=>`<div class="mxl" style="--tc:${t.c}"><div class="mtp"><span class="mic">${t.i}</span>${t.n}</div><div class="mchips">${mRoster(t.k).map(n=>`<button type="button" class="mchip${sel[t.k].has(norm(n))?' on':''}" data-t="${t.k}" data-n="${esc(n)}">${mAbs(n,dtAtual())?'🚫 ':''}${esc(n)}</button>`).join('')||'<span class="mvaga">cadastre pessoas em Equipe</span>'}</div></div>`).join('');
+  showModal(`<h2>${id?'Editar escala':'Nova escala'}</h2><label class="f">Culto<input id="m_t" value="${esc(e.title)}" maxlength="50"></label><div class="grid2"><label class="f">Data<input id="m_d" type="date" value="${esc(e.date)}"></label><label class="f">Hora<input id="m_h" type="time" value="${esc(e.hora)}"></label></div><label class="f">Observação (opcional)<input id="m_o" value="${esc(e.obs||'')}" maxlength="80" placeholder="ex.: chegar 18h"></label><div id="m_b">${blocos()}</div><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div>`);
+  $('x').onclick=closeModal;
+  $('m_d').onchange=()=>{$('m_b').innerHTML=blocos()};
+  $('m_b').onclick=ev=>{const b=ev.target.closest('.mchip');if(!b)return;const s=sel[b.dataset.t],k=norm(b.dataset.n);if(s.has(k))s.delete(k);else s.add(k);b.classList.toggle('on')};
+  $('ok').onclick=()=>{
+    const d=$('m_d').value;if(!d){toast('Escolha a data');return}
+    e.title=val('m_t')||'Culto';e.date=d;e.hora=$('m_h').value||'';e.obs=val('m_o');
+    M_TIPOS.forEach(t=>{const antes=Object.fromEntries((e[t.k]||[]).map(p=>[norm(p.name),p]));e[t.k]=mRoster(t.k).filter(n=>sel[t.k].has(norm(n))).map(n=>antes[norm(n)]||{name:n,status:''})});
+    closeModal();mSaveEsc(e);toast('Escala salva');
+  };
+}
+function mGerar(){
+  if(!mIsD())return;
+  const tem=new Set(Object.values(mEsc).map(e=>e.date)),qtd={foto:2,story:1,video:1};
+  const n=new Date();let d=new Date(n.getFullYear(),n.getMonth(),n.getDate());d.setDate(d.getDate()+((7-d.getDay())%7));
+  let criadas=0;
+  for(let i=0;criadas<4&&i<12;i++,d.setDate(d.getDate()+7)){
+    const dt=iso(d.getFullYear(),d.getMonth(),d.getDate());if(tem.has(dt))continue;
+    const e={id:uid(),title:'Culto de domingo',date:dt,hora:'19:00',obs:'',foto:[],story:[],video:[]};
+    M_TIPOS.forEach(t=>{const r=mRoster(t.k);if(!r.length)return;for(let j=0;j<Math.min(qtd[t.k],r.length);j++)e[t.k].push({name:r[(criadas*qtd[t.k]+j)%r.length],status:''})});
+    mEsc[e.id]=e;criadas++;
+    if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'midiaEscalas',e.id),e).catch(failMsg);
+  }
+  if(!fb)lsSet('escala.v6.m.esc',mEsc);
+  mRender();toast(criadas?criadas+' domingos criados. Ajuste em “Editar”.':'Os próximos domingos já têm escala');
+}
+function mWhats(e){
+  const SEP='━━━━━━━━━━━━━━';const d=parse(e.date);
+  const dia=d?d.getDate()+' de '+d.toLocaleDateString('pt-BR',{month:'long'})+' ('+d.toLocaleDateString('pt-BR',{weekday:'long'}).replace(/-feira$/,'')+')':'';
+  const ic=p=>p.status==='confirmado'?'✅':p.status==='recusou'?'❌':'⏳';
+  let t='🎬 MÍDIA · '+(e.title||'Culto').toUpperCase()+'\n'+(dia?'📅 '+dia+'\n':'')+(e.hora?'🕖 '+e.hora+'\n':'')+'\n'+SEP+'\n';
+  M_TIPOS.forEach(x=>{const L=e[x.k]||[];t+='\n'+x.i+' '+x.n.toUpperCase()+'\n'+(L.length?L.map(p=>ic(p)+' '+p.name).join('\n'):'⏳ Vaga aberta')+'\n'});
+  if(e.obs)t+='\n'+SEP+'\n\n📌 '+e.obs;
+  return t.trimEnd();
+}
+function mConfirma(titulo,texto,ok,fn){
+  showModal(`<h2>${esc(titulo)}</h2><p class="muted">${esc(texto)}</p><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">${esc(ok)}</button></div>`);
+  $('x').onclick=closeModal;$('ok').onclick=()=>{closeModal();fn()};
+}
+/* cliques */
+function mClick(ev){
+  if(!modoMidia)return;
+  const b=ev.target.closest('[data-md]');if(!b||b.disabled)return;
+  const a=b.dataset.md,id=b.dataset.id,t=b.dataset.t;
+  if(a==='tab'){mTab=b.dataset.tab;mRender();window.scrollTo(0,0)}
+  else if(a==='verdia'){const d=parse(b.dataset.d);mCal={y:d.getFullYear(),m:d.getMonth(),sel:b.dataset.d};mTab='cal';mRender();window.scrollTo(0,0)}
+  else if(a==='calnav'){const d=new Date(mCal.y,mCal.m+(+b.dataset.n),1);mCal.y=d.getFullYear();mCal.m=d.getMonth();mRender()}
+  else if(a==='caltoday'){const n=new Date();mCal={y:n.getFullYear(),m:n.getMonth(),sel:hoje()};mRender()}
+  else if(a==='calsel'){const d=b.dataset.d,agora=Date.now(),duplo=dtap.d===d&&agora-dtap.t<450;dtap={d,t:agora};mCal.sel=d;if(duplo&&mIsD()){dtap={d:'',t:0};mRender();mEditar('',d);return}mRender()}
+  else if(a==='edit')mEditar(id);
+  else if(a==='pag'){mPag=+b.dataset.p;mRender();window.scrollTo(0,0)}
+  else if(a==='copy'){const e=mEsc[id];if(e)copyText(mWhats(e))}
+  else if(a==='del'){const e=mEsc[id];if(e)mConfirma('Excluir escala?',(e.title||'Culto')+' de '+shortDate(e.date)+' será apagada.','Excluir',()=>mDelEsc(id))}
+  else if(a==='tog'){const art=b.closest('.escala'),on=!art.classList.contains('open');art.classList.toggle('open',on);mOpen[id]=on;lsSet('escala.v6.m.abertas',mOpen)}
+  else if(a==='gav'){const d=b.closest('.drawer'),on=!d.classList.contains('open');d.classList.toggle('open',on);b.setAttribute('aria-expanded',on);mDrw[id+'|'+t]=on;lsSet('escala.v6.m.gav',mDrw)}
+  else if(a==='ausadd')mAusModal();
+  else if(a==='ausdel'){mSaveAcc(me.uid,{aus:mAus().filter(x=>x.id!==id)});toast('Ausência removida')}
+  else if(a==='st'){const v=b.dataset.v,n=norm(mNome());mUpdate(id,c=>{const p=(c[t]||[]).find(x=>norm(x.name)===n);if(p)p.status=v})}
+  else if(a==='addp'){
+    showModal(`<h2>Adicionar em ${esc(M_TIPOS.find(x=>x.k===t).n)}</h2><label class="f">Nome<input id="m_n" autocomplete="off" maxlength="30"></label><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Adicionar</button></div>`);
+    $('m_n').focus();$('x').onclick=closeModal;
+    $('ok').onclick=()=>{const n=val('m_n');if(!n){toast('Escreva o nome');return}if(mRoster(t).some(x=>norm(x)===norm(n))){toast('Essa pessoa já está aqui');return}
+      mCfg.roster=Object.assign({},mCfg.roster,{[t]:[...mRoster(t),n]});closeModal();mSaveCfg();toast('Adicionado')};
+  }
+  else if(a==='rmp'){const n=b.dataset.n;mConfirma('Remover '+n+'?','Sai da lista de '+M_TIPOS.find(x=>x.k===t).n+'. As escalas já feitas continuam como estão.','Remover',()=>{mCfg.roster=Object.assign({},mCfg.roster,{[t]:mRoster(t).filter(x=>x!==n)});mSaveCfg()})}
+  else if(a==='apr'){mSaveAcc(id,{ok:true});toast('Acesso liberado')}
+  else if(a==='rej')mConfirma('Recusar pedido?','Essa conta fica sem acesso à mídia.','Recusar',()=>mDelAcc(id));
+  else if(a==='org'){const x=mAcessos[id]||{};mSaveAcc(id,{d:!x.d,adm:!x.d});toast(x.d?'Deixou de ser Desenvolvedor D':'Agora é Desenvolvedor D')}
+  else if(a==='delacc')mConfirma('Excluir acesso?','Essa pessoa não entra mais na escala da mídia.','Excluir',()=>mDelAcc(id));
+}
+$('pM').addEventListener('click',mClick);$('mTabs').addEventListener('click',mClick);$('modal').addEventListener('click',mClick);
+$('pM').addEventListener('change',ev=>{
+  const s=ev.target.closest('select[data-md=trocar]');if(!s||!modoMidia||!s.value)return;
+  if(!mIsD()){toast('Só o Desenvolvedor D pode trocar');return}
+  const novo=s.value,velho=s.dataset.n,t=s.dataset.t,id=s.dataset.id;
+  mUpdate(id,c=>{const i=(c[t]||[]).findIndex(x=>norm(x.name)===norm(velho));if(i>=0)c[t][i]={name:novo,status:'',de:velho}});
+  toast(novo+' entrou no lugar de '+velho);
+});
+
 
 /* ---------- armazenamento ---------- */
 const configurado=!Object.values(firebaseConfig).some(v=>String(v).startsWith('COLE_AQUI'));
@@ -1030,7 +1392,7 @@ function cardHTML(e,past,forceOpen){
     r+=`<div class="mem${isMe(m.name)?' me':''}" data-m="${esc(m.id)}">`;
     if(m.name){
       {const ab=absOf(m.name,e.date);r+=`${ico(m.role)}<div class="n"><b>${esc(m.name)}${isMe(m.name)?' (você)':''}</b><small>${esc(m.role)}${ab?` · <span class="abs">🚫 ausente${isAdmin()&&ab.note?' ('+esc(ab.note)+')':''}</span>`:''}</small></div>`;}
-      r+=canRow(m)?`<div class="st"><button class="ok${m.status==='confirmado'?' on':''}" data-a="st" data-v="confirmado">✓ Confirmo</button><button class="no${m.status==='recusou'?' on':''}" data-a="st" data-v="recusou">✕ Não posso</button></div>`:`<div class="st">${m.status==='confirmado'?'<span class="pill ok">✓ Confirmado</span>':m.status==='recusou'?'<span class="pill no">✕ Não pode</span>':'<span class="pill wait">⏳ Pendente</span>'}</div>`;
+      r+=canRow(m)?`<div class="st"><button class="ok${m.status==='confirmado'?' on':''}" data-a="st" data-v="confirmado">${m.status==='confirmado'?'✓ Confirmado':'✓ Confirmo'}</button><button class="no${m.status==='recusou'?' on':''}" data-a="st" data-v="recusou">✕ Não posso</button></div>`:`<div class="st">${m.status==='confirmado'?'<span class="pill ok">✓ Confirmado</span>':m.status==='recusou'?'<span class="pill no">✕ Não pode</span>':'<span class="pill wait">⏳ Pendente</span>'}</div>`;
       if(m.status==='recusou')r+=substHTML(m);
     }else{
       r+=`${ico(m.role)}<div class="n"><b class="muted">Vaga aberta</b><small>${esc(m.role)}</small></div><div class="st"><select class="pick" data-a="pick" aria-label="Escolher quem vai"><option value="">${norm(m.role)==='ministro'?'Quem vai cantar?':isProjRole(m.role)?'Quem projeta?':isSomRole(m.role)?'Quem opera?':'Quem vai tocar?'}</option>${pickOps(m.role,e).map(n=>`<option value="${esc(n)}">${esc(nomeEq(n)+absTag(n,e.date))}${isMe(n)?' (eu)':''}</option>`).join('')}</select>${isAdmin()?'<button class="ibtn delvaga" data-a="delvaga" type="button" title="Tirar esta vaga" aria-label="Tirar esta vaga">✕</button>':''}</div>`;
@@ -1351,6 +1713,8 @@ function renderRep(){
 }
 
 function render(){
+  if(modoMidia){const pd=!!(mAcc&&!mAcc.ok);$('pend').hidden=!pd;$('pend_t').textContent='Sua conta da Mídia foi criada. Um organizador da mídia precisa aprovar o seu acesso. Avise a liderança e volte depois.';document.body.classList.toggle('pendente',false);return}
+  $('pend_t').textContent='Sua conta foi criada. Um organizador do louvor precisa aprovar o seu acesso. Avise a liderança e volte depois.';
   {const pd=isPend();$('pend').hidden=!pd;document.body.classList.toggle('pendente',pd)}
   document.body.classList.toggle('visit',visitante);
   if(visitante&&tab!=='esc'&&tab!=='cal')tab='esc';
@@ -1913,7 +2277,7 @@ document.querySelector('main').addEventListener('click',ev=>{
   if(a==='calnav'){const n=+b.dataset.n;cal.m+=n;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}render();return}
   if(a==='caltoday'){const n=new Date();cal.y=n.getFullYear();cal.m=n.getMonth();cal.sel=hoje();render();return}
   if(a==='pgesc'){const p=+b.dataset.p;if(p>=1){pagEsc=p;render();window.scrollTo({top:0,behavior:'smooth'})}return}
-  if(a==='calsel'){cal.sel=b.dataset.d;render();setTimeout(()=>{const x=$('calDay');if(x&&x.firstChild)x.scrollIntoView({behavior:'smooth',block:'nearest'})},30);return}
+  if(a==='calsel'){const d=b.dataset.d,agora=Date.now(),duplo=dtap.d===d&&agora-dtap.t<450;dtap={d,t:agora};cal.sel=d;if(duplo&&isAdmin()&&!visitante){dtap={d:'',t:0};render();requirePin(()=>editEscala(null,d));return}render();setTimeout(()=>{const x=$('calDay');if(x&&x.firstChild)x.scrollIntoView({behavior:'smooth',block:'nearest'})},30);return}
   if(a==='eqadd'){eqModal(-1,'Ministro');return}
   if(a==='insadd'){eqModal(-1,'');return}
   if(a==='somadd'){eqModal(-1,'Mesa de som');return}
@@ -1999,10 +2363,10 @@ function onPick(ev){
 document.addEventListener('change',ev=>{if(!visitante)onPick(ev)});document.addEventListener('input',ev=>{if(!visitante)onPick(ev)});
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 
-$('novaEscala').onclick=()=>requirePin(()=>editEscala(null,tab==='cal'&&cal.sel?cal.sel:undefined));
-$('quemSou').onclick=()=>{if(!visitante)askName()};
-$('quemSou').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(!visitante)askName()}};
-$('btnContas').onclick=()=>contasModal();
+$('novaEscala').onclick=()=>{if(modoMidia){mEditar('',mTab==='cal'&&mCal.sel?mCal.sel:undefined);return}requirePin(()=>editEscala(null,tab==='cal'&&cal.sel?cal.sel:undefined))};
+$('quemSou').onclick=()=>{if(modoMidia){if(!visitante)mWho();return}if(!visitante)askName()};
+$('quemSou').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(modoMidia){if(!visitante)mWho();return}if(!visitante)askName()}};
+$('btnContas').onclick=()=>{if(modoMidia){mAbre('acc');return}contasModal()};
 $('pend_sair').onclick=()=>{if(authApi)authApi.logout()};
 $('btnSair').onclick=()=>{if(visitante){sairVisitante();return}if(authApi)authApi.logout()};
 $('titulo').onclick=()=>requirePin(()=>{
@@ -2025,8 +2389,8 @@ const localAuth={
   start(){const sid=lsGet('escala.v6.session','');const a=this.accounts();const l=Object.keys(a).find(k=>a[k].uid===sid);onUser(l?{uid:sid,login:l}:null)}
 };
 
-function stopData(){dadosOn=false;okAcc=okApr=okAdm=false;acessoAtivo=false;acessoExiste=false;meAprov=false;aprovs={};usersOk=cfgOk=false;seeded=false;for(const k in ready)delete ready[k];unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
-function showLogin(on){$('login').hidden=!on;if(on){try{setModo(false)}catch(e){}$('lg_err').textContent='';setTimeout(()=>{try{$('lg_u').focus()}catch(e){}},50)}}
+function stopData(){mResetState();dadosOn=false;okAcc=okApr=okAdm=false;acessoAtivo=false;acessoExiste=false;meAprov=false;aprovs={};usersOk=cfgOk=false;seeded=false;for(const k in ready)delete ready[k];unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[]}
+function showLogin(on){$('login').hidden=!on;if(on){try{setModo(false)}catch(e){}document.querySelectorAll('input[name=lg_eq]').forEach(r=>r.checked=false);$('lg_err').textContent='';setTimeout(()=>{try{$('lg_u').focus()}catch(e){}},50)}}
 function entrarVisitante(){
   stopData();visitante=true;me=null;myName='';admins=[];supers=[];users={};lib={};escalas={};
   showLogin(false);tab='esc';
@@ -2038,13 +2402,38 @@ function entrarVisitante(){
   }
   render();window.scrollTo(0,0);
 }
-function sairVisitante(){visitante=false;stopData();escalas={};banner('');showLogin(true);render()}
-function onUser(u){
+function entrarVisitanteMidia(){
+  stopData();visitante=true;me=null;myName='';showLogin(false);
+  modoMidia=true;mAcc={ok:true,d:false,adm:false,nome:'',visit:true};mTab='cal';
+  document.body.classList.add('midiaOn','visit');
+  mCal={y:new Date().getFullYear(),m:new Date().getMonth(),sel:hoje()};$('pend').hidden=true;
+  if(fb){
+    const {db,fs}=fb;
+    unsubs.push(fs.onSnapshot(fs.collection(db,'midiaEscalas'),sn=>{const o={};sn.forEach(d=>{const x=d.data();if(x&&x.id)o[x.id]=x});mEsc=o;banner('');mRender()},()=>{banner('O acesso de visitante da Mídia ainda não foi liberado no banco de dados.');mRender()}));
+  }else mEsc=lsGet('escala.v6.m.esc',{});
+  mRender();window.scrollTo(0,0);
+}
+function sairVisitante(){document.body.classList.remove('visit');visitante=false;stopData();escalas={};banner('');showLogin(true);render()}
+async function onUser(u){
+  const tok=++rotaTok;
   if(u)visitante=false;
   stopData();
-  if(!u){me=null;myName='';admins=[];supers=[];users={};escalas={};lib={};showLogin(true);render();return}
+  if(!u){midiaIntent=null;me=null;myName='';admins=[];supers=[];users={};escalas={};lib={};showLogin(true);render();return}
   me={uid:u.uid,login:u.login,nome:''};
+  const intent=midiaIntent;midiaIntent=null;
+  let ehM=false,falha='';
+  try{
+    if(intent==='criar'){const av=await criarAcessoMidia(u.uid,u.login,midiaCodigo);midiaCodigo='';ehM=true;if(av)setTimeout(()=>toast(av),600)}
+    else{
+      ehM=await temAcessoMidia(u.uid);
+      if(intent==='entrar'&&!ehM)falha='Essa conta não é da Mídia. Desmarque “Mídia” para entrar.';
+      if(intent==='louvor'&&ehM)falha='Essa conta é da Mídia. Marque “Mídia” para entrar.';
+    }
+  }catch(e){falha='Não consegui criar o acesso da Mídia agora. Tente de novo mais tarde.'}
+  if(tok!==rotaTok)return;
+  if(falha){if(authApi)authApi.logout();setTimeout(()=>{$('lg_err').textContent=falha},200);return}
   showLogin(false);
+  if(ehM){startMidia();return}
   if(fb)startRemote();else startLocalData();
 }
 function startLocalData(){
@@ -2120,28 +2509,34 @@ function setModo(criar){
   $('lg_ok').textContent=criar?'Criar conta':'Entrar';
   $('lg_p').autocomplete=criar?'new-password':'current-password';
   $('lg_hint').textContent=criar?'Escolha um login e uma senha de pelo menos 6 caracteres. Não precisa de e-mail nem de confirmação.':'Ainda não tem conta? Toque em “Criar conta”.';
-  $('lg_cw').hidden=!criar;$('lg_vis').hidden=criar;$('lg_forgot').hidden=criar;if(criar)$('lg_help').hidden=true;
+  $('lg_cw').hidden=!criar;$('lg_eqw').hidden=!criar;$('lg_vis').hidden=criar;$('lg_forgot').hidden=criar;if(criar)$('lg_help').hidden=true;
   $('lg_err').textContent='';
 }
+function souMidia(){const r=document.querySelector('input[name=lg_eq]:checked');return !!r&&r.value==='midia'}
 async function enviarLogin(){
   const u=normLogin($('lg_u').value),p=$('lg_p').value,err=$('lg_err');
   err.textContent='';
   if(!u){err.textContent='Use só letras e números no login (sem espaços).';return}
   if(p.length<6){err.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+  if(modoCriar&&!document.querySelector('input[name=lg_eq]:checked')){err.textContent='Escolha sua equipe: louvor ou mídia.';return}
   if(!authApi){err.textContent='Aguarde um instante e tente de novo.';return}
   $('lg_ok').disabled=true;$('lg_ok').classList.add('busy');
   try{
-    if(modoCriar){const cod=$('lg_c').value.trim(),id=await authApi.register(u,p);await claimAdmin(id,u,cod)}
+    const souM=modoCriar&&souMidia();midiaIntent=souM?'criar':null;midiaCodigo=$('lg_c').value.trim();
+    if(modoCriar){const cod=$('lg_c').value.trim(),id=await authApi.register(u,p);if(!souM)await claimAdmin(id,u,cod)}
     else await authApi.login(u,p);
     $('lg_p').value='';$('lg_c').value='';
-  }catch(e){err.textContent=msgErr(e)}
+  }catch(e){midiaIntent=null;err.textContent=msgErr(e)}
   $('lg_ok').disabled=false;$('lg_ok').classList.remove('busy');
 }
 $('lgEntrar').onclick=()=>setModo(false);
 $('lgCriar').onclick=()=>setModo(true);
 $('lg_forgot').onclick=()=>{$('lg_help').hidden=!$('lg_help').hidden};
 $('lg_ok').onclick=enviarLogin;
-$('lg_vis').onclick=()=>entrarVisitante();
+$('lg_vis').onclick=()=>{
+  showModal(`<h2>Entrar como visitante</h2><p class="muted">Qual equipe você quer ver? Só leitura, sem login.</p><div class="eqpick"><button class="btn eqo" id="v_l" type="button">🎶 Equipe de louvor</button><button class="btn eqo" id="v_m" type="button">🎬 Equipe da mídia</button></div><div class="mfoot"><button class="btn" id="x">Cancelar</button></div>`);
+  $('x').onclick=closeModal;$('v_l').onclick=()=>{closeModal();entrarVisitante()};$('v_m').onclick=()=>{closeModal();entrarVisitanteMidia()};
+};
 $('lg_p').onkeydown=ev=>{if(ev.key==='Enter')enviarLogin()};
 $('lg_u').onkeydown=ev=>{if(ev.key==='Enter')$('lg_p').focus()};
 setModo(false);
