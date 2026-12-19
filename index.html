@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escala de Louvor</title>
 <meta name="theme-color" content="#0a0b15">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escala IBI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e5e1d8;--accent:#3b4cca;--accent-ink:#fff;--ok:#16794a;--okbg:#e3f4ea;--no:#b3261e;--nobg:#fbe7e5;--wait:#8a6100;--waitbg:#fdf1d3}
@@ -2569,5 +2574,6 @@ if(!configurado&&modoDev){
   }
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
