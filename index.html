@@ -2151,7 +2151,7 @@ function editEscala(id,presetDate){
   sbox.addEventListener('input',ev=>{if(ev.target.matches&&ev.target.matches('input.st'))rPick(ev.target)});
   sbox.addEventListener('focusout',()=>setTimeout(spkHide,150));
   sbox.addEventListener('click',ev=>{const r=ev.target.dataset.srm;if(r!=null){e.songs.splice(+r,1);sredraw()}});
-  $('adds').onclick=()=>{e.songs.push({id:uid(),title:'',key:'',cantor:'',by:myName||'',link:''});sredraw();const ins=sbox.querySelectorAll('input.st');if(ins.length)ins[ins.length-1].focus()};
+  $('adds').onclick=()=>{e.songs.push({id:uid(),title:'',key:'',cantor:'',by:myName||'',link:''});spkHide();sredraw();const rs=sbox.querySelectorAll('.srow'),ul=rs[rs.length-1];if(ul)requestAnimationFrame(()=>ul.scrollIntoView({behavior:'smooth',block:'center'}))};
   box.addEventListener('input',ev=>{const i=ev.target.dataset.i;if(i!=null)e.members[+i][ev.target.dataset.k]=ev.target.value});
   box.addEventListener('change',ev=>{if(ev.target.dataset.k==='name')sredraw();if(ev.target.dataset.k==='role'){const m=e.members[+ev.target.dataset.i];const lista=poolFor(ev.target.value);redraw();sredraw()}});
   box.addEventListener('click',ev=>{const r=ev.target.dataset.rm;if(r!=null){e.members.splice(+r,1);redraw();sredraw()}});
