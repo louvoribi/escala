@@ -2028,9 +2028,11 @@ function catalogo(){
 }
 const catAch=t=>catalogo().find(x=>norm(x.title)===norm(t));
 const catOpts=()=>catalogo().map(x=>`<option value="${esc(x.title)}">${esc(x.key||'')}</option>`).join('');
+const YT_KEY_PADRAO='AIzaSyB0RrQ4kB9Od94lv9KeNwmRis6lhW3Tdvk'; /* chave só da busca do YouTube, restrita ao site louvoribi.github.io */
 let ytKey=null;
 async function ytChave(){
   if(ytKey!==null)return ytKey;
+  if(fb&&YT_KEY_PADRAO)return (ytKey=YT_KEY_PADRAO);
   if(!fb)return (ytKey='');
   try{const sn=await fb.fs.getDoc(fb.fs.doc(fb.db,'config','youtube'));ytKey=sn.exists()?(sn.data().key||''):''}catch(e){ytKey=''}
   return ytKey;
