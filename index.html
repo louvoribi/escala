@@ -1285,7 +1285,7 @@ function mWhats(e){
   const SEP='━━━━━━━━━━━━━━';const d=parse(e.date);
   const dia=d?d.getDate()+' de '+d.toLocaleDateString('pt-BR',{month:'long'})+' ('+d.toLocaleDateString('pt-BR',{weekday:'long'}).replace(/-feira$/,'')+')':'';
   const ic=p=>p.status==='confirmado'?'✅':p.status==='recusou'?'❌':'⏳';
-  let t='🎬 MÍDIA · '+(e.title||'Culto').toUpperCase()+'\n'+(dia?'📅 '+dia+'\n':'')+(e.hora?'🕖 '+e.hora+'\n':'')+'\n'+SEP+'\n';
+  let t='🎬 MÍDIA · '+(e.title||'Culto').toUpperCase()+'\n'+(dia?'📌 '+dia+'\n':'')+(e.hora?'🕖 '+e.hora+'\n':'')+'\n'+SEP+'\n';
   M_TIPOS.forEach(x=>{const L=e[x.k]||[];t+='\n'+x.i+' '+x.n.toUpperCase()+'\n'+(L.length?L.map(p=>ic(p)+' '+p.name).join('\n'):'⏳ Vaga aberta')+'\n'});
   if(e.obs)t+='\n'+SEP+'\n\n📌 '+e.obs;
   return t.trimEnd();
@@ -2471,7 +2471,7 @@ function whats(e){
   const d=parse(e.date);
   const dia=d?d.getDate()+' de '+d.toLocaleDateString('pt-BR',{month:'long'})+' ('+d.toLocaleDateString('pt-BR',{weekday:'long'}).replace(/-feira$/,'')+')':'';
   const hr=hora(e.hora);
-  let t='🎶 '+(e.culto||'Culto').toUpperCase()+'\n'+(dia?'📅 '+dia+'\n':'')+(hr?hr.e+' '+hr.t+'\n':'');
+  let t='🎶 '+(e.culto||'Culto').toUpperCase()+'\n'+(dia?'📌 '+dia+'\n':'')+(hr?hr.e+' '+hr.t+'\n':'');
   if(e.lider)t+='🎙️ Dirigente: '+e.lider+'\n';
   const ic=m=>m.status==='confirmado'?'✅':m.status==='recusou'?'❌':'⏳';
   const rot=m=>{const r=norm(m.role);return r==='mesa de som'?'Som':m.role};
