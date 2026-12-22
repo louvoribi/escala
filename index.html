@@ -955,7 +955,7 @@ body.instOn #login{top:var(--instH,0px)}
   <section id="pMin" hidden><div id="minList"></div></section>
   <section id="pCal" hidden>
     <div class="calbar"><button class="btn" data-a="calnav" data-n="-1" aria-label="Mês anterior">‹</button><h2 id="calTitle"></h2><button class="btn" data-a="calnav" data-n="1" aria-label="Próximo mês">›</button></div>
-    <div style="text-align:center;margin-bottom:10px"><button class="btn small" data-a="caltoday">Hoje</button> <button class="btn small" type="button" id="calMais" aria-label="Mais ações">⋯</button><div id="calMore" hidden><button class="btn small" data-a="gen">Gerar escalas do mês</button><button class="btn small" data-a="gen27">Gerar domingos de 2027</button></div></div>
+    <div style="text-align:center;margin-bottom:10px"><button class="btn small" data-a="caltoday">Hoje</button> <button class="btn small" type="button" id="calMais" aria-label="Mais ações">⋯</button><div id="calMore" hidden><button class="btn small" data-a="gen">Gerar escalas do mês</button></div></div>
     <div class="cal" id="calGrid"></div>
     <div class="legend">Dia colorido = tem escala · ♪ = tem louvores definidos · toque no dia para ver</div>
     <div id="calDay"></div>
@@ -2522,7 +2522,7 @@ function contasModal(keep){
 function genModal(){
   const first=new Date(cal.y,cal.m,1),titulo=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
   const dias=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  showModal(`<h2>Gerar pré-escala de ${esc(titulo)}</h2><p class="muted">Cria as escalas do mês de uma vez em rodízio: uma equipe de vozes por culto (1, 2, 3, 4...) e 1 pessoa por instrumento, tirados da aba Equipe. Depois você ajusta o que quiser. Dias que já têm esse culto são pulados, e datas passadas não entram.</p>
+  showModal(`<h2>Gerar pré-escala de ${esc(titulo)}</h2><p class="muted">Cria as escalas do mês de uma vez. As vozes seguem a sequência: o app vê qual equipe foi na última escala antes do mês e continua da próxima (1, 2, 3, 4...). Os instrumentos são sugeridos da aba Equipe. Depois você ajusta o que quiser. Dias que já têm esse culto são pulados, e datas passadas não entram.</p>
   <label class="f">Culto / evento<input id="g_culto" value="Culto de domingo"></label>
   <label class="f">Horário<input id="g_hora" type="time" value="19:00"></label>
   <div class="muted" style="font-weight:600;margin-bottom:6px">Dias da semana</div>
@@ -2532,11 +2532,18 @@ function genModal(){
   $('ok').onclick=()=>{
     const sel=[...document.querySelectorAll('.g_d:checked')].map(x=>+x.value);if(!sel.length){toast('Marque ao menos um dia');return}
     const culto=val('g_culto')||'Culto',hora=$('g_hora').value,t=hoje(),n=new Date(cal.y,cal.m+1,0).getDate();let criadas=0,base=Object.keys(escalas).length;
+    const eqKeys=[...teamsMap().keys()].sort((a,b)=>a-b);
+    let hist=Object.values(escalas).filter(x=>norm(x.culto)===norm(culto)&&vozEq(x)).map(x=>({d:x.date,eq:+vozEq(x)}));
+    if(!hist.length)hist=Object.values(escalas).filter(x=>vozEq(x)).map(x=>({d:x.date,eq:+vozEq(x)}));
+    hist.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+    const proxEq=k=>{if(!eqKeys.length)return undefined;let ult=null;hist.forEach(h=>{if(h.d<k)ult=h});if(!ult)return eqKeys[0];const i=eqKeys.indexOf(ult.eq);return i<0?eqKeys[0]:eqKeys[(i+1)%eqKeys.length]};
     for(let d=1;d<=n;d++){
       const k=iso(cal.y,cal.m,d);if(k<t)continue;
       if(!sel.includes(new Date(cal.y,cal.m,d).getDay()))continue;
       if(Object.values(escalas).some(x=>x.date===k&&norm(x.culto)===norm(culto)))continue;
-      saveEscala({id:uid(),culto,date:k,hora,lider:'',notas:'',members:buildMembers(base+criadas,2),songs:[]});criadas++;
+      const eq=proxEq(k);
+      saveEscala({id:uid(),culto,date:k,hora,lider:'',notas:'',members:buildMembers(base+criadas,2,eq?{eq}:undefined),songs:[]});criadas++;
+      if(eq){hist.push({d:k,eq});hist.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
     }
     closeModal();toast(criadas?criadas+' escalas criadas':'Nada novo para criar');
   };
