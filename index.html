@@ -2215,7 +2215,7 @@ function editEscala(id,presetDate){
   };
   const corDraw=()=>{
     const sel=e.cores;
-    $('corBox').innerHTML='<div class="cpal">'+PALETA.map(c=>`<button class="cor${sel.includes(c)?' on':''}" type="button" data-cp="${c}" style="background:${c}" aria-label="Cor"></button>`).join('')+'<label class="cor custom" aria-label="Outra cor"><input type="color" id="corPick" value="#3b82f6"></label></div>'+(sel.length?'<button class="link" type="button" id="corClr">Limpar cores</button>':'');
+    $('corBox').innerHTML='<div class="cpal">'+PALETA.concat(sel.filter(c=>!PALETA.includes(c))).map(c=>`<button class="cor${sel.includes(c)?' on':''}" type="button" data-cp="${c}" style="background:${c}" aria-label="Cor"></button>`).join('')+'<label class="cor custom" aria-label="Outra cor"><input type="color" id="corPick" value="#3b82f6"></label></div>'+(sel.length?'<button class="link" type="button" id="corClr">Limpar cores</button>':'');
   };
   corDraw();ausDraw();
   $('corBox').addEventListener('click',ev=>{
@@ -2223,12 +2223,18 @@ function editEscala(id,presetDate){
     if(b){const c=b.dataset.cp,i=e.cores.indexOf(c);if(i>=0)e.cores.splice(i,1);else if(e.cores.length>=6){toast('No máximo 6 cores');return}else e.cores.push(c);sujo=true;corDraw();return}
     if(ev.target.id==='corClr'){e.cores=[];sujo=true;corDraw()}
   });
-  $('corBox').addEventListener('change',ev=>{
-    if(ev.target.id!=='corPick')return;
-    const c=ev.target.value.toLowerCase();
-    if(!e.cores.includes(c)){if(e.cores.length>=6){toast('No máximo 6 cores');return}e.cores.push(c)}
-    sujo=true;corDraw();
-  });
+  let corPend=null;
+  const corAplica=c=>{
+    c=c.toLowerCase();
+    if(corPend){const i=e.cores.indexOf(corPend);if(i>=0)e.cores[i]=c;else if(!e.cores.includes(c)&&e.cores.length<6)e.cores.push(c)}
+    else if(!e.cores.includes(c)){if(e.cores.length>=6){toast('No máximo 6 cores');return false}e.cores.push(c)}
+    corPend=c;sujo=true;return true;
+  };
+  /* no iPhone o seletor de cor manda "input" a cada toque e "change" ao fechar: guardo na hora e só redesenho no fim, para não fechar o seletor */
+  $('corBox').addEventListener('input',ev=>{if(ev.target.id==='corPick')corAplica(ev.target.value)});
+  const corFim=ev=>{if(ev.target.id!=='corPick')return;if(ev.type==='change')corAplica(ev.target.value);corPend=null;corDraw()};
+  $('corBox').addEventListener('change',corFim);
+  $('corBox').addEventListener('focusout',corFim);
   $('f_date').addEventListener('change',()=>{ausDate=$('f_date').value;e.date=ausDate;ausDraw();if(typeof vzTxt==='function')vzTxt();redraw()});
   e.songs=e.songs||[];
   const sbox=$('srows'),sredraw=()=>sbox.innerHTML=songRows(e.songs,e);
