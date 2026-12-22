@@ -1010,7 +1010,7 @@ let escalas={}, lib={}, config={igreja:'',pinHash:'',roster:DEFAULT_ROSTER.map(r
 let visitante=false;
 let acessoAtivo=false,acessoExiste=false,meAprov=false,aprovs={},okAcc=false,okApr=false,okAdm=false,dadosOn=false;
 const isPend=()=>!!(me&&acessoAtivo&&!admins.includes(me.uid)&&!meAprov);
-let myName='', me=null, admins=[], supers=[], users={}, open=lsGet('escala.v6.abertas',{});
+let myName='', me=null, admins=[], supers=[], users={}, open={};
 let tab=(()=>{try{const t=sessionStorage.getItem('escala.tab');return t==='cal'||t==='eq'||t==='ins'||t==='som'||t==='proj'||t==='pl'||t==='min'?t:'esc'}catch(e){return 'esc'}})();
 const now0=new Date();
 let cal={y:now0.getFullYear(),m:now0.getMonth(),sel:null};
@@ -1120,7 +1120,7 @@ const mCnt=e=>{let ok=0,no=0,w=0;M_TIPOS.forEach(t=>(e[t.k]||[]).forEach(p=>{if(
 const mDt=e=>{const d=parse(e.date);return `<div class="date"><b>${d?d.getDate():'?'}</b><span>${d?d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''):''}</span></div>`};
 function mBtns(id,t,p){return `<div class="st"><button class="ok${p.status==='confirmado'?' on':''}" data-md="st" data-id="${esc(id)}" data-t="${t}" data-v="confirmado">${p.status==='confirmado'?'✓ Confirmado':'✓ Confirmo'}</button><button class="no${p.status==='recusou'?' on':''}" data-md="st" data-id="${esc(id)}" data-t="${t}" data-v="recusou">${p.status==='recusou'?'✕ Não vou':'✕ Não posso'}</button></div>`}
 /* gavetas (uma por função) */
-let mOpen=lsGet('escala.v6.m.abertas',{}),mDrw=lsGet('escala.v6.m.gav',{});
+let mOpen={},mDrw={};
 function mLinha(e,t,p){
   const eu=norm(p.name)===norm(mNome()),ab=mAbs(p.name,e.date);
   let h=`<div class="mem${eu?' me':''}">${mIco(t)}<div class="n"><b>${esc(p.name)}${eu?' (você)':''}</b><small>${t.n}${p.de?` · no lugar de ${esc(p.de)}`:''}${ab?` · <span class="abs">🚫 ausente${mIsD()&&ab.note?' ('+esc(ab.note)+')':''}</span>`:''}</small></div>`;
@@ -1138,7 +1138,7 @@ function mLinha(e,t,p){
 }
 function mGaveta(e,t){
   const L=e[t.k]||[],meN=norm(mNome()),mine=L.some(p=>norm(p.name)===meN);
-  const k=e.id+'|'+t.k,on=mDrw[k]!==undefined?mDrw[k]:(mine||mIsD());
+  const k=e.id+'|'+t.k,on=!!mDrw[k];
   const pend=L.filter(p=>p.status!=='confirmado'&&p.status!=='recusou').length+L.filter(p=>p.status==='recusou').length,conf=L.filter(p=>p.status==='confirmado').length;
   const aberta=L.length?'':' · vaga aberta';
   return `<div class="drawer${on?' open':''}" data-g="${t.k}"><button class="dh" data-md="gav" data-id="${esc(e.id)}" data-t="${t.k}" aria-expanded="${on}"><span class="dic" style="color:${t.c}">${t.i}</span><span class="ttl" style="color:${t.c}">${t.n}<small>${conf}/${L.length} confirmados${aberta}</small></span>${pend?`<span class="bdg">${pend}</span>`:(L.length?'<span class="dok">✓</span>':'')}<span class="dtog" aria-hidden="true"><span class="t-ab">Abrir</span><span class="t-fe">Fechar</span><i></i></span></button><div class="db"><div class="bin">${L.length?L.map(p=>mLinha(e,t,p)).join(''):`<div class="mem">${mIco(t)}<div class="n"><b class="muted">Vaga aberta</b><small>${t.n}</small></div></div>`}</div></div></div>`;
@@ -1203,7 +1203,7 @@ function mViewMin(){
   let h=mPrompt()+`<div class="mnsum"><h2>Olá, ${esc(mNome())}!</h2><div class="muted">Você está escalado(a) em <b>${mine.length}</b> ${mine.length===1?'culto':'cultos'}. Próximo: <b>${esc(longDate(mine[0].date))}</b> (${dias(mine[0])}).</div></div>`+mAvisoD()+mAusHTML();
   const por=5,pgs=Math.max(1,Math.ceil(mine.length/por));if(mPag>pgs)mPag=pgs;
   mine.slice((mPag-1)*por,mPag*por).forEach((e,i)=>{
-    const on=mOpen[e.id]!==undefined?mOpen[e.id]:(i===0&&mPag===1);
+    const on=!!mOpen[e.id];
     const meus=[];M_TIPOS.forEach(t=>(e[t.k]||[]).filter(p=>norm(p.name)===meN).forEach(p=>meus.push(t.i+' '+t.n+' '+(p.status==='confirmado'?'✓':p.status==='recusou'?'✕':'⏳'))));
     h+=`<article class="escala${on?' open':''}" data-id="${esc(e.id)}"><button class="eh" data-md="tog" data-id="${esc(e.id)}">${mDt(e)}<div class="einfo"><div class="t">${esc(e.title||'Culto')}</div><div class="s">${esc(longDate(e.date))}${e.hora?' · '+esc(e.hora):''}</div><div class="s">Você: ${meus.join(' · ')}</div></div></button><div class="body"><div class="bin">${M_TIPOS.map(t=>mGaveta(e,t)).join('')}<div class="sec" style="margin-top:12px"><button class="btn small" data-md="copy" data-id="${esc(e.id)}">📋 Copiar para WhatsApp</button></div></div></div></article>`;
   });
@@ -1555,7 +1555,7 @@ function renderEsc(){
   let h='';
   if(!all.length)h='<div class="empty"><p><b>Nenhuma escala ainda.</b></p>'+(isAdmin()?'<p>Cadastre a equipe fixa e gere a pré-escala do mês: cada pessoa só confirma.</p><button class="btn primary" data-a="new">+ Nova escala</button> <button class="btn" data-a="gen">Gerar escalas do mês</button>':'<p>O organizador ainda vai criar as escalas. Volte daqui a pouco.</p>')+'</div>';
   const PG=5,npg=Math.max(1,Math.ceil(up.length/PG));if(pagEsc>npg)pagEsc=npg;if(pagEsc<1)pagEsc=1;
-  up.slice((pagEsc-1)*PG,pagEsc*PG).forEach((e,i)=>h+=cardHTML(e,false,pagEsc===1&&i===0&&open[e.id]===undefined));
+  up.slice((pagEsc-1)*PG,pagEsc*PG).forEach((e,i)=>h+=cardHTML(e,false,false));
   if(npg>1){h+='<nav class="pager" aria-label="Páginas">'+`<button class="btn small" data-a="pgesc" data-p="${pagEsc-1}"${pagEsc===1?' disabled':''}>‹ Anterior</button>`+Array.from({length:npg},(_,k)=>`<button class="btn small pgn${k+1===pagEsc?' on':''}" data-a="pgesc" data-p="${k+1}" aria-label="Página ${k+1}"${k+1===pagEsc?' aria-current="page"':''}>${k+1}</button>`).join('')+`<button class="btn small" data-a="pgesc" data-p="${pagEsc+1}"${pagEsc===npg?' disabled':''}>Próxima ›</button></nav><div class="pginfo">Página ${pagEsc} de ${npg} · ${up.length} escalas</div>`}
   if(past.length){h+=`<details class="prev"><summary>Escalas anteriores (${past.length}) — veja também no Calendário</summary>`;h+='<div class="pastbox"></div></details>'}
   const l=$('lista'),sc=window.scrollY,wasOpen=l.querySelector('details.prev')?.open;
