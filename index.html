@@ -904,7 +904,7 @@ body.instOn #login{top:var(--instH,0px)}
     <div><h1 id="titulo">Escala de Louvor</h1><div class="sub" id="igreja"></div></div>
     <button class="btn primary" id="novaEscala">+ Nova escala</button>
   </div>
-  <div class="who"><span>Você é: <b id="quemSou" tabindex="0" role="button">definir meu nome</b></span><span><button class="link" id="btnEquipe" hidden>👥 Equipe</button> <button class="link" id="btnContas" hidden>⚙ Organizadores</button> <button class="link" id="btnSair" hidden>Sair</button></span></div>
+  <div class="who"><span>Você é: <b id="quemSou" tabindex="0" role="button">definir meu nome</b></span><span><button class="link" id="btnPush" hidden>🔔 Ativar avisos</button> <button class="link" id="btnEquipe" hidden>👥 Equipe</button> <button class="link" id="btnContas" hidden>⚙ Organizadores</button> <button class="link" id="btnSair" hidden>Sair</button></span></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="esc" aria-selected="true">Escalas</button>
     <button role="tab" data-tab="cal" aria-selected="false">Calendário</button>
@@ -1287,7 +1287,7 @@ function mRender(){
   document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='pM');
   $('titulo').textContent='Escala da Mídia';$('igreja').textContent='Fotos · Story · Vídeo';
   $('novaEscala').hidden=!mIsD();$('quemSou').textContent=mAcc.visit?'Visitante':(mNome()||'escolher meu nome');$('quemSou').style.borderBottom=mNome()&&!mIsD()?'0':'';$('quemSou').style.cursor=mNome()&&!mIsD()?'default':'';
-  $('btnContas').hidden=true;$('btnEquipe').hidden=true;$('btnSair').hidden=false;$('btnSair').textContent='Sair';
+  $('btnContas').hidden=true;$('btnEquipe').hidden=true;$('btnSair').hidden=false;$('btnSair').textContent='Sair';pushUi();
   $('mTabs').hidden=false;if(mAcc.visit)mTab='cal';if(mTab==='eq'&&!mIsD())mTab='min';$('mTabs').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===mTab);if(b.dataset.tab==='eq'){b.hidden=!mIsD();b.innerHTML='Equipe'+(np?'<span class="tbadge">'+np+'</span>':'')}});
   $('pM').hidden=false;$('pM').innerHTML=mTab==='cal'?mViewCal():mTab==='eq'?mViewEq():mViewMin();
   render();window.scrollTo(0,y);
@@ -1902,7 +1902,7 @@ function render(){
   $('quemSou').style.borderBottom=(myName&&!isSuper())?'0':'';$('quemSou').style.cursor=(myName&&!isSuper())?'default':'';
   $('igreja').textContent=config.igreja||'';
   const adm=isAdmin();
-  $('novaEscala').hidden=!adm;$('btnContas').hidden=!adm;{const n=adm?pendentes().length:0;$('btnContas').textContent='⚙ Organizadores'+(n?' ('+n+')':'')}$('btnSair').hidden=!me&&!visitante;$('btnSair').textContent=visitante?'Entrar':'Sair';
+  pushUi();$('novaEscala').hidden=!adm;$('btnContas').hidden=!adm;{const n=adm?pendentes().length:0;$('btnContas').textContent='⚙ Organizadores'+(n?' ('+n+')':'')}$('btnSair').hidden=!me&&!visitante;$('btnSair').textContent=visitante?'Entrar':'Sair';
   document.querySelectorAll('#pEq [data-a=eqadd],#pIns [data-a=insadd],#pSom [data-a=somadd],#pProj [data-a=projadd]').forEach(b=>b.hidden=!isSuper());
   document.querySelectorAll('#pCal [data-a=gen],#pCal [data-a=gen27],#pCal #calMais').forEach(b=>b.hidden=!adm);if($('calMais'))$('calMais').onclick=()=>{$('calMore').hidden=!$('calMore').hidden};
   $('quemSou').title=me?('Conta: '+me.login):'';
@@ -2658,6 +2658,43 @@ function copyText(txt){
   try{navigator.clipboard.writeText(txt).then(()=>toast('Copiado! Cole no WhatsApp'),fallback)}catch(err){fallback()}
 }
 
+/* ---------- avisos no celular (notificações) ---------- */
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const pushLigado=()=>pushOk()&&Notification.permission==='granted'&&lsGet('escala.v6.push',0)===1;
+function pushUi(){
+  const b=$('btnPush');if(!b)return;
+  const logado=modoMidia?!!(mAcc&&mAcc.ok&&!mAcc.visit):!!(me&&!visitante&&!isPend());
+  b.hidden=!logado||!fb;b.textContent=pushLigado()?'🔔 Avisos ligados':'🔔 Ativar avisos';
+}
+const b64u=v=>{const p='='.repeat((4-v.length%4)%4),r=atob((v+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+const pushHash=async ep=>{const d=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(ep));return [...new Uint8Array(d)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')};
+async function pushAtivar(){
+  if(!fb||!me)return;
+  if(!pushOk()){showModal('<h2>Instale o app primeiro</h2><p class="muted">No iPhone, os avisos só funcionam pelo ícone do app na tela de início. Abra o site no Safari, toque em Compartilhar, depois em “Adicionar à Tela de Início”, e abra por esse ícone. Aí toque aqui de novo.</p><div class="mfoot"><span></span><button class="btn primary" id="x">Entendi</button></div>');$('x').onclick=closeModal;return}
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    if(pushLigado()){
+      showModal('<h2>Desligar os avisos?</h2><p class="muted">Você deixa de receber avisos neste aparelho. Dá para ligar de novo quando quiser.</p><div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Desligar</button></div>');
+      $('x').onclick=closeModal;
+      $('ok').onclick=async()=>{
+        closeModal();
+        try{const sub=await reg.pushManager.getSubscription();if(sub){const h=await pushHash(sub.endpoint);await sub.unsubscribe();await fb.fs.setDoc(fb.fs.doc(fb.db,'users',me.uid),{push:{[h]:fb.fs.deleteField()}},{merge:true})}}catch(e){}
+        lsSet('escala.v6.push',0);pushUi();toast('Avisos desligados');
+      };
+      return;
+    }
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){toast('Avisos bloqueados. Libere em Ajustes > Notificações');pushUi();return}
+    const kd=await fb.fs.getDoc(fb.fs.doc(fb.db,modoMidia?'midiaCfg':'config','pushkey'));
+    if(!kd.exists()||!kd.data().pub){toast('Os avisos ainda não foram preparados. Tente mais tarde');return}
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(kd.data().pub)});
+    const j=sub.toJSON(),h=await pushHash(j.endpoint);
+    await fb.fs.setDoc(fb.fs.doc(fb.db,'users',me.uid),{login:me.login,push:{[h]:{endpoint:j.endpoint,keys:j.keys}},pushEq:modoMidia?'midia':'louvor'},{merge:true});
+    lsSet('escala.v6.push',1);pushUi();toast('Avisos ligados neste aparelho ✓');
+  }catch(e){toast('Não consegui ligar os avisos');console.warn(e)}
+}
+
 /* ---------- cliques ---------- */
 document.querySelector('main').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b)return;
@@ -2775,6 +2812,7 @@ document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.
 $('novaEscala').onclick=()=>{if(modoMidia){mEditar('',mTab==='cal'&&mCal.sel?mCal.sel:undefined);return}requirePin(()=>editEscala(null,tab==='cal'&&cal.sel?cal.sel:undefined))};
 $('quemSou').onclick=()=>{if(modoMidia){if(!visitante)mWho();return}if(!visitante)askName()};
 $('quemSou').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(modoMidia){if(!visitante)mWho();return}if(!visitante)askName()}};
+$('btnPush').onclick=pushAtivar;
 $('btnContas').onclick=()=>{if(modoMidia){mAbre('acc');return}contasModal()};
 $('pend_sair').onclick=()=>{if(authApi)authApi.logout()};
 $('btnSair').onclick=()=>{if(visitante){sairVisitante();return}if(authApi)authApi.logout()};
