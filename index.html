@@ -2231,7 +2231,7 @@ function editEscala(id,presetDate){
    <button class="btn small" id="addm">+ Adicionar pessoa</button>
    </div>
    ${true?'<div class="wnav"><button class="btn" id="wBack" type="button">‹ Voltar</button><button class="btn primary" id="wNext" type="button">Próximo ›</button></div>':''}
-   <div class="mfoot"><div>${isNew?'':'<button class="btn danger" id="del">Excluir escala</button>'}</div><div style="display:flex;gap:8px">${isNew?'<button class="btn" id="wSkip" type="button">Pular</button>':''}<button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div></div>`);
+   <div class="mfoot"><div>${isNew?'':'<button class="btn danger" id="del">Excluir escala</button>'}</div><div style="display:flex;gap:8px"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Salvar</button></div></div>`);
   const box=$('mrows'),redraw=()=>box.innerHTML=rowsEditor(e.members,'name','role','Nome','Instrumento',true);
   const vzRows=()=>{const todas=todasVozes();return e.members.map((m,i)=>norm(m.role)!=='ministro'?'':`<div class="vrow"><select data-vi="${i}" aria-label="Voz"><option value="">— escolha a pessoa —</option>${(m.name&&!todas.some(n=>norm(n)===norm(m.name))?[m.name]:[]).concat(todas).map(n=>`<option value="${esc(n)}"${norm(n)===norm(m.name)?' selected':''}>${esc(nomeEq(n)+absTag(n,ausDate))}</option>`).join('')}</select><button class="ibtn" data-vrm="${i}" type="button" aria-label="Tirar esta voz">✕</button></div>`).join('')};
   const vzDraw=()=>{$('vzPanel').innerHTML=vzRows()+'<button class="btn small" id="addv" type="button">+ Adicionar voz</button>'};
@@ -2292,7 +2292,7 @@ function editEscala(id,presetDate){
   $('addm').onclick=()=>{e.members.push({id:uid(),name:'',role:'',status:'pendente'});redraw();const ins=box.querySelectorAll('input');if(ins.length)ins[ins.length-1].focus()};
   {
     const mo=$('modal'),sts=[...mo.querySelectorAll('.stp')],N=sts.length;let cur=1;
-    mo.classList.add('wiz');if(isNew)mo.classList.add('wnew');
+    mo.classList.add('wiz');
     const vazio=()=>cur===2?!e.members.some(m=>norm(m.role)==='ministro'&&m.name):cur===3?!e.songs.some(x=>(x.title||'').trim()):cur===4?!e.cores.length:false;
     const lab=()=>{};
     mo.addEventListener('input',()=>setTimeout(lab,0));mo.addEventListener('change',()=>setTimeout(lab,0));mo.addEventListener('click',()=>setTimeout(lab,0));
@@ -2300,7 +2300,7 @@ function editEscala(id,presetDate){
       cur=Math.max(1,Math.min(N,n));
       sts.forEach(x=>x.hidden=+x.dataset.st!==cur);
       const IC={1:'⏰',2:svg('mic',22),3:svg('notas',22),4:'🎨',5:'🎸'};
-      $('wprog').innerHTML=isNew?('<div class="wbars">'+sts.map(x=>'<i data-g="'+x.dataset.st+'"'+(+x.dataset.st<=cur?' class="on"':'')+'></i>').join('')+'</div>'):('<div class="wicons" role="tablist">'+sts.map(x=>'<button type="button" role="tab" data-g="'+x.dataset.st+'" aria-label="'+esc(x.dataset.tt)+'" title="'+esc(x.dataset.tt)+'"'+(+x.dataset.st===cur?' class="on" aria-selected="true"':' aria-selected="false"')+'>'+IC[x.dataset.st]+'</button>').join('')+'</div>')+'<div class="wtt">Passo '+cur+' de '+N+' · <b>'+esc(sts[cur-1].dataset.tt)+'</b></div>';
+      $('wprog').innerHTML=('<div class="wicons" role="tablist">'+sts.map(x=>'<button type="button" role="tab" data-g="'+x.dataset.st+'" aria-label="'+esc(x.dataset.tt)+'" title="'+esc(x.dataset.tt)+'"'+(+x.dataset.st===cur?' class="on" aria-selected="true"':' aria-selected="false"')+'>'+IC[x.dataset.st]+'</button>').join('')+'</div>')+'<div class="wtt">Passo '+cur+' de '+N+' · <b>'+esc(sts[cur-1].dataset.tt)+'</b></div>';
       $('wBack').style.visibility=cur===1?'hidden':'visible';
       $('wNext').style.display=cur===N?'none':'';
       if($('wSkip'))$('wSkip').style.display=(cur>1&&cur<N)?'':'none';
@@ -2312,7 +2312,7 @@ function editEscala(id,presetDate){
       go(cur+1);
     };
     $('wBack').onclick=()=>go(cur-1);
-    if(!isNew)$('wprog').addEventListener('click',ev=>{const g=ev.target.closest('[data-g]');if(g)go(+g.dataset.g)});
+    $('wprog').addEventListener('click',ev=>{const g=ev.target.closest('[data-g]');if(g)go(+g.dataset.g)});
     if($('wSkip'))$('wSkip').onclick=()=>go(cur+1);
     go(1);
   }
