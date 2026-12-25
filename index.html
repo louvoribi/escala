@@ -124,7 +124,7 @@ details.prev>summary{cursor:pointer;color:var(--mute);margin:18px 0 10px;font-we
 
 #ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;align-items:flex-end;justify-content:center}
 #ov.on{display:flex}
-.modal{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
+.modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
 @media(max-width:599px){#ov{align-items:flex-start;padding:12px 8px}.modal{border-radius:18px;max-height:100%}}
 @media(min-width:600px){#ov{align-items:center}.modal{border-radius:18px}}
 .modal h2{margin:0 0 12px;font-size:1.1rem}
@@ -1305,7 +1305,7 @@ function mRender(){
 /* ---------- editar / criar ---------- */
 function mEditar(id,dia){
   if(!mIsD()){toast('Só o Desenvolvedor D pode criar ou editar escalas');return}
-  const e=id?JSON.parse(JSON.stringify(mEsc[id])):{id:uid(),title:'Culto de domingo',date:dia||hoje(),hora:'19:00',obs:'',foto:[],story:[],video:[]};
+  const e=id?JSON.parse(JSON.stringify(mEsc[id])):{id:uid(),title:'Culto de domingo',date:dia||hoje(),hora:horaPadrao(dia||hoje()),obs:'',foto:[],story:[],video:[]};
   const sel={};M_TIPOS.forEach(t=>sel[t.k]=new Set((e[t.k]||[]).map(p=>norm(p.name))));
   const dtAtual=()=>($('m_d')&&$('m_d').value)||e.date;
   const blocos=()=>M_TIPOS.map(t=>`<div class="mxl" style="--tc:${t.c}"><div class="mtp"><span class="mic">${t.i}</span>${t.n}</div><div class="mchips">${mRoster(t.k).map(n=>`<button type="button" class="mchip${sel[t.k].has(norm(n))?' on':''}" data-t="${t.k}" data-n="${esc(n)}">${mAbs(n,dtAtual())?'🚫 ':''}${esc(n)}</button>`).join('')||'<span class="mvaga">cadastre pessoas em Equipe</span>'}</div></div>`).join('');
@@ -1327,7 +1327,7 @@ function mGerar(){
   let criadas=0;
   for(let i=0;criadas<4&&i<12;i++,d.setDate(d.getDate()+7)){
     const dt=iso(d.getFullYear(),d.getMonth(),d.getDate());if(tem.has(dt))continue;
-    const e={id:uid(),title:'Culto de domingo',date:dt,hora:'19:00',obs:'',foto:[],story:[],video:[]};
+    const e={id:uid(),title:'Culto de domingo',date:dt,hora:horaPadrao(dt),obs:'',foto:[],story:[],video:[]};
     M_TIPOS.forEach(t=>{const r=mRoster(t.k);if(!r.length)return;for(let j=0;j<Math.min(qtd[t.k],r.length);j++)e[t.k].push({name:r[(criadas*qtd[t.k]+j)%r.length],status:''})});
     mEsc[e.id]=e;criadas++;
     if(fb)fb.fs.setDoc(fb.fs.doc(fb.db,'midiaEscalas',e.id),e).catch(failMsg);
@@ -1434,6 +1434,8 @@ const canRow=m=>isAdmin()||isMe(m.name);
 const pad=n=>String(n).padStart(2,'0');
 const iso=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
 const hoje=()=>{const n=new Date();return iso(n.getFullYear(),n.getMonth(),n.getDate())};
+/* horário padrão do culto: 19h até 2026; a partir de 01/01/2027, 18h */
+const horaPadrao=d=>(d||'')>='2027-01-01'?'18:00':'19:00';
 function parse(d){const p=(d||'').split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]):null}
 function longDate(d){const x=parse(d);return x?x.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}):'Sem data'}
 function shortDate(d){const x=parse(d);return x?x.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}
@@ -1929,8 +1931,11 @@ function fitOv(){const o=$('ov');if(!o.classList.contains('on'))return;const vv=
 if(window.visualViewport){visualViewport.addEventListener('resize',fitOv);visualViewport.addEventListener('scroll',fitOv)}
 var sujo=false;
 let ovT=0;
-function showModal(html){clearTimeout(ovT);$('modal').classList.remove('wiz','wlast');$('ov').classList.remove('out');sujo=false;$('modal').innerHTML=html;$('ov').classList.add('on');fitOv()}
-function closeModal(){nomeForcado=false;sujo=false;const ov=$('ov');if(!ov.classList.contains('on')||ov.classList.contains('out'))return;ov.classList.add('out');clearTimeout(ovT);ovT=setTimeout(()=>{ov.classList.remove('on','out');$('modal').innerHTML=''},140)}
+let travaY=null;
+function travaCorpo(){if(travaY!==null)return;travaY=window.scrollY||0;document.body.style.position='fixed';document.body.style.top=(-travaY)+'px';document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%'}
+function soltaCorpo(){if(travaY===null)return;const y=travaY;travaY=null;const b=document.body.style;b.position='';b.top='';b.left='';b.right='';b.width='';window.scrollTo(0,y)}
+function showModal(html){clearTimeout(ovT);$('modal').classList.remove('wiz','wlast');$('ov').classList.remove('out');sujo=false;$('modal').innerHTML=html;travaCorpo();$('ov').classList.add('on');fitOv()}
+function closeModal(){nomeForcado=false;sujo=false;const ov=$('ov');if(!ov.classList.contains('on')||ov.classList.contains('out'))return;ov.classList.add('out');clearTimeout(ovT);ovT=setTimeout(()=>{ov.classList.remove('on','out');$('modal').innerHTML='';soltaCorpo()},140)}
 $('ov').addEventListener('input',()=>{sujo=true});$('ov').addEventListener('change',()=>{sujo=true});
 const tentaFechar=()=>{if(nomeForcado)return;if(sujo&&$('ov').classList.contains('on')&&$('ov').querySelector('.mfoot #ok')){toast('Você mexeu na tela. Toque em Salvar ou Cancelar.');return}closeModal()};
 $('ov').addEventListener('mousedown',ev=>{if(ev.target===$('ov'))tentaFechar()});
@@ -2195,7 +2200,7 @@ function songRows(songs,e){
     return `<div class="srow"><div class="snum"><b>${i+1}</b><span>Louvor ${i+1}</span></div><input class="st" data-si="${i}" data-sk="title" autocomplete="off" placeholder="Nome do louvor" value="${esc(x.title)}" aria-label="Louvor"><span></span><input data-si="${i}" data-sk="key" list="tons" placeholder="Tom" value="${esc(x.key||'')}" aria-label="Tom"><select data-si="${i}" data-sk="cantor" aria-label="Quem canta"><option value="">Quem canta…</option>${ops.map(n=>`<option value="${esc(n)}"${norm(n)===norm(x.cantor)?' selected':''}>${esc(nomeEq(n))}</option>`).join('')}</select><button class="ibtn" data-srm="${i}" aria-label="Remover louvor" title="Remover">✕</button><input class="st" data-si="${i}" data-sk="link" inputmode="url" autocapitalize="off" placeholder="Link da cifra ou vídeo (opcional)" value="${esc(x.link||'')}" aria-label="Link"></div>`}).join('');
 }
 function editEscala(id,presetDate){
-  const isNew=!id,e=isNew?{id:uid(),culto:'Culto de domingo',date:presetDate||hoje(),hora:'19:00',lider:'',notas:'',members:rosterMembers(),songs:[]}:JSON.parse(JSON.stringify(escalas[id]));
+  const isNew=!id,e=isNew?{id:uid(),culto:'Culto de domingo',date:presetDate||hoje(),hora:horaPadrao(presetDate||hoje()),lider:'',notas:'',members:rosterMembers(),songs:[]}:JSON.parse(JSON.stringify(escalas[id]));
   e.cores=coresOk(e);ausDate=e.date;
   if(poolFor('Projeção').length&&!(e.members||[]).some(m=>isProjRole(m.role)))e.members.push({id:uid(),name:'',role:'Projeção',status:'pendente'});
   e.songs=e.songs||[];while(e.songs.length<4)e.songs.push({id:uid(),title:'',key:'',cantor:'',by:myName||'',link:''});
@@ -2257,7 +2262,8 @@ function editEscala(id,presetDate){
   const corFim=ev=>{if(ev.target.id!=='corPick')return;if(ev.type==='change')corAplica(ev.target.value);corPend=null;corDraw()};
   $('corBox').addEventListener('change',corFim);
   $('corBox').addEventListener('focusout',corFim);
-  $('f_date').addEventListener('change',()=>{ausDate=$('f_date').value;e.date=ausDate;ausDraw();if(typeof vzTxt==='function')vzTxt();redraw()});
+  let horaMexida=!isNew;$('f_hora').addEventListener('input',()=>{horaMexida=true});
+  $('f_date').addEventListener('change',()=>{ausDate=$('f_date').value;e.date=ausDate;if(!horaMexida&&ausDate)$('f_hora').value=horaPadrao(ausDate);ausDraw();if(typeof vzTxt==='function')vzTxt();redraw()});
   e.songs=e.songs||[];
   const sbox=$('srows'),sredraw=()=>sbox.innerHTML=songRows(e.songs,e);
   sbox.addEventListener('input',ev=>{const i=ev.target.dataset.si;if(i==null)return;const x=e.songs[+i],k=ev.target.dataset.sk;x[k]=ev.target.value;
@@ -2273,8 +2279,8 @@ function editEscala(id,presetDate){
   box.addEventListener('click',ev=>{const r=ev.target.dataset.rm;if(r!=null){e.members.splice(+r,1);redraw();sredraw()}});
   $('vzPanel').addEventListener('change',ev=>{const i=ev.target.dataset.vi;if(i==null)return;const m=e.members[+i];if(m.name!==ev.target.value){m.name=ev.target.value;const o=e.members.find(x=>x!==m&&norm(x.role)==='ministro'&&x.equipe);m.equipe=o?o.equipe:0;m.status='pendente';m.substituto='';m.substStatus='';if($('f_eq'))$('f_eq').value='keep'}sredraw()});
   $('vzPanel').addEventListener('click',ev=>{
-    const r=ev.target.dataset.vrm;if(r!=null){e.members.splice(+r,1);vzTxt();sredraw();return}
-    if(ev.target.id==='addv'){const o=e.members.find(x=>norm(x.role)==='ministro'&&x.equipe);let k=-1;e.members.forEach((x,ix)=>{if(norm(x.role)==='ministro')k=ix});e.members.splice(k+1,0,{id:uid(),name:'',role:'Ministro',status:'pendente',equipe:o?o.equipe:0});vzTxt()}
+    const r=ev.target.dataset.vrm;if(r!=null){e.members.splice(+r,1);redraw();vzTxt();sredraw();return}
+    if(ev.target.id==='addv'){const o=e.members.find(x=>norm(x.role)==='ministro'&&x.equipe);let k=-1;e.members.forEach((x,ix)=>{if(norm(x.role)==='ministro')k=ix});e.members.splice(k+1,0,{id:uid(),name:'',role:'Ministro',status:'pendente',equipe:o?o.equipe:0});redraw();vzTxt()}
   });
   if($('f_eq'))$('f_eq').onchange=()=>{
     if($('f_eq').value==='keep')return;
@@ -2534,7 +2540,7 @@ function genModal(){
   const dias=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
   showModal(`<h2>Gerar pré-escala de ${esc(titulo)}</h2><p class="muted">Cria as escalas do mês de uma vez. As vozes seguem a sequência: o app vê qual equipe foi na última escala antes do mês e continua da próxima (1, 2, 3, 4...). Os instrumentos são sugeridos da aba Equipe. Depois você ajusta o que quiser. Dias que já têm esse culto são pulados, e datas passadas não entram.</p>
   <label class="f">Culto / evento<input id="g_culto" value="Culto de domingo"></label>
-  <label class="f">Horário<input id="g_hora" type="time" value="19:00"></label>
+  <label class="f">Horário<input id="g_hora" type="time" value="${horaPadrao(iso(cal.y,cal.m,1))}"></label>
   <div class="muted" style="font-weight:600;margin-bottom:6px">Dias da semana</div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">${dias.map((d,i)=>`<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" class="g_d" value="${i}"${i===0?' checked':''}> ${d}</label>`).join('')}</div>
   <div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Gerar escalas</button></div>`);
@@ -2568,13 +2574,13 @@ function gen27(ateMes){
     const k=iso(d.getFullYear(),d.getMonth(),d.getDate());
     if(Object.values(escalas).some(x=>x.date===k&&norm(x.culto)===norm(culto)))continue;
     const mz=mesa[Math.floor(w/2)%2];
-    saveEscala({id:'d27-'+k,culto,date:k,hora:'19:00',lider:'',notas:'',members:buildMembers(w,2,{vazio:true,eq:eqs[w%4],mesa:ok(mz)?mz:''}),songs:[]});criadas++;
+    saveEscala({id:'d27-'+k,culto,date:k,hora:horaPadrao(k),lider:'',notas:'',members:buildMembers(w,2,{vazio:true,eq:eqs[w%4],mesa:ok(mz)?mz:''}),songs:[]});criadas++;
   }
   return criadas;
 }
 function gen27Modal(){
   const ok=n=>poolFor('Mesa de som').some(x=>norm(x)===norm(n));
-  showModal(`<h2>Gerar domingos de 2027</h2><p class="muted">Cria as escalas de todos os domingos de 2027 (03/01 a 26/12), às 19:00. Janeiro, fevereiro e março já são criados sozinhos; aqui você gera o resto do ano.<br><br>🎤 <b>Vozes:</b> 03/01 Equipe 2, 10/01 Equipe 3, 17/01 Equipe 4, 24/01 Equipe 1, e assim em rodízio.<br>🎛️ <b>Mesa de som:</b> Tiago duas vezes, depois Leo duas vezes, e assim por diante.<br>🎸 <b>Instrumentos:</b> ficam como vaga aberta; quem for tocar toca em “Assumir vaga”.<br><br>Domingos que já têm “Culto de domingo” são pulados.${ok('Tiago')&&ok('Leo')?'':'<br><br><b>Atenção:</b> Tiago e Leo precisam estar cadastrados na aba Som.'}</p>
+  showModal(`<h2>Gerar domingos de 2027</h2><p class="muted">Cria as escalas de todos os domingos de 2027 (03/01 a 26/12), às 18:00. Janeiro, fevereiro e março já são criados sozinhos; aqui você gera o resto do ano.<br><br>🎤 <b>Vozes:</b> 03/01 Equipe 2, 10/01 Equipe 3, 17/01 Equipe 4, 24/01 Equipe 1, e assim em rodízio.<br>🎛️ <b>Mesa de som:</b> Tiago duas vezes, depois Leo duas vezes, e assim por diante.<br>🎸 <b>Instrumentos:</b> ficam como vaga aberta; quem for tocar toca em “Assumir vaga”.<br><br>Domingos que já têm “Culto de domingo” são pulados.${ok('Tiago')&&ok('Leo')?'':'<br><br><b>Atenção:</b> Tiago e Leo precisam estar cadastrados na aba Som.'}</p>
   <div class="mfoot"><button class="btn" id="x">Cancelar</button><button class="btn primary" id="ok">Gerar o ano todo</button></div>`);
   $('x').onclick=closeModal;
   $('ok').onclick=()=>{const n=gen27(11);closeModal();cal.y=2027;cal.m=0;render();toast(n?n+' escalas criadas':'Nada novo para criar')};
