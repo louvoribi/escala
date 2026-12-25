@@ -2611,6 +2611,7 @@ const linkPill=u=>{
 const EMO_COR=[['⚪',[255,255,255]],['⚫',[17,24,39]],['🔴',[220,38,38]],['🟠',[249,115,22]],['🟡',[250,204,21]],['🟢',[22,163,74]],['🔵',[29,78,216]],['🟣',[124,58,237]],['🟤',[146,64,14]]];
 const emojiCor=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let b=EMO_COR[0],d=1e9;EMO_COR.forEach(x=>{const k=(c[0]-x[1][0])**2+(c[1]-x[1][1])**2+(c[2]-x[1][2])**2;if(k<d){d=k;b=x}});return b[0]};
 const tomOk=k=>{const v=String(k||'').trim();return !!v&&!/^(-+|—|–|n\/?a|tom\s*original|original|sem\s*tom|não\s*definido)$/i.test(v)};
+const wLim=v=>String(v==null?'':v).replace(/[\u0000-\u0008\u000B-\u001F\u007F\u200B-\u200F\u2028\u2029\u202A-\u202E\u2060\uFEFF]/g,'').replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g,' ').replace(/\s*\n\s*/g,' ').replace(/ {2,}/g,' ').trim();
 function whats(e){
   const SEP='━━━━━━━━━━━━━━';
   const RELOGIO=['🕛','🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚'];
@@ -2618,15 +2619,16 @@ function whats(e){
   const d=parse(e.date);
   const dia=d?d.getDate()+' de '+d.toLocaleDateString('pt-BR',{month:'long'})+' ('+d.toLocaleDateString('pt-BR',{weekday:'long'}).replace(/-feira$/,'')+')':'';
   const hr=hora(e.hora);
-  let t='🎶 '+(e.culto||'Culto').toUpperCase()+'\n'+(dia?'📌 '+dia+'\n':'')+(hr?hr.e+' '+hr.t+'\n':'');
-  if(e.lider)t+='🎙️ Dirigente: '+e.lider+'\n';
+  let t='🎶 '+(wLim(e.culto)||'Culto').toUpperCase()+'\n'+(dia?'📌 '+dia+'\n':'')+(hr?hr.e+' '+hr.t+'\n':'');
+  if(wLim(e.lider))t+='🎙️ Dirigente: '+wLim(e.lider)+'\n';
   const ic=m=>m.status==='confirmado'?'✅':m.status==='recusou'?'❌':'⏳';
-  const rot=m=>{const r=norm(m.role);return r==='mesa de som'?'Som':m.role};
+  const rot=m=>{const r=norm(m.role);return r==='mesa de som'?'Som':(wLim(m.role)||'Função')};
   /* vozes: só o nome; demais: "Nome — Função"; sem nome: "Função — Vaga aberta" */
   const linha=(m,comFuncao)=>{
-    if(m.status==='recusou'&&m.substituto)return (m.substStatus==='confirmado'?'✅':'⏳')+' '+m.substituto+(comFuncao?' — '+rot(m):'')+' (no lugar de '+m.name+')\n';
-    if(!m.name)return '⏳ '+rot(m)+' — Vaga aberta\n';
-    return ic(m)+' '+m.name+(comFuncao?' — '+rot(m):'')+(m.status==='recusou'?' (sem substituto)':'')+'\n';
+    const nm=wLim(m.name),sb=wLim(m.substituto);
+    if(m.status==='recusou'&&sb)return (m.substStatus==='confirmado'?'✅':'⏳')+' '+sb+(comFuncao?' — '+rot(m):'')+' (no lugar de '+(nm||'?')+')\n';
+    if(!nm)return '⏳ '+rot(m)+' — Vaga aberta\n';
+    return ic(m)+' '+nm+(comFuncao?' — '+rot(m):'')+(m.status==='recusou'?' (sem substituto)':'')+'\n';
   };
   const ms=e.members||[];
   const vz=ms.filter(m=>norm(m.role)==='ministro'),mesa=ms.filter(m=>norm(m.role)==='mesa de som'),proj=ms.filter(m=>isProjRole(m.role)),ins=ms.filter(m=>!vz.includes(m)&&!mesa.includes(m)&&!proj.includes(m));
@@ -2634,7 +2636,7 @@ function whats(e){
   const blocos=[];
   /* equipe: vê quem canta de fato (substituto conta) e em que equipe fixa cada um está. Só uma equipe → "EQUIPE n"; mesclado → só "EQUIPE" */
   const eqDe=nm=>{for(const [n,ls] of teamsMap())if(ls.some(x=>norm(x)===norm(nm)))return n;return 0};
-  const quem=vz.map(m=>m.status==='recusou'&&m.substituto?m.substituto:m.name).filter(Boolean);
+  const quem=vz.map(m=>m.status==='recusou'&&wLim(m.substituto)?wLim(m.substituto):wLim(m.name)).filter(Boolean);
   const eqs=new Set(quem.map(eqDe));
   const eqTxt=quem.length?(eqs.size===1&&!eqs.has(0)?' · EQUIPE '+[...eqs][0]:' · EQUIPE'):'';
   if(vz.length)blocos.push('🎤 VOZES'+eqTxt+'\n'+vz.map(m=>linha(m,false)).join(''));
@@ -2642,11 +2644,12 @@ function whats(e){
   if(tec.length)blocos.push('🎛️ EQUIPE TÉCNICA\n'+tec.map(m=>linha(m,true)).join(''));
   if(coresOk(e).length)blocos.push('🎨 PALETA\n'+coresOk(e).map(emojiCor).join(' ')+'\n');
   if(blocos.length)t+='\n'+SEP+'\n\n'+blocos.join('\n');
-  if((e.songs||[]).length){
+  const sgs=(e.songs||[]).filter(s=>wLim(s&&s.title));
+  if(sgs.length){
     t+='\n'+SEP+'\n\n🎶 REPERTÓRIO\n';
-    t+=e.songs.map((s,i)=>'\n'+String(i+1).padStart(2,'0')+'. '+s.title+'\n'+(tomOk(s.key)?'Tom: '+String(s.key).trim()+'\n':'')+(s.cantor?'Ministro: '+s.cantor+'\n':'')+(s.link?'🔗 '+s.link+'\n':'')).join('');
+    t+=sgs.map((s,i)=>'\n'+String(i+1).padStart(2,'0')+'. '+wLim(s.title)+'\n'+(tomOk(wLim(s.key))?'Tom: '+wLim(s.key)+'\n':'')+(wLim(s.cantor)?'Ministro: '+wLim(s.cantor)+'\n':'')+(wLim(s.link)?'🔗 '+wLim(s.link)+'\n':'')).join('');
   }
-  const nt=String(e.notas||'').split('\n').filter(l=>!/tom\s*original/i.test(l)).join('\n').trim();
+  const nt=String(e.notas||'').split(/\r?\n/).map(wLim).filter(l=>l&&!/tom\s*original/i.test(l)).join('\n').trim();
   if(nt)t+='\n'+SEP+'\n\n📌 '+nt+'\n';
   return t.replace(/\n{3,}/g,'\n\n').trimEnd();
 }
