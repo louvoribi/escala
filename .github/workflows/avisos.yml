@@ -1,0 +1,187 @@
+name: Avisos no celular
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar
+        run: |
+          mkdir robo
+          cd robo
+          npm init -y > /dev/null
+          npm install firebase-admin@12 web-push@3 --silent
+      - name: Enviar avisos
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: |
+          cd robo
+          cat > robo.mjs <<'FIM_DO_ROBO'
+            import admin from 'firebase-admin';
+            import webpush from 'web-push';
+
+            const sa = JSON.parse(process.env.FIREBASE_SA);
+            admin.initializeApp({ credential: admin.credential.cert(sa) });
+            const db = admin.firestore();
+            const FV = admin.firestore.FieldValue;
+            const TZ = 'America/Campo_Grande';
+
+            /* data e hora de hoje no fuso da igreja */
+            const pt = {};
+            new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false })
+              .formatToParts(new Date()).forEach(p => { pt[p.type] = p.value; });
+            const hoje = `${pt.year}-${pt.month}-${pt.day}`;
+            const hora = (+pt.hour) % 24;
+            const dAmanha = new Date(Date.UTC(+pt.year, +pt.month - 1, +pt.day + 1));
+            const amanha = dAmanha.toISOString().slice(0, 10);
+            const dMenos30 = new Date(Date.UTC(+pt.year, +pt.month - 1, +pt.day - 30)).toISOString().slice(0, 10);
+
+            const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+            const dias = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+            const quando = iso => {
+              const [y, m, d] = String(iso).split('-').map(Number);
+              if (!y) return '';
+              return `${dias[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
+            };
+            const horaTxt = h => {
+              const m = String(h || '').match(/^(\d{1,2}):?(\d{2})?/);
+              return m ? `${+m[1]}h${m[2] && m[2] !== '00' ? m[2] : ''}` : '';
+            };
+            const cortar = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+
+            /* chaves das notificações (VAPID) */
+            let vapid = (await db.doc('pushLog/vapid').get()).data();
+            if (!vapid || !vapid.pub || !vapid.priv) {
+              const k = webpush.generateVAPIDKeys();
+              vapid = { pub: k.publicKey, priv: k.privateKey };
+              await db.doc('pushLog/vapid').set(vapid);
+              console.log('chaves criadas');
+            }
+            await db.doc('config/pushkey').set({ pub: vapid.pub }, { merge: true });
+            await db.doc('midiaCfg/pushkey').set({ pub: vapid.pub }, { merge: true });
+            webpush.setVapidDetails('mailto:avisos@louvoribi.github.io', vapid.pub, vapid.priv);
+
+            /* estado: o que já foi avisado */
+            const estRef = db.doc('pushLog/estado');
+            const est = (await estRef.get()).data() || {};
+            const sent = est.sent || {};
+            const primeira = !est.init;
+
+            /* pessoas */
+            const midiaNomes = {};
+            (await db.collection('midiaAcesso').get()).forEach(d => { midiaNomes[d.id] = d.data().nome || ''; });
+            const pessoas = [];
+            (await db.collection('users').get()).forEach(d => {
+              const u = d.data();
+              const eq = u.pushEq === 'midia' ? 'midia' : 'louvor';
+              const nome = eq === 'midia' ? (midiaNomes[d.id] || u.nome || '') : (u.nome || '');
+              const subs = Object.entries(u.push || {}).filter(([, v]) => v && v.endpoint && v.keys);
+              pessoas.push({ uid: d.id, eq, nome, nn: norm(nome), subs });
+            });
+
+            /* eventos */
+            const eventos = [];
+            const pend = st => st !== 'confirmado' && st !== 'recusou';
+
+            (await db.collection('escalas').where('date', '>=', hoje).get()).forEach(d => {
+              const e = d.data();
+              if (!e || !e.id) return;
+              const culto = e.culto || 'Culto';
+              const h = horaTxt(e.hora);
+              (e.members || []).forEach(m => {
+                let alvo = m.name, st = m.status;
+                if (m.status === 'recusou' && m.substituto) { alvo = m.substituto; st = m.substStatus; }
+                const nn = norm(alvo);
+                if (!nn || !pend(st)) return;
+                const chave = `L:esc:${e.id}:${m.id}:${nn}`;
+                const papel = m.role ? ` (${norm(m.role) === 'mesa de som' ? 'Som' : m.role})` : '';
+                eventos.push({ chave, eq: 'louvor', nomes: [nn], titulo: 'Você foi escalado(a)',
+                  corpo: `${culto}, ${quando(e.date)}${h ? ' às ' + h : ''}${papel}. Toque para confirmar.` });
+                if (e.date === amanha && hora >= 18 && sent[chave]) {
+                  eventos.push({ chave: `L:lem:${e.id}:${m.id}:${nn}`, eq: 'louvor', nomes: [nn], titulo: 'Confirme sua presença',
+                    corpo: `Amanhã tem ${culto}${h ? ' às ' + h : ''} e você ainda não confirmou. Toque para responder.` });
+                }
+              });
+            });
+
+            const ROT = { foto: 'Fotos', story: 'Story', video: 'Vídeo' };
+            (await db.collection('midiaEscalas').where('date', '>=', hoje).get()).forEach(d => {
+              const e = d.data();
+              if (!e || !e.id) return;
+              const titulo = e.title || 'Culto';
+              const h = horaTxt(e.hora);
+              Object.keys(ROT).forEach(k => {
+                (e[k] || []).forEach(p => {
+                  const nn = norm(p && p.name);
+                  if (!nn || !pend(p.status)) return;
+                  const chave = `M:esc:${e.id}:${k}:${nn}`;
+                  eventos.push({ chave, eq: 'midia', nomes: [nn], titulo: 'Você foi escalado(a) na Mídia',
+                    corpo: `${titulo}, ${quando(e.date)}${h ? ' às ' + h : ''} (${ROT[k]}). Toque para confirmar.` });
+                  if (e.date === amanha && hora >= 18 && sent[chave]) {
+                    eventos.push({ chave: `M:lem:${e.id}:${k}:${nn}`, eq: 'midia', nomes: [nn], titulo: 'Confirme sua presença',
+                      corpo: `Amanhã tem ${titulo}${h ? ' às ' + h : ''} e você ainda não confirmou. Toque para responder.` });
+                  }
+                });
+              });
+            });
+
+            for (const [col, eq, L] of [['config', 'louvor', 'L'], ['midiaCfg', 'midia', 'M']]) {
+              (await db.collection(col).get()).forEach(d => {
+                if (!d.id.startsWith('aviso_')) return;
+                const a = d.data();
+                if (!a || !a.texto || !a.em) return;
+                if (a.ate && a.ate < hoje) return;
+                const autor = d.id.slice(6);
+                const nomes = (a.para || []).map(norm).filter(Boolean);
+                eventos.push({ chave: `${L}:av:${d.id}:${a.em}`, eq, nomes: nomes.length ? nomes : null, exceto: autor,
+                  titulo: 'Aviso do organizador', corpo: cortar(a.texto, 160) });
+              });
+            }
+
+            /* envio */
+            const silencio = hora >= 22 || hora < 7;
+            let enviados = 0, novos = 0;
+
+            async function mandar(p, payload) {
+              let ok = 0;
+              for (const [h, s] of p.subs) {
+                try {
+                  await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify(payload), { TTL: 172800, urgency: 'high' });
+                  ok++;
+                } catch (err) {
+                  if (err.statusCode === 404 || err.statusCode === 410) {
+                    await db.collection('users').doc(p.uid).update(new admin.firestore.FieldPath('push', h), FV.delete()).catch(() => {});
+                  } else console.log('falha envio', err.statusCode || err.message);
+                }
+              }
+              return ok;
+            }
+
+            for (const ev of eventos) {
+              if (sent[ev.chave]) continue;
+              if (primeira) { sent[ev.chave] = hoje; continue; }
+              if (silencio) continue;
+              const alvos = pessoas.filter(p => p.eq === ev.eq && p.subs.length && p.uid !== ev.exceto && (!ev.nomes || ev.nomes.includes(p.nn)));
+              if (!alvos.length) continue;
+              let ok = 0;
+              for (const p of alvos) ok += await mandar(p, { title: ev.titulo, body: ev.corpo, url: './' });
+              if (ok) { sent[ev.chave] = hoje; novos++; enviados += ok; }
+            }
+
+            for (const k of Object.keys(sent)) if (sent[k] < dMenos30) delete sent[k];
+            await estRef.set({ init: true, sent, rodou: new Date().toISOString() });
+            console.log(primeira ? 'primeira execução: só marquei o que já existia' : `avisos novos: ${novos}, notificações enviadas: ${enviados}`);
+          FIM_DO_ROBO
+          node robo.mjs
